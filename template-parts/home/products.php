@@ -69,8 +69,9 @@ if ( ! $rows ) {
 
 	<div class="container product-stack">
 		<?php foreach ( $rows as $row ) : ?>
-			<article class="product-row<?php echo $row['reverse'] ? ' product-row--reverse' : ''; ?> reveal">
+			<article class="product-row<?php echo $row['reverse'] ? ' product-row--reverse' : ''; ?> has-sway reveal">
 				<div class="product-image <?php echo esc_attr( $row['image_class'] ); ?>">
+					<?php echo alrenas_signature( 'sig-corner' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?>
 					<?php if ( $row['thumbnail'] ) : ?>
 						<?php echo $row['thumbnail']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- from get_the_post_thumbnail(). ?>
 					<?php endif; ?>

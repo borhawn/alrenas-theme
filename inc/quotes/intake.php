@@ -35,8 +35,8 @@ function alrenas_handle_quote_request() {
 	$product_id = isset( $_POST['product_id'] ) ? absint( $_POST['product_id'] ) : 0;
 	$quantity   = isset( $_POST['quantity'] ) ? min( 999, max( 1, absint( $_POST['quantity'] ) ) ) : 1;
 
-	if ( '' === $name || ! is_email( $email ) ) {
-		wp_send_json_error( array( 'message' => esc_html__( 'Please share your name and a valid email address.', 'alrenas' ) ) );
+	if ( '' === $name || ! is_email( $email ) || '' === $company ) {
+		wp_send_json_error( array( 'message' => esc_html__( 'Please fill in your name, a valid email address and your company or clinic name.', 'alrenas' ) ) );
 	}
 
 	$product = $product_id ? wc_get_product( $product_id ) : false;

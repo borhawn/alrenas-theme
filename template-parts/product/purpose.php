@@ -1,7 +1,8 @@
 <?php
 /**
  * Single-product "purpose" section: narrative paragraph (reuses this
- * product's native Description field) plus a numbered 4-step breakdown.
+ * product's native Description field) plus a numbered 4-step breakdown, each step led by a
+ * Solar icon.
  *
  * @package Alrenas
  */
@@ -41,6 +42,7 @@ if ( ! $heading && ! $paragraph && ! $items ) {
 				<div class="purpose-list">
 					<?php foreach ( $items as $i => $item ) : ?>
 						<article class="purpose-item">
+							<?php echo alrenas_section_icon( 'solar', $item['icon'] ?? '', $item['title'], $i ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?>
 							<span><?php echo esc_html( str_pad( $i + 1, 2, '0', STR_PAD_LEFT ) . ( ! empty( $item['step'] ) ? ' / ' . $item['step'] : '' ) ); ?></span>
 							<h3><?php echo esc_html( $item['title'] ); ?></h3>
 							<p><?php echo esc_html( $item['description'] ?? '' ); ?></p>

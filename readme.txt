@@ -52,3 +52,11 @@ latest posts, contact, etc.).
 == Credits ==
 
 Design system and reference markup adapted from the Alrenas static site.
+
+Icons: Solar Icon Set by 480 Design (https://solar-icons.dev), "Linear"
+style, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+The icons used are bundled unchanged in inc/icons.php.
+
+Icons: Health Icons by Resolve to Save Lives (https://healthicons.org), "Outline"
+style, licensed MIT (https://github.com/resolvetosavelives/healthicons/blob/main/LICENSE).
+The icons used are bundled unchanged in inc/health-icons.php.

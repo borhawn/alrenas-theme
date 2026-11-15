@@ -34,6 +34,6 @@ $saved_points = alrenas_get_site_content( 'about_mission_points', array() );
 		$title       = ! empty( $saved['title'] ) ? $saved['title'] : $default['title'];
 		$description = ! empty( $saved['description'] ) ? $saved['description'] : $default['description'];
 		?>
-		<div class="mission-point"><strong><?php echo esc_html( $title ); ?></strong><p><?php echo esc_html( $description ); ?></p></div>
+		<?php $mission_icons = array( 1 => 'stethoscope', 2 => 'user-heart', 3 => 'hospital', 4 => 'square-academic-cap' ); ?><div class="mission-point"><?php echo isset( $mission_icons[ $index ] ) ? alrenas_icon( $mission_icons[ $index ], 'icon-lead' ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?><strong><?php echo esc_html( $title ); ?></strong><p><?php echo esc_html( $description ); ?></p></div>
 	<?php endforeach; ?>
 </div></div></div></section>

@@ -34,6 +34,12 @@ function alrenas_logo_image_html( $attachment_id, $alt, $class = 'brand-image' )
 		return '';
 	}
 
+	// Version the URL by the file's modified time, so an edited logo replaces the copy browsers have cached.
+	$file = get_attached_file( $attachment_id );
+	if ( $file && file_exists( $file ) ) {
+		$src = add_query_arg( 'ver', filemtime( $file ), $src );
+	}
+
 	$size_attrs = '';
 	$dimensions = alrenas_get_logo_dimensions( $attachment_id );
 

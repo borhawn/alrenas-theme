@@ -1,7 +1,7 @@
 <?php
 /**
- * Homepage hero — editable text plus a rotating, crossfading set of
- * image slides (Site Content > Home — Hero).
+ * Homepage hero — editable text beside one large picture (Site Content >
+ * Home — Hero), with the clinical fields as glass tags that take turns on it.
  *
  * @package Alrenas
  */
@@ -16,47 +16,26 @@ $secondary_label    = alrenas_get_site_content( 'hero_secondary_label', esc_html
 $secondary_url      = alrenas_get_site_content( 'hero_secondary_url', '#contact' );
 $tags               = array_filter( array_map( 'trim', explode( ',', alrenas_get_site_content( 'hero_tags', esc_html__( 'Physiotherapy, Neurological Rehab, Orthopedic Rehab, Geriatrics', 'alrenas' ) ) ) ) );
 
-$configured_slides = alrenas_get_site_content( 'hero_slides', array() );
+$configured_slides = array_slice( alrenas_get_site_content( 'hero_slides', array() ), 0, ALRENAS_HERO_SLIDE_COUNT );
 $slides             = array();
 
 foreach ( $configured_slides as $slide ) {
-	if ( empty( $slide['image_id'] ) ) {
-		continue;
+	if ( ! empty( $slide['image_id'] ) ) {
+		$slides[] = array( 'image_id' => (int) $slide['image_id'] );
 	}
-
-	$product = ! empty( $slide['product_id'] ) && function_exists( 'wc_get_product' ) ? wc_get_product( $slide['product_id'] ) : null;
-
-	$slides[] = array(
-		'image_id'        => (int) $slide['image_id'],
-		'caption_title'   => $slide['caption_title'] ?? '',
-		'caption_subtext' => $slide['caption_subtext'] ?? '',
-		'product'         => $product instanceof WC_Product ? $product : null,
-	);
 }
 
 // Fall back to the previous single-image behavior when nothing is configured yet.
 if ( ! $slides ) {
-	$front_page_id  = (int) get_queried_object_id();
-	$fallback_image = get_post_thumbnail_id( $front_page_id );
-	$fallback_products = function_exists( 'wc_get_products' ) ? wc_get_products(
-		array(
-			'limit'      => 1,
-			'status'     => 'publish',
-			'featured'   => true,
-			'visibility' => 'catalog',
-		)
-	) : array();
+	$fallback_image = get_post_thumbnail_id( (int) get_queried_object_id() );
 
 	$slides[] = array(
-		'image_id'        => $fallback_image,
-		'image_html'      => $fallback_image ? '' : sprintf(
+		'image_id'   => $fallback_image,
+		'image_html' => $fallback_image ? '' : sprintf(
 			'<img src="%s" alt="%s">',
 			esc_url( get_theme_file_uri( 'assets/images/rehab-session.webp' ) ),
 			esc_attr__( 'Patient using an Alrenas rehabilitation system during balance training', 'alrenas' )
 		),
-		'caption_title'   => esc_html__( 'Guided rehabilitation', 'alrenas' ),
-		'caption_subtext' => esc_html__( 'Assessment, training and real-time feedback', 'alrenas' ),
-		'product'         => $fallback_products ? $fallback_products[0] : null,
 	);
 }
 ?>
@@ -75,39 +54,27 @@ if ( ! $slides ) {
 					<a href="<?php echo esc_url( $secondary_url ); ?>" class="btn btn-secondary"><?php echo esc_html( $secondary_label ); ?></a>
 				<?php endif; ?>
 			</div>
-			<?php if ( $tags ) : ?>
-				<div class="hero-audiences" aria-label="<?php esc_attr_e( 'Clinical fields', 'alrenas' ); ?>">
-					<?php foreach ( $tags as $tag ) : ?>
-						<span><?php echo esc_html( $tag ); ?></span>
-					<?php endforeach; ?>
-				</div>
-			<?php endif; ?>
 		</div>
 
-		<div class="hero-media" data-hero-slider>
+		<div class="hero-media">
 			<?php foreach ( $slides as $i => $slide ) : ?>
-				<div class="hero-photo<?php echo 0 === $i ? ' is-active' : ''; ?>" data-hero-slide="<?php echo esc_attr( $i ); ?>">
-					<?php echo ! empty( $slide['image_html'] ) ? $slide['image_html'] : wp_get_attachment_image( $slide['image_id'], 'full', false, array_merge( array( 'sizes' => '(max-width: 700px) 100vw, (max-width: 900px) 700px, 600px' ), 0 === $i ? array( 'fetchpriority' => 'high', 'loading' => 'eager' ) : array( 'fetchpriority' => 'low', 'loading' => 'lazy' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- image_html is built with esc_url()/esc_attr() above; wp_get_attachment_image() is self-escaping. ?>
-					<?php if ( $slide['caption_title'] || $slide['caption_subtext'] ) : ?>
-						<div class="hero-photo-caption">
-							<span class="hero-status-dot" aria-hidden="true"></span>
-							<span class="hero-photo-caption-text">
-								<?php if ( $slide['caption_title'] ) : ?><strong><?php echo esc_html( $slide['caption_title'] ); ?></strong><?php endif; ?>
-								<?php if ( $slide['caption_subtext'] ) : ?><span><?php echo esc_html( $slide['caption_subtext'] ); ?></span><?php endif; ?>
-							</span>
-						</div>
-					<?php endif; ?>
-					<?php if ( $slide['product'] ) : ?>
-						<a class="hero-product-chip" href="<?php echo esc_url( $slide['product']->get_permalink() ); ?>">
-							<?php echo wp_kses_post( $slide['product']->get_image( 'thumbnail' ) ); ?>
-							<span class="hero-product-chip-text">
-								<em><?php esc_html_e( 'Featured system', 'alrenas' ); ?></em>
-								<strong><?php echo esc_html( $slide['product']->get_name() ); ?></strong>
-							</span>
-						</a>
-					<?php endif; ?>
+				<?php
+				// A square or upright picture is taken for a cut-out product: it is shown whole, not cropped.
+				$meta      = $slide['image_id'] ? wp_get_attachment_metadata( $slide['image_id'] ) : array();
+				$is_cutout = ! empty( $meta['width'] ) && ! empty( $meta['height'] ) && $meta['width'] / $meta['height'] < 1.2;
+				?>
+				<div class="hero-photo<?php echo 0 === $i ? ' is-active' : ''; ?><?php echo $is_cutout ? ' is-cutout' : ''; ?>" data-hero-slide="<?php echo esc_attr( $i ); ?>">
+					<?php echo ! empty( $slide['image_html'] ) ? $slide['image_html'] : wp_get_attachment_image( $slide['image_id'], 'full', false, array_merge( array( 'sizes' => '(max-width: 860px) 100vw, 62vw' ), 0 === $i ? array( 'fetchpriority' => 'high', 'loading' => 'eager' ) : array( 'fetchpriority' => 'low', 'loading' => 'lazy' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- image_html is built with esc_url()/esc_attr() above; wp_get_attachment_image() is self-escaping. ?>
 				</div>
 			<?php endforeach; ?>
+			<?php if ( $tags ) : ?>
+				<?php // brand.js shows one at a time, every four seconds; without it the first stays. ?>
+				<ul class="hero-tags" aria-label="<?php esc_attr_e( 'Clinical fields', 'alrenas' ); ?>" data-hero-tags>
+					<?php foreach ( $tags as $i => $tag ) : ?>
+						<li class="hero-tag<?php echo 0 === $i ? ' is-visible' : ''; ?>"><span class="hero-status-dot" aria-hidden="true"></span><?php echo esc_html( $tag ); ?></li>
+					<?php endforeach; ?>
+				</ul>
+			<?php endif; ?>
 		</div>
 	</div>
 </section>

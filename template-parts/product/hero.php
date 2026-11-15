@@ -32,7 +32,6 @@ $tags = wc_get_product_tag_list( $product_id, ',' );
 $tags = $tags ? array_filter( array_map( 'trim', explode( ',', wp_strip_all_tags( $tags ) ) ) ) : array();
 
 $primary_label   = alrenas_get_site_content( 'sp_primary_label', esc_html__( 'Get a Quote', 'alrenas' ) );
-$quote_note      = alrenas_get_site_content( 'sp_quote_note', esc_html__( 'Quoted according to your facility, intended use, configuration and support requirements — not sold as a fixed-price ecommerce product.', 'alrenas' ) );
 
 $document_id  = (int) alrenas_get_product_meta( $product_id, 'document_id', 0 );
 $document_url = $document_id ? wp_get_attachment_url( $document_id ) : '';
@@ -41,11 +40,19 @@ if ( $document_url ) {
 	$secondary_label = alrenas_get_site_content( 'sp_documentation_download_label', esc_html__( 'Download Documentation', 'alrenas' ) );
 	$secondary_url   = $document_url;
 	$secondary_attrs = 'target="_blank" rel="noopener"';
+	$secondary_icon  = 'download-minimalistic';
 } else {
 	$secondary_label = alrenas_get_site_content( 'sp_documentation_request_label', esc_html__( 'Request Documentation', 'alrenas' ) );
 	$secondary_url   = '#inquiry';
 	$secondary_attrs = 'data-inquiry-intent="quote"';
+	$secondary_icon  = 'file-text';
 }
+
+// On phones the two buttons share one row, so everything but the last word of the secondary
+// label ("Download" in "Download Documentation") is hidden there; the icon carries that meaning.
+$secondary_words = preg_split( '/\s+/', trim( $secondary_label ) );
+$secondary_last  = array_pop( $secondary_words );
+$secondary_lead  = implode( ' ', $secondary_words );
 
 $image_id  = $product->get_image_id();
 $image_url = $image_id ? wp_get_attachment_image_url( $image_id, 'large' ) : wc_placeholder_img_src( 'large' );
@@ -64,13 +71,9 @@ $quote_modal_image = $image_id ? wp_get_attachment_image_url( $image_id, 'thumbn
 			<?php if ( $lead ) : ?><p class="product-hero-lead"><?php echo esc_html( wp_strip_all_tags( $lead ) ); ?></p><?php endif; ?>
 
 			<div class="product-hero-actions">
-				<a href="#inquiry" class="btn btn-primary" data-quote-trigger data-product-id="<?php echo esc_attr( $product_id ); ?>" data-product-name="<?php echo esc_attr( $title ); ?>" data-product-image="<?php echo esc_url( $quote_modal_image ); ?>"><?php echo esc_html( $primary_label ); ?></a>
-				<a href="<?php echo esc_url( $secondary_url ); ?>" class="btn btn-secondary" <?php echo $secondary_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed attribute string, not user input. ?>><?php echo esc_html( $secondary_label ); ?></a>
+				<a href="#inquiry" class="btn btn-primary" data-quote-trigger data-product-id="<?php echo esc_attr( $product_id ); ?>" data-product-name="<?php echo esc_attr( $title ); ?>" data-product-image="<?php echo esc_url( $quote_modal_image ); ?>"><?php echo alrenas_icon( 'tag-price' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?><span><?php echo esc_html( $primary_label ); ?></span></a>
+				<a href="<?php echo esc_url( $secondary_url ); ?>" class="btn btn-secondary" <?php echo $secondary_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed attribute string, not user input. ?>><?php echo alrenas_icon( $secondary_icon ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?><span><?php if ( $secondary_lead ) : ?><span class="btn-label-lead"><?php echo esc_html( $secondary_lead ); ?> </span><?php endif; ?><?php echo esc_html( $secondary_last ); ?></span></a>
 			</div>
-
-			<?php if ( $quote_note ) : ?>
-				<p class="quote-note"><span aria-hidden="true">i</span> <?php echo esc_html( $quote_note ); ?></p>
-			<?php endif; ?>
 
 			<?php if ( $tags ) : ?>
 				<div class="product-clinical-tags" aria-label="<?php esc_attr_e( 'Clinical capabilities', 'alrenas' ); ?>">
@@ -80,23 +83,28 @@ $quote_modal_image = $image_id ? wp_get_attachment_image_url( $image_id, 'thumbn
 		</div>
 
 		<div class="product-hero-media">
-			<div class="product-hero-visual">
-				<div class="product-hero-halo" aria-hidden="true"></div>
+			<div class="product-hero-visual has-sway">
+				<?php echo alrenas_signature( 'sig-platform' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?>
 				<?php if ( $image_id ) : ?>
 					<?php echo wp_get_attachment_image( $image_id, 'large', false, array( 'alt' => $title, 'fetchpriority' => 'high', 'loading' => 'eager' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image() is self-escaping. ?>
 				<?php else : ?>
 					<img src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr( $title ); ?>">
 				<?php endif; ?>
-				<?php if ( $badge_title ) : ?>
-					<div class="clinical-badge clinical-badge--top">
-						<span class="status-dot" aria-hidden="true"></span>
-						<div><strong><?php echo esc_html( $badge_title ); ?></strong><small><?php echo esc_html( $badge_subtitle ); ?></small></div>
-					</div>
-				<?php endif; ?>
-				<?php if ( $stat_value ) : ?>
-					<div class="clinical-badge clinical-badge--bottom">
-						<strong><?php echo esc_html( $stat_value ); ?></strong>
-						<span><?php echo esc_html( $stat_label ); ?></span>
+				<?php if ( $badge_title || $stat_value ) : ?>
+					<?php // One glass tag at a time, like the homepage hero: brand.js turns them every four seconds. ?>
+					<div class="product-hero-tags" data-hero-tags>
+						<?php if ( $badge_title ) : ?>
+							<div class="clinical-badge clinical-badge--top is-visible">
+								<span class="status-dot" aria-hidden="true"></span>
+								<div><strong><?php echo esc_html( $badge_title ); ?></strong><small><?php echo esc_html( $badge_subtitle ); ?></small></div>
+							</div>
+						<?php endif; ?>
+						<?php if ( $stat_value ) : ?>
+							<div class="clinical-badge clinical-badge--bottom<?php echo $badge_title ? '' : ' is-visible'; ?>">
+								<strong><?php echo esc_html( $stat_value ); ?></strong>
+								<span><?php echo esc_html( $stat_label ); ?></span>
+							</div>
+						<?php endif; ?>
 					</div>
 				<?php endif; ?>
 			</div>

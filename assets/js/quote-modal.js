@@ -8,6 +8,26 @@ if (quoteModal) {
   const productImage = quoteModal.querySelector('[data-quote-modal-image]');
   const productNameEl = quoteModal.querySelector('[data-quote-modal-product-name]');
   const quantityField = form?.querySelector('input[name="quantity"]');
+
+  // Quantity stepper: the − and + buttons step the number field between its min and max, and the
+  // − button switches off at the minimum.
+  const qtyMinus = form?.querySelector('[data-quote-qty-step="-1"]');
+  const syncQty = () => {
+    if (!quantityField) return;
+    const min = parseInt(quantityField.min, 10) || 1;
+    const max = parseInt(quantityField.max, 10) || 999;
+    const value = Math.min(max, Math.max(min, parseInt(quantityField.value, 10) || min));
+    quantityField.value = String(value);
+    if (qtyMinus) qtyMinus.disabled = value <= min;
+  };
+  form?.querySelectorAll('[data-quote-qty-step]').forEach(button => {
+    button.addEventListener('click', () => {
+      if (!quantityField) return;
+      quantityField.value = String((parseInt(quantityField.value, 10) || 1) + parseInt(button.dataset.quoteQtyStep, 10));
+      syncQty();
+    });
+  });
+  quantityField?.addEventListener('change', syncQty);
   const formPanel = quoteModal.querySelector('[data-quote-modal-panel="form"]');
   const successPanel = quoteModal.querySelector('[data-quote-modal-panel="success"]');
   const successMessage = quoteModal.querySelector('[data-quote-success-message]');
@@ -55,6 +75,7 @@ if (quoteModal) {
     }
     if (quantityField) {
       quantityField.value = '1';
+      syncQty();
     }
 
     const name = trigger?.dataset.productName || '';
@@ -113,8 +134,30 @@ if (quoteModal) {
     }
   });
 
+  // Required fields (name, email, company) are checked here first: each empty or invalid one is
+  // outlined, the first gets focus, and nothing is sent until they are filled.
+  const requiredFields = form ? [...form.querySelectorAll('[required]')] : [];
+  requiredFields.forEach(field => {
+    field.addEventListener('input', () => {
+      field.classList.remove('is-invalid');
+      field.removeAttribute('aria-invalid');
+    });
+  });
+
   form?.addEventListener('submit', event => {
     event.preventDefault();
+
+    const missing = requiredFields.filter(field => !field.value.trim() || !field.checkValidity());
+    requiredFields.forEach(field => {
+      const bad = missing.includes(field);
+      field.classList.toggle('is-invalid', bad);
+      if (bad) field.setAttribute('aria-invalid', 'true'); else field.removeAttribute('aria-invalid');
+    });
+    if (missing.length) {
+      showError('Please fill in your name, a valid email address and your company or clinic name.');
+      missing[0].focus();
+      return;
+    }
 
     if (!window.alrenasQuote) {
       showError('Something went wrong. Please try again later.');

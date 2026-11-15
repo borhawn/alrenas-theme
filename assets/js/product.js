@@ -1,66 +1,174 @@
+// Thumbnail strips (product gallery, software showcase) scroll on their own:
+// whichever end still has more to show fades out, and the active thumbnail is
+// centred by scrolling the strip itself, never the page. A strip is a column
+// or a row depending on its CSS, so both axes are handled.
+const thumbStrip = strip => {
+  const isVertical = () => getComputedStyle(strip).flexDirection === 'column';
+  const updateEdges = () => {
+    const [pos, size, total] = isVertical()
+      ? [strip.scrollTop, strip.clientHeight, strip.scrollHeight]
+      : [strip.scrollLeft, strip.clientWidth, strip.scrollWidth];
+    strip.classList.toggle('has-more-start', pos > 4);
+    strip.classList.toggle('has-more-end', pos + size < total - 4);
+  };
+  strip.addEventListener('scroll', updateEdges, { passive: true });
+  window.addEventListener('resize', updateEdges);
+  updateEdges();
+  return {
+    centre(thumb, smooth) {
+      const behavior = smooth ? 'smooth' : 'auto';
+      if (isVertical()) {
+        strip.scrollTo({ top: Math.max(0, thumb.offsetTop - (strip.clientHeight - thumb.offsetHeight) / 2), behavior });
+      } else {
+        strip.scrollTo({ left: Math.max(0, thumb.offsetLeft - (strip.clientWidth - thumb.offsetWidth) / 2), behavior });
+      }
+    },
+  };
+};
+
+// Slider: full-width slides side by side on a track that the stage moves with a
+// transform (the easing lives in brand.css). A finger or the mouse can drag it:
+// the track follows the pointer, and letting go past a fifth of the width, or
+// with a quick flick, moves one slide; otherwise it springs back. Vertical drags
+// are left to the page. onMove(index) asks the owner to go somewhere, so the
+// owner keeps its thumbnails and copy in step and then calls go().
+const makeSlider = (stage, onMove) => {
+  const track = stage.querySelector('.gallery-track');
+  const slides = [...track.children];
+  const last = slides.length - 1;
+  let index = 0;
+  let startX = null;
+  let startY = 0;
+  let startTime = 0;
+  let dx = 0;
+  let dragging = false;
+  let justDragged = false;
+
+  const render = (offset = 0) => {
+    track.style.transform = `translateX(calc(${-index * 100}% + ${offset}px))`;
+  };
+  // Lazy images off to the side of an overflow-hidden stage may never load on
+  // their own, so each slide's neighbours are loaded as it arrives.
+  const loadNear = () => {
+    slides.slice(Math.max(0, index - 1), index + 2).forEach(slide => {
+      slide.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
+    });
+  };
+  const go = i => {
+    index = (i + slides.length) % slides.length;
+    stage.classList.remove('is-dragging');
+    render();
+    loadNear();
+  };
+
+  stage.querySelector('[data-slider-prev]')?.addEventListener('click', () => onMove(index - 1));
+  stage.querySelector('[data-slider-next]')?.addEventListener('click', () => onMove(index + 1));
+
+  stage.addEventListener('pointerdown', event => {
+    if (slides.length < 2 || event.target.closest('.gallery-arrow')) return;
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    startX = event.clientX;
+    startY = event.clientY;
+    startTime = performance.now();
+    dx = 0;
+    dragging = false;
+  });
+  stage.addEventListener('pointermove', event => {
+    if (startX === null) return;
+    dx = event.clientX - startX;
+    const dy = event.clientY - startY;
+    if (!dragging) {
+      if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) { startX = null; return; }
+      if (Math.abs(dx) < 8) return;
+      dragging = true;
+      try { stage.setPointerCapture(event.pointerId); } catch (error) { /* pointer already gone */ }
+      stage.classList.add('is-dragging');
+    }
+    // Past either end the track only gives a little, then springs back.
+    const atEdge = (index === 0 && dx > 0) || (index === last && dx < 0);
+    render(atEdge ? dx * 0.3 : dx);
+  });
+  const release = () => {
+    if (startX === null) return;
+    startX = null;
+    if (!dragging) return;
+    dragging = false;
+    justDragged = true;
+    const flick = Math.abs(dx) > 30 && Math.abs(dx) / (performance.now() - startTime) > 0.5;
+    const step = dx < 0 ? 1 : -1;
+    const target = index + step;
+    if ((Math.abs(dx) > stage.clientWidth * 0.2 || flick) && target >= 0 && target <= last) {
+      onMove(target);
+    } else {
+      go(index);
+    }
+  };
+  stage.addEventListener('pointerup', release);
+  stage.addEventListener('pointercancel', release);
+  // A drag must not also count as a click on the slide underneath.
+  stage.addEventListener('click', event => {
+    if (justDragged) {
+      event.preventDefault();
+      event.stopPropagation();
+      justDragged = false;
+    }
+  }, true);
+  stage.addEventListener('dragstart', event => event.preventDefault());
+
+  loadNear();
+  return {
+    go,
+    get index() { return index; },
+  };
+};
+
 const productGallery = document.querySelector('[data-product-gallery]');
 if (productGallery) {
-  const mainButton = productGallery.querySelector('[data-gallery-main]');
-  const mainImage = mainButton?.querySelector('img');
   const thumbs = [...productGallery.querySelectorAll('[data-gallery-src]')];
   const lightbox = document.querySelector('[data-lightbox]');
   const lightboxImage = document.querySelector('[data-lightbox-image]');
   const closeLightbox = document.querySelector('[data-lightbox-close]');
   const prevButton = document.querySelector('[data-lightbox-prev]');
   const nextButton = document.querySelector('[data-lightbox-next]');
+  const stripEl = productGallery.querySelector('.gallery-thumbs');
+  const strip = stripEl ? thumbStrip(stripEl) : null;
 
-  let activeIndex = Math.max(0, thumbs.findIndex(thumb => thumb.classList.contains('is-active')));
-
-  // Quick fade-out/fade-in instead of an instant src swap when changing
-  // images (by thumbnail, arrow key, or lightbox nav) -- fast enough to
-  // stay snappy, smooth enough to feel deliberate rather than a jump cut.
+  // Quick fade-out/fade-in for the lightbox image when stepping through it.
   const FADE_MS = 130;
-  let mainFadeTimer = null;
   let lightboxFadeTimer = null;
-
-  const crossfade = imgEl => (src, alt) => {
-    if (!imgEl) return null;
-    imgEl.style.opacity = '0';
+  const fadeLightboxImage = (src, alt) => {
+    if (!lightboxImage) return null;
+    lightboxImage.style.opacity = '0';
     return window.setTimeout(() => {
-      imgEl.src = src;
-      imgEl.alt = alt;
-      imgEl.style.opacity = '1';
+      lightboxImage.src = src;
+      lightboxImage.alt = alt;
+      lightboxImage.style.opacity = '1';
     }, FADE_MS);
   };
-  const fadeMainImage = crossfade(mainImage);
-  const fadeLightboxImage = crossfade(lightboxImage);
 
-  const setActive = (index, { scroll } = {}) => {
+  const setActive = index => {
     if (!thumbs.length) return;
-    activeIndex = (index + thumbs.length) % thumbs.length;
-    const thumb = thumbs[activeIndex];
-    const src = thumb.dataset.gallerySrc;
-    const alt = thumb.dataset.galleryAlt || '';
-
-    thumbs.forEach(item => item.classList.remove('is-active'));
-    thumb.classList.add('is-active');
-
-    if (mainImage) {
-      window.clearTimeout(mainFadeTimer);
-      mainFadeTimer = fadeMainImage(src, alt);
-    }
-    if (lightbox && !lightbox.hidden && lightboxImage) {
+    slider.go(index);
+    const thumb = thumbs[slider.index];
+    thumbs.forEach(item => item.classList.toggle('is-active', item === thumb));
+    if (lightbox && !lightbox.hidden) {
       window.clearTimeout(lightboxFadeTimer);
-      lightboxFadeTimer = fadeLightboxImage(src, alt);
+      lightboxFadeTimer = fadeLightboxImage(thumb.dataset.gallerySrc, thumb.dataset.galleryAlt || '');
     }
-    if (scroll) {
-      thumb.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
-    }
+    strip?.centre(thumb, true);
   };
+  const slider = makeSlider(productGallery.querySelector('[data-slider]'), setActive);
 
   thumbs.forEach((thumb, index) => {
     thumb.addEventListener('click', () => setActive(index));
   });
 
   const openLightbox = () => {
-    if (!lightbox || !lightboxImage || !mainImage) return;
-    lightboxImage.src = mainImage.src;
-    lightboxImage.alt = mainImage.alt;
+    const thumb = thumbs[slider.index];
+    const img = productGallery.querySelectorAll('.gallery-slide img')[slider.index];
+    if (!lightbox || !lightboxImage || !img) return;
+    lightboxImage.src = thumb ? thumb.dataset.gallerySrc : img.currentSrc;
+    lightboxImage.alt = img.alt;
     lightbox.hidden = false;
     document.body.style.overflow = 'hidden';
   };
@@ -71,13 +179,13 @@ if (productGallery) {
     document.body.style.overflow = '';
   };
 
-  mainButton?.addEventListener('click', openLightbox);
+  productGallery.querySelectorAll('[data-gallery-open]').forEach(slide => slide.addEventListener('click', openLightbox));
   closeLightbox?.addEventListener('click', close);
   lightbox?.addEventListener('click', event => {
     if (event.target === lightbox) close();
   });
-  prevButton?.addEventListener('click', () => setActive(activeIndex - 1, { scroll: true }));
-  nextButton?.addEventListener('click', () => setActive(activeIndex + 1, { scroll: true }));
+  prevButton?.addEventListener('click', () => setActive(slider.index - 1));
+  nextButton?.addEventListener('click', () => setActive(slider.index + 1));
 
   // Left/right arrow keys step through the gallery whether or not the
   // lightbox is open, as long as the visitor isn't typing somewhere else.
@@ -92,9 +200,9 @@ if (productGallery) {
     if (isTyping) return;
 
     if (event.key === 'ArrowLeft') {
-      setActive(activeIndex - 1, { scroll: true });
+      setActive(slider.index - 1);
     } else if (event.key === 'ArrowRight') {
-      setActive(activeIndex + 1, { scroll: true });
+      setActive(slider.index + 1);
     }
   });
 }
@@ -152,6 +260,29 @@ document.querySelectorAll('[data-faq]').forEach(faqRoot => {
   });
 });
 
+// Software showcase: the same slider. Its thumbnails switch the copy through the
+// theme's tab handler; the slider follows, and a drag or arrow clicks the matching
+// thumbnail so the copy and autoplay stay in step.
+document.querySelectorAll('.showcase-tabs').forEach(root => {
+  const thumbs = [...root.querySelectorAll('.gallery-thumb[data-tab]')];
+  const stripEl = root.querySelector('.gallery-thumbs');
+  const stage = root.querySelector('[data-slider]');
+  if (!stage) return;
+  const strip = stripEl ? thumbStrip(stripEl) : null;
+  const slider = makeSlider(stage, index => {
+    const thumb = thumbs[(index + thumbs.length) % thumbs.length];
+    if (thumb) thumb.click();
+  });
+
+  // Runs after the theme's handler has moved is-active, whatever triggered the switch.
+  root.addEventListener('click', event => {
+    if (!event.target.closest('[data-tab]')) return;
+    const index = Math.max(0, thumbs.findIndex(thumb => thumb.classList.contains('is-active')));
+    slider.go(index);
+    strip?.centre(thumbs[index], true);
+  });
+});
+
 // Software showcase autoplay: advances to the next thumbnail/dot every
 // [data-software-autoplay] milliseconds. Pauses on hover/focus so a
 // visitor reading a description doesn't have it change under them, and
@@ -168,7 +299,8 @@ document.querySelectorAll('[data-software-autoplay]').forEach(root => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   let timer = null;
-  let paused = false;
+  let hovered = false;
+  let keyboardFocus = false;
 
   const activeIndex = () => {
     const activeTab = tabs.find(tab => tab.classList.contains('is-active'));
@@ -178,17 +310,19 @@ document.querySelectorAll('[data-software-autoplay]').forEach(root => {
   const restart = () => {
     window.clearInterval(timer);
     timer = window.setInterval(() => {
-      if (paused) return;
+      if (hovered || keyboardFocus) return;
       const nextKey = keys[(activeIndex() + 1) % keys.length];
       tabs.find(tab => tab.dataset.tab === nextKey)?.click();
     }, interval);
   };
 
   tabs.forEach(tab => tab.addEventListener('click', restart));
-  root.addEventListener('mouseenter', () => { paused = true; });
-  root.addEventListener('mouseleave', () => { paused = false; });
-  root.addEventListener('focusin', () => { paused = true; });
-  root.addEventListener('focusout', () => { paused = false; });
+  root.addEventListener('mouseenter', () => { hovered = true; });
+  root.addEventListener('mouseleave', () => { hovered = false; });
+  // Only keyboard focus pauses: a mouse click leaves focus on the button, which
+  // would otherwise keep autoplay stopped after the pointer has left.
+  root.addEventListener('focusin', event => { keyboardFocus = event.target.matches(':focus-visible'); });
+  root.addEventListener('focusout', () => { keyboardFocus = false; });
 
   restart();
 });

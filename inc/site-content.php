@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 define( 'ALRENAS_SITE_CONTENT_OPTION', 'alrenas_site_content' );
 define( 'ALRENAS_SITE_CONTENT_GROUP', 'alrenas_site_content_group' );
-define( 'ALRENAS_HERO_SLIDE_COUNT', 5 );
+define( 'ALRENAS_HERO_SLIDE_COUNT', 1 ); // One picture; the hero no longer rotates.
 define( 'ALRENAS_CARE_STEP_COUNT', 3 );
 define( 'ALRENAS_DISCIPLINE_COUNT', 4 );
 define( 'ALRENAS_STORY_POINT_COUNT', 3 );
@@ -256,7 +256,7 @@ function alrenas_site_content_settings() {
 	add_settings_section( 'alrenas_hero_tags', esc_html__( 'Hero tags', 'alrenas' ), '__return_false', 'alrenas-content-home-hero' );
 	add_settings_field( 'hero_tags', esc_html__( 'Clinical fields (comma-separated)', 'alrenas' ), 'alrenas_field_text', 'alrenas-content-home-hero', 'alrenas_hero_tags', array( 'key' => 'hero_tags', 'placeholder' => esc_html__( 'Physiotherapy, Neurological Rehab, Orthopedic Rehab, Geriatrics', 'alrenas' ), 'wide' => true ) );
 
-	add_settings_section( 'alrenas_hero_slides', esc_html__( 'Hero image slides', 'alrenas' ), 'alrenas_section_hero_slides_intro', 'alrenas-content-home-hero' );
+	add_settings_section( 'alrenas_hero_slides', esc_html__( 'Hero image', 'alrenas' ), 'alrenas_section_hero_slides_intro', 'alrenas-content-home-hero' );
 
 	for ( $i = 1; $i <= ALRENAS_HERO_SLIDE_COUNT; $i++ ) {
 		add_settings_field(
@@ -664,7 +664,7 @@ function alrenas_site_content_settings() {
 	add_settings_section( 'alrenas_sp_general', esc_html__( 'Shared text', 'alrenas' ), 'alrenas_section_sp_general_intro', 'alrenas-content-single-product' );
 
 	add_settings_field( 'sp_primary_label', esc_html__( 'Hero primary button label (scrolls to the inquiry form)', 'alrenas' ), 'alrenas_field_text', 'alrenas-content-single-product', 'alrenas_sp_general', array( 'key' => 'sp_primary_label', 'placeholder' => esc_html__( 'Get a Quote', 'alrenas' ) ) );
-	add_settings_field( 'sp_quote_note', esc_html__( 'Hero note under the buttons', 'alrenas' ), 'alrenas_field_text', 'alrenas-content-single-product', 'alrenas_sp_general', array( 'key' => 'sp_quote_note', 'placeholder' => esc_html__( 'Quoted according to your facility, intended use, configuration and support requirements — not sold as a fixed-price ecommerce product.', 'alrenas' ), 'wide' => true ) );
+	add_settings_field( 'sp_quote_note', esc_html__( 'Quote note (shown at the foot of the Get a Quote form)', 'alrenas' ), 'alrenas_field_text', 'alrenas-content-single-product', 'alrenas_sp_general', array( 'key' => 'sp_quote_note', 'placeholder' => esc_html__( 'Quoted according to your facility, intended use, configuration and support requirements — not sold as a fixed-price ecommerce product.', 'alrenas' ), 'wide' => true ) );
 	add_settings_field( 'sp_gallery_eyebrow', esc_html__( 'Gallery section eyebrow', 'alrenas' ), 'alrenas_field_text', 'alrenas-content-single-product', 'alrenas_sp_general', array( 'key' => 'sp_gallery_eyebrow', 'placeholder' => esc_html__( 'Product gallery', 'alrenas' ) ) );
 	add_settings_field( 'sp_details_eyebrow', esc_html__( 'Technical information section eyebrow', 'alrenas' ), 'alrenas_field_text', 'alrenas-content-single-product', 'alrenas_sp_general', array( 'key' => 'sp_details_eyebrow', 'placeholder' => esc_html__( 'Technical information', 'alrenas' ) ) );
 	add_settings_field( 'sp_certifications', esc_html__( 'Default certification chips (comma-separated, used unless a product sets its own)', 'alrenas' ), 'alrenas_field_text', 'alrenas-content-single-product', 'alrenas_sp_general', array( 'key' => 'sp_certifications', 'placeholder' => esc_html__( 'CE, UKCA, 2-year warranty', 'alrenas' ), 'wide' => true ) );
@@ -721,7 +721,7 @@ function alrenas_field_textarea( $args ) {
  * Intro text for the hero slides section.
  */
 function alrenas_section_hero_slides_intro() {
-	echo '<p>' . esc_html__( 'The left/right image on the homepage hero. Fill in at least one slide. With two or more filled in, they automatically rotate with a smooth crossfade every few seconds.', 'alrenas' ) . '</p>';
+	echo '<p>' . esc_html__( 'The large picture on the right of the homepage hero. A photograph fills the space; a square or upright cut-out of a product is shown whole.', 'alrenas' ) . '</p>';
 
 	if ( ! function_exists( 'wc_get_products' ) ) {
 		echo '<p><strong>' . esc_html__( 'WooCommerce is not active, so a related product cannot be selected yet.', 'alrenas' ) . '</strong></p>';
@@ -763,7 +763,7 @@ function alrenas_render_product_select( $name, $selected ) {
 }
 
 /**
- * Render one hero slide fieldset (image + caption + related product).
+ * Render the hero image fieldset.
  *
  * @param array $args Contains 'index' (1-ALRENAS_HERO_SLIDE_COUNT).
  */
@@ -772,10 +772,7 @@ function alrenas_field_hero_slide( $args ) {
 	$slides = alrenas_get_site_content( 'hero_slides', array() );
 	$slide  = isset( $slides[ $index ] ) ? $slides[ $index ] : array();
 
-	$image_id        = isset( $slide['image_id'] ) ? (int) $slide['image_id'] : 0;
-	$caption_title    = isset( $slide['caption_title'] ) ? $slide['caption_title'] : '';
-	$caption_subtext  = isset( $slide['caption_subtext'] ) ? $slide['caption_subtext'] : '';
-	$product_id       = isset( $slide['product_id'] ) ? (int) $slide['product_id'] : 0;
+	$image_id = isset( $slide['image_id'] ) ? (int) $slide['image_id'] : 0;
 
 	$name       = ALRENAS_SITE_CONTENT_OPTION . '[hero_slides][' . $index . ']';
 	$image_url  = $image_id ? wp_get_attachment_image_url( $image_id, 'medium' ) : '';
@@ -787,18 +784,6 @@ function alrenas_field_hero_slide( $args ) {
 			<input type="hidden" name="<?php echo esc_attr( $name ); ?>[image_id]" value="<?php echo esc_attr( $image_id ); ?>">
 			<button type="button" class="button alrenas-media-picker" data-title="<?php esc_attr_e( 'Select hero image', 'alrenas' ); ?>"><?php esc_html_e( 'Select image', 'alrenas' ); ?></button>
 			<button type="button" class="button alrenas-media-remove" <?php echo $image_url ? '' : 'hidden'; ?>><?php esc_html_e( 'Remove', 'alrenas' ); ?></button>
-		</p>
-		<p>
-			<label class="alrenas-field-label"><?php esc_html_e( 'Caption title', 'alrenas' ); ?></label>
-			<input type="text" name="<?php echo esc_attr( $name ); ?>[caption_title]" value="<?php echo esc_attr( $caption_title ); ?>" class="regular-text" placeholder="<?php esc_attr_e( 'e.g. Guided rehabilitation', 'alrenas' ); ?>">
-		</p>
-		<p>
-			<label class="alrenas-field-label"><?php esc_html_e( 'Caption subtext', 'alrenas' ); ?></label>
-			<input type="text" name="<?php echo esc_attr( $name ); ?>[caption_subtext]" value="<?php echo esc_attr( $caption_subtext ); ?>" class="large-text" placeholder="<?php esc_attr_e( 'e.g. Assessment, training and real-time feedback', 'alrenas' ); ?>">
-		</p>
-		<p>
-			<label class="alrenas-field-label"><?php esc_html_e( 'Related product (shown in the floating card)', 'alrenas' ); ?></label>
-			<?php alrenas_render_product_select( $name . '[product_id]', $product_id ); ?>
 		</p>
 	</fieldset>
 	<hr>

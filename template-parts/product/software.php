@@ -4,12 +4,11 @@
  * of software screens (title, description, 16:9 screenshot). Only the
  * section's own eyebrow is fixed; its title and description come from
  * whichever screen is currently selected. Title/description sit on the
- * left, with the image, a thumbnail strip (capped to the first 5 --
- * dots below it cover the rest) and dot navigation on the right --
- * switching via the theme's existing generic [data-tabs] handler (same
- * one driving the homepage specialties and Clinical Workflow tabs), so
- * no bespoke JS is needed here beyond the autoplay in product.js.
- * Renders fine with just one screen and no thumbnails/dots at all.
+ * left; on the right the screens use the same slider gallery as the
+ * product images (a blue panel, a sliding track the visitor can drag,
+ * arrows on its sides, a strip of every thumbnail). Thumbnails switch
+ * the copy through the theme's generic [data-tabs] handler; product.js
+ * moves the slider to match and runs the autoplay. Renders fine with just one screen and no strip.
  *
  * @package Alrenas
  */
@@ -34,10 +33,6 @@ foreach ( $raw_items as $item ) {
 if ( ! $items ) {
 	return;
 }
-
-// Dots (below) cover every screen regardless of count; the thumbnail
-// row is a visual preview only and stays capped to one row.
-$thumb_items = array_slice( $items, 0, 5, true );
 ?>
 <section class="section product-software" id="software">
 	<div class="container">
@@ -53,31 +48,33 @@ $thumb_items = array_slice( $items, 0, 5, true );
 					<?php endforeach; ?>
 				</div>
 
-				<div class="showcase-visual">
-					<div class="showcase-media-stack">
-						<?php foreach ( $items as $i => $item ) : ?>
-							<?php $image_id = ! empty( $item['image_id'] ) ? (int) $item['image_id'] : 0; ?>
-							<?php if ( $image_id ) : ?>
-								<div class="showcase-fade showcase-media-panel" data-panel="sw-<?php echo esc_attr( $i ); ?>" <?php echo 0 === $i ? '' : 'hidden'; ?>>
-									<?php echo wp_get_attachment_image( $image_id, 'large' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- self-escaping. ?>
+				<div class="showcase-visual slider-gallery">
+					<div class="gallery-stage" data-slider>
+						<div class="gallery-track">
+							<?php foreach ( $items as $i => $item ) : ?>
+								<?php $image_id = ! empty( $item['image_id'] ) ? (int) $item['image_id'] : 0; ?>
+								<div class="gallery-slide">
+									<?php
+									if ( $image_id ) {
+										echo wp_get_attachment_image( $image_id, 'large', false, array( 'loading' => 0 === $i ? 'eager' : 'lazy' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- self-escaping.
+									}
+									?>
 								</div>
-							<?php endif; ?>
-						<?php endforeach; ?>
+							<?php endforeach; ?>
+						</div>
+						<?php if ( count( $items ) > 1 ) : ?>
+							<div class="gallery-arrows">
+								<button class="gallery-arrow" type="button" data-slider-prev aria-label="<?php esc_attr_e( 'Previous screen', 'alrenas' ); ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+								<button class="gallery-arrow" type="button" data-slider-next aria-label="<?php esc_attr_e( 'Next screen', 'alrenas' ); ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+							</div>
+						<?php endif; ?>
 					</div>
 
 					<?php if ( count( $items ) > 1 ) : ?>
-						<div class="showcase-thumb-list" role="tablist" aria-label="<?php echo esc_attr( $product->get_name() ); ?> software">
-							<?php foreach ( $thumb_items as $i => $item ) : ?>
-								<?php $image_id = ! empty( $item['image_id'] ) ? (int) $item['image_id'] : 0; ?>
-								<button class="showcase-thumb<?php echo 0 === $i ? ' is-active' : ''; ?>" type="button" role="tab" aria-selected="<?php echo 0 === $i ? 'true' : 'false'; ?>" aria-label="<?php echo esc_attr( $item['title'] ); ?>" data-tab="sw-<?php echo esc_attr( $i ); ?>">
-									<span class="showcase-thumb-media"><?php echo $image_id ? wp_get_attachment_image( $image_id, 'thumbnail' ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- self-escaping. ?></span>
-								</button>
-							<?php endforeach; ?>
-						</div>
-
-						<div class="showcase-dots" role="tablist" aria-label="<?php esc_attr_e( 'Jump to software screen', 'alrenas' ); ?>">
+						<div class="gallery-thumbs" role="tablist" aria-label="<?php echo esc_attr( $product->get_name() ); ?> software">
 							<?php foreach ( $items as $i => $item ) : ?>
-								<button class="showcase-dot<?php echo 0 === $i ? ' is-active' : ''; ?>" type="button" role="tab" aria-selected="<?php echo 0 === $i ? 'true' : 'false'; ?>" aria-label="<?php echo esc_attr( $item['title'] ); ?>" data-tab="sw-<?php echo esc_attr( $i ); ?>"></button>
+								<?php $image_id = ! empty( $item['image_id'] ) ? (int) $item['image_id'] : 0; ?>
+								<button class="gallery-thumb<?php echo 0 === $i ? ' is-active' : ''; ?>" type="button" role="tab" aria-selected="<?php echo 0 === $i ? 'true' : 'false'; ?>" aria-label="<?php echo esc_attr( $item['title'] ); ?>" data-tab="sw-<?php echo esc_attr( $i ); ?>"><?php echo $image_id ? wp_get_attachment_image( $image_id, 'thumbnail', false, array( 'alt' => '', 'sizes' => '64px', 'loading' => 'lazy' ) ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- self-escaping. ?></button>
 							<?php endforeach; ?>
 						</div>
 					<?php endif; ?>

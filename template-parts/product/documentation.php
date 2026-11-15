@@ -40,7 +40,7 @@ if ( $document_url ) {
 <section class="documentation-section">
 	<div class="container documentation-card reveal">
 		<div class="documentation-icon" aria-hidden="true">
-			<svg viewBox="0 0 32 32"><path d="M9 4h10l5 5v19H9z"/><path d="M19 4v6h5M13 16h7M13 20h7"/></svg>
+			<?php echo alrenas_icon( 'document-text' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?>
 		</div>
 		<div class="documentation-copy">
 			<?php if ( $kicker ) : ?><span class="product-kicker"><?php echo esc_html( $kicker ); ?></span><?php endif; ?>

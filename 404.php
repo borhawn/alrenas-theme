@@ -14,6 +14,7 @@ $about_url    = home_url( '/about' );
 <main id="primary" class="site-main">
 	<section class="error-wrap">
 		<div class="error-card reveal">
+			<?php echo alrenas_signature( '', 'off' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?>
 			<div class="error-code"><span>404</span> <?php esc_html_e( 'Page not found', 'alrenas' ); ?></div>
 			<h1><?php esc_html_e( 'We could not find the page you were looking for.', 'alrenas' ); ?></h1>
 			<p><?php esc_html_e( 'The link may have changed or the page may no longer be available. You can return to the main site or continue to the most useful areas below.', 'alrenas' ); ?></p>

@@ -44,7 +44,7 @@ if ( ! $heading && ! $image_id ) {
 			<?php if ( $checks ) : ?>
 				<div class="feature-checks">
 					<?php foreach ( $checks as $check ) : ?>
-						<div class="feature-check"><span>✓</span><div><strong><?php echo esc_html( $check['title'] ); ?></strong><p><?php echo esc_html( $check['description'] ?? '' ); ?></p></div></div>
+						<div class="feature-check"><span aria-hidden="true"><?php echo alrenas_icon( 'check-circle' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?></span><div><strong><?php echo esc_html( $check['title'] ); ?></strong><p><?php echo esc_html( $check['description'] ?? '' ); ?></p></div></div>
 					<?php endforeach; ?>
 				</div>
 			<?php endif; ?>

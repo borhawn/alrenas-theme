@@ -14,8 +14,13 @@
 		<button type="button" class="quote-modal-close" data-quote-modal-close aria-label="<?php esc_attr_e( 'Close', 'alrenas' ); ?>">&times;</button>
 
 		<div class="quote-modal-panel" data-quote-modal-panel="form">
-			<span class="eyebrow"><?php esc_html_e( 'Request pricing', 'alrenas' ); ?></span>
-			<h2 id="quote-modal-title"><?php esc_html_e( 'Get a Quote', 'alrenas' ); ?></h2>
+			<div class="contact-form-head">
+				<?php echo alrenas_signature( 'sig-crest' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?>
+				<div>
+					<h2 id="quote-modal-title"><?php esc_html_e( 'Get a Quote', 'alrenas' ); ?></h2>
+					<p class="quote-modal-lead"><?php esc_html_e( "Tell us who you are and we'll send pricing for your facility.", 'alrenas' ); ?></p>
+				</div>
+			</div>
 
 			<form data-quote-form novalidate>
 				<?php // The AJAX nonce is supplied via wp_localize_script() in inc/quotes/frontend.php, not a form field. ?>
@@ -25,10 +30,11 @@
 					<img class="quote-product-thumb" data-quote-modal-image src="" alt="">
 					<div class="quote-product-info">
 						<span class="quote-product-name" data-quote-modal-product-name></span>
-						<label class="quote-product-qty">
-							<span><?php esc_html_e( 'Quantity', 'alrenas' ); ?></span>
-							<input type="number" name="quantity" min="1" max="999" step="1" value="1" inputmode="numeric">
-						</label>
+						<div class="quote-product-qty" role="group" aria-label="<?php esc_attr_e( 'Quantity', 'alrenas' ); ?>" data-quote-qty>
+							<button type="button" class="quote-qty-btn" data-quote-qty-step="-1" aria-label="<?php esc_attr_e( 'One fewer', 'alrenas' ); ?>"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+							<input type="number" name="quantity" min="1" max="999" step="1" value="1" inputmode="numeric" aria-label="<?php esc_attr_e( 'Quantity', 'alrenas' ); ?>">
+							<button type="button" class="quote-qty-btn" data-quote-qty-step="1" aria-label="<?php esc_attr_e( 'One more', 'alrenas' ); ?>"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6v12M6 12h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+						</div>
 					</div>
 				</div>
 
@@ -48,8 +54,8 @@
 						<input type="tel" name="phone" autocomplete="tel">
 					</label>
 					<label class="quote-field">
-						<span><?php esc_html_e( 'Company or Clinic Name', 'alrenas' ); ?> <small><?php esc_html_e( '(optional)', 'alrenas' ); ?></small></span>
-						<input type="text" name="company" autocomplete="organization">
+						<span><?php esc_html_e( 'Company or Clinic Name', 'alrenas' ); ?> <em>*</em></span>
+						<input type="text" name="company" required autocomplete="organization">
 					</label>
 				</div>
 				<label class="quote-field">
@@ -68,10 +74,16 @@
 				<button type="submit" class="btn btn-primary quote-form-submit" data-quote-submit>
 					<span data-quote-submit-label><?php esc_html_e( 'Send Request', 'alrenas' ); ?></span>
 				</button>
+				<p class="quote-form-note"><?php esc_html_e( "We'll reply by email with pricing and next steps.", 'alrenas' ); ?></p>
+				<?php $quote_note = alrenas_get_site_content( 'sp_quote_note', esc_html__( 'Quoted according to your facility, intended use, configuration and support requirements — not sold as a fixed-price ecommerce product.', 'alrenas' ) ); ?>
+				<?php if ( $quote_note ) : ?>
+					<p class="quote-form-note quote-form-terms"><?php echo esc_html( $quote_note ); ?></p>
+				<?php endif; ?>
 			</form>
 		</div>
 
 		<div class="quote-modal-panel" data-quote-modal-panel="success" hidden>
+			<?php echo alrenas_signature(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?>
 			<div class="quote-success-status">
 				<span class="status-dot" aria-hidden="true"></span>
 				<span><?php esc_html_e( 'Request received', 'alrenas' ); ?></span>

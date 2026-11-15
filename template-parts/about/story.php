@@ -35,6 +35,6 @@ $saved_points = alrenas_get_site_content( 'about_story_points', array() );
 		$title       = ! empty( $saved['title'] ) ? $saved['title'] : $default['title'];
 		$description = ! empty( $saved['description'] ) ? $saved['description'] : $default['description'];
 		?>
-		<div><span aria-hidden="true">✓</span><div><strong><?php echo esc_html( $title ); ?></strong><p><?php echo esc_html( $description ); ?></p></div></div>
+		<div><span aria-hidden="true"><?php echo alrenas_icon( 'check-circle' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?></span><div><strong><?php echo esc_html( $title ); ?></strong><p><?php echo esc_html( $description ); ?></p></div></div>
 	<?php endforeach; ?>
 </div></div></div></section>

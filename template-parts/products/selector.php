@@ -35,6 +35,6 @@ $saved_items = alrenas_get_site_content( 'products_selector_items', array() );
 		$description = ! empty( $saved['description'] ) ? $saved['description'] : $default['description'];
 		$chip        = ! empty( $saved['chip'] ) ? $saved['chip'] : $default['chip'];
 		?>
-		<div class="selector-item"><strong><?php echo esc_html( $title ); ?></strong><p><?php echo esc_html( $description ); ?></p><?php if ( $chip ) : ?><span class="chip <?php echo esc_attr( $default['chip_class'] ); ?>"><?php echo esc_html( $chip ); ?></span><?php endif; ?></div>
+		<?php $selector_icons = array( 1 => 'scale', 2 => 'running-round', 3 => 'shield-user' ); ?><div class="selector-item"><?php echo isset( $selector_icons[ $index ] ) ? alrenas_icon( $selector_icons[ $index ], 'icon-lead' ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?><strong><?php echo esc_html( $title ); ?></strong><p><?php echo esc_html( $description ); ?></p><?php if ( $chip ) : ?><span class="chip <?php echo esc_attr( $default['chip_class'] ); ?>"><?php echo esc_html( $chip ); ?></span><?php endif; ?></div>
 	<?php endforeach; ?>
 </div></div></section>

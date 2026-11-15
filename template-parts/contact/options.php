@@ -29,6 +29,6 @@ $saved_options = alrenas_get_site_content( 'contact_options_items', array() );
 		$title       = ! empty( $saved['title'] ) ? $saved['title'] : $default['title'];
 		$description = ! empty( $saved['description'] ) ? $saved['description'] : $default['description'];
 		?>
-		<button type="button" class="contact-option<?php echo 1 === $index ? ' is-active' : ''; ?>" data-contact-intent="<?php echo esc_attr( $title ); ?>"><small><?php echo esc_html( str_pad( $index, 2, '0', STR_PAD_LEFT ) ); ?></small><strong><?php echo esc_html( $title ); ?></strong><span><?php echo esc_html( $description ); ?></span></button>
+		<button type="button" class="contact-option<?php echo 1 === $index ? ' is-active' : ''; ?>" data-contact-intent="<?php echo esc_attr( $title ); ?>"><?php $option_icons = array( 1 => 'compass', 2 => 'tag-price', 3 => 'monitor-camera', 4 => 'headphones-round-sound' ); ?><small><?php echo isset( $option_icons[ $index ] ) ? alrenas_icon( $option_icons[ $index ] ) : esc_html( str_pad( $index, 2, '0', STR_PAD_LEFT ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?></small><strong><?php echo esc_html( $title ); ?></strong><span><?php echo esc_html( $description ); ?></span></button>
 	<?php endforeach; ?>
 </div></div></section>

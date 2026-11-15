@@ -29,6 +29,6 @@ $saved_cards = alrenas_get_site_content( 'about_value_cards', array() );
 		$title       = ! empty( $saved['title'] ) ? $saved['title'] : $default['title'];
 		$description = ! empty( $saved['description'] ) ? $saved['description'] : $default['description'];
 		?>
-		<article class="value-card reveal"><span class="value-number"><?php echo esc_html( str_pad( $index, 2, '0', STR_PAD_LEFT ) ); ?></span><h3><?php echo esc_html( $title ); ?></h3><p><?php echo esc_html( $description ); ?></p></article>
+		<?php $is_last_card = array_key_last( $card_defaults ) === $index; ?><article class="value-card<?php echo $is_last_card ? ' has-corner' : ''; ?> reveal"><?php echo $is_last_card ? alrenas_signature( 'sig-corner br' ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?><span class="value-number"><?php echo esc_html( str_pad( $index, 2, '0', STR_PAD_LEFT ) ); ?></span><h3><?php echo esc_html( $title ); ?></h3><p><?php echo esc_html( $description ); ?></p></article>
 	<?php endforeach; ?>
 </div></div></section>

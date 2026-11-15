@@ -46,9 +46,12 @@ nav?.querySelectorAll('a').forEach(link => {
   });
 });
 
+// The open menu fills the screen, so a tap anywhere that isn't a link or button in it
+// (the empty space around the items) closes it, as does a tap outside it.
 document.addEventListener('click', (e) => {
   if (!body.classList.contains('menu-open')) return;
-  if (nav?.contains(e.target) || navToggle?.contains(e.target)) return;
+  if (navToggle?.contains(e.target)) return;
+  if (nav?.contains(e.target) && e.target.closest('a, button')) return;
   closeNav();
 });
 

@@ -34,7 +34,7 @@ if ( ! $tabs ) {
 		<div class="workflow-tabs" data-tabs>
 			<div class="workflow-tab-list reveal" role="tablist" aria-label="<?php echo esc_attr( $product->get_name() ); ?> workflow">
 				<?php foreach ( array_values( $tabs ) as $i => $tab ) : ?>
-					<button class="workflow-tab<?php echo 0 === $i ? ' is-active' : ''; ?>" type="button" role="tab" aria-selected="<?php echo 0 === $i ? 'true' : 'false'; ?>" data-tab="tab-<?php echo esc_attr( $i ); ?>"><span><?php echo esc_html( str_pad( $i + 1, 2, '0', STR_PAD_LEFT ) ); ?></span> <?php echo esc_html( $tab['label'] ); ?></button>
+					<button class="workflow-tab<?php echo 0 === $i ? ' is-active' : ''; ?>" type="button" role="tab" aria-selected="<?php echo 0 === $i ? 'true' : 'false'; ?>" data-tab="tab-<?php echo esc_attr( $i ); ?>" style="--i:<?php echo (int) $i; ?>"><span><?php echo esc_html( str_pad( $i + 1, 2, '0', STR_PAD_LEFT ) ); ?></span> <?php echo esc_html( $tab['label'] ); ?><i aria-hidden="true"></i></button>
 				<?php endforeach; ?>
 			</div>
 
@@ -44,7 +44,7 @@ if ( ! $tabs ) {
 					$image_id   = ! empty( $tab['image_id'] ) ? (int) $tab['image_id'] : 0;
 					$highlights = ! empty( $tab['highlights'] ) ? array_filter( array_map( 'trim', explode( ',', $tab['highlights'] ) ) ) : array();
 					?>
-					<article class="workflow-panel" data-panel="tab-<?php echo esc_attr( $i ); ?>" <?php echo 0 === $i ? '' : 'hidden'; ?>>
+					<article class="workflow-panel" data-panel="tab-<?php echo esc_attr( $i ); ?>" style="--i:<?php echo (int) $i; ?>" <?php echo 0 === $i ? '' : 'hidden'; ?>>
 						<div class="workflow-copy" <?php echo $image_id ? '' : 'style="grid-column:1/-1"'; ?>>
 							<?php if ( ! empty( $tab['kicker'] ) ) : ?><span class="product-kicker"><?php echo esc_html( $tab['kicker'] ); ?></span><?php endif; ?>
 							<?php if ( ! empty( $tab['heading'] ) ) : ?><h3><?php echo esc_html( $tab['heading'] ); ?></h3><?php endif; ?>

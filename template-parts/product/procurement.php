@@ -1,7 +1,7 @@
 <?php
 /**
  * Single-product "before you quote" section (4 questions to prompt the
- * visitor to think through before requesting a quote).
+ * visitor to think through before requesting a quote), each led by a Solar icon.
  *
  * @package Alrenas
  */
@@ -38,8 +38,8 @@ if ( ! $heading && ! $items ) {
 		</div>
 		<?php if ( $items ) : ?>
 			<div class="procurement-list reveal">
-				<?php foreach ( $items as $item ) : ?>
-					<article class="procurement-item"><strong><?php echo esc_html( $item['title'] ); ?></strong><p><?php echo esc_html( $item['description'] ?? '' ); ?></p></article>
+				<?php foreach ( $items as $i => $item ) : ?>
+					<article class="procurement-item"><?php echo alrenas_section_icon( 'solar', $item['icon'] ?? '', $item['title'], $i ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?><strong><?php echo esc_html( $item['title'] ); ?></strong><p><?php echo esc_html( $item['description'] ?? '' ); ?></p></article>
 				<?php endforeach; ?>
 			</div>
 		<?php endif; ?>

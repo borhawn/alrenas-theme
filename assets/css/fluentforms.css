@@ -172,6 +172,7 @@
 	.contact-form .fluentform .ff-name-field-wrapper .ff-t-container,
 	.contact-form-card .fluentform .ff-name-field-wrapper .ff-t-container {
 		grid-template-columns: 1fr !important;
+		row-gap: 12px !important; /* stacked, the names keep the form's own 12px step */
 	}
 
 	.contact-form .fluentform button.ff-btn-submit,

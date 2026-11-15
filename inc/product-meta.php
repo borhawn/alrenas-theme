@@ -282,6 +282,19 @@ function alrenas_pm_textarea( $name, $label, $value, $placeholder = '' ) {
 }
 
 /**
+ * Generic dropdown meta field.
+ *
+ * @param array $options Value => label.
+ */
+function alrenas_pm_select( $name, $label, $value, $options ) {
+	echo '<p class="alrenas-pm-field"><label>' . esc_html( $label ) . '</label><select name="' . esc_attr( $name ) . '">';
+	foreach ( $options as $option => $option_label ) {
+		echo '<option value="' . esc_attr( $option ) . '"' . selected( (string) $value, (string) $option, false ) . '>' . esc_html( $option_label ) . '</option>';
+	}
+	echo '</select></p>';
+}
+
+/**
  * Generic media-picker field (image or any file type).
  */
 function alrenas_pm_media( $name, $label, $attachment_id, $picker_title ) {
@@ -328,6 +341,8 @@ function alrenas_pm_fixed_repeater( $meta_key, $count, $fields, $saved, $item_la
 				<?php $value = isset( $item[ $key ] ) ? $item[ $key ] : ''; ?>
 				<?php if ( 'textarea' === $field['type'] ) : ?>
 					<?php alrenas_pm_textarea( "_alrenas_{$meta_key}[{$i}][{$key}]", $field['label'], $value, $field['placeholder'] ?? '' ); ?>
+				<?php elseif ( 'select' === $field['type'] ) : ?>
+					<?php alrenas_pm_select( "_alrenas_{$meta_key}[{$i}][{$key}]", $field['label'], $value, $field['options'] ); ?>
 				<?php else : ?>
 					<?php alrenas_pm_text( "_alrenas_{$meta_key}[{$i}][{$key}]", $field['label'], $value, $field['placeholder'] ?? '' ); ?>
 				<?php endif; ?>
@@ -440,6 +455,7 @@ function alrenas_render_purpose_meta_box( $post ) {
 		'purpose_items',
 		ALRENAS_PRODUCT_PURPOSE_COUNT,
 		array(
+			'icon'        => array( 'label' => __( 'Icon (Solar)', 'alrenas' ), 'type' => 'select', 'options' => alrenas_icon_choices( 'solar' ) ),
 			'step'        => array( 'label' => __( 'Step label', 'alrenas' ), 'type' => 'text', 'placeholder' => __( 'e.g. Baseline', 'alrenas' ) ),
 			'title'       => array( 'label' => __( 'Title', 'alrenas' ), 'type' => 'text', 'placeholder' => __( 'e.g. Assess before increasing difficulty', 'alrenas' ) ),
 			'description' => array( 'label' => __( 'Description', 'alrenas' ), 'type' => 'textarea', 'placeholder' => __( 'e.g. Use static and dynamic assessments to understand the patient\'s current balance...', 'alrenas' ) ),
@@ -527,6 +543,7 @@ function alrenas_render_applications_meta_box( $post ) {
 		'applications_items',
 		ALRENAS_PRODUCT_APPLICATION_COUNT,
 		array(
+			'icon'        => array( 'label' => __( 'Icon (Health Icons)', 'alrenas' ), 'type' => 'select', 'options' => alrenas_icon_choices( 'health' ) ),
 			'title'       => array( 'label' => __( 'Title', 'alrenas' ), 'type' => 'text', 'placeholder' => __( 'e.g. Orthopedic rehabilitation', 'alrenas' ) ),
 			'description' => array( 'label' => __( 'Description', 'alrenas' ), 'type' => 'textarea', 'placeholder' => __( 'e.g. Progress balance, weight transfer and proprioceptive control...', 'alrenas' ) ),
 		),
@@ -555,6 +572,7 @@ function alrenas_render_procurement_meta_box( $post ) {
 		'procurement_items',
 		ALRENAS_PRODUCT_PROCUREMENT_COUNT,
 		array(
+			'icon'        => array( 'label' => __( 'Icon (Solar)', 'alrenas' ), 'type' => 'select', 'options' => alrenas_icon_choices( 'solar' ) ),
 			'title'       => array( 'label' => __( 'Title', 'alrenas' ), 'type' => 'text', 'placeholder' => __( 'e.g. Patient groups', 'alrenas' ) ),
 			'description' => array( 'label' => __( 'Description', 'alrenas' ), 'type' => 'textarea', 'placeholder' => __( 'e.g. Neurological, orthopedic, geriatric, sports or mixed rehabilitation.', 'alrenas' ) ),
 		),
@@ -659,10 +677,10 @@ function alrenas_save_product_meta( $post_id ) {
 	}
 
 	update_post_meta( $post_id, '_alrenas_proof_stats', alrenas_sanitize_pm_repeater( $_POST['_alrenas_proof_stats'] ?? null, ALRENAS_PRODUCT_PROOF_COUNT, array( 'value' => 'text', 'label' => 'text' ) ) );
-	update_post_meta( $post_id, '_alrenas_purpose_items', alrenas_sanitize_pm_repeater( $_POST['_alrenas_purpose_items'] ?? null, ALRENAS_PRODUCT_PURPOSE_COUNT, array( 'step' => 'text', 'title' => 'text', 'description' => 'textarea' ) ) );
+	update_post_meta( $post_id, '_alrenas_purpose_items', alrenas_sanitize_pm_repeater( $_POST['_alrenas_purpose_items'] ?? null, ALRENAS_PRODUCT_PURPOSE_COUNT, array( 'icon' => 'text', 'step' => 'text', 'title' => 'text', 'description' => 'textarea' ) ) );
 	update_post_meta( $post_id, '_alrenas_feature_checks', alrenas_sanitize_pm_repeater( $_POST['_alrenas_feature_checks'] ?? null, ALRENAS_PRODUCT_FEATURE_COUNT, array( 'title' => 'text', 'description' => 'textarea' ) ) );
-	update_post_meta( $post_id, '_alrenas_applications_items', alrenas_sanitize_pm_repeater( $_POST['_alrenas_applications_items'] ?? null, ALRENAS_PRODUCT_APPLICATION_COUNT, array( 'title' => 'text', 'description' => 'textarea' ) ) );
-	update_post_meta( $post_id, '_alrenas_procurement_items', alrenas_sanitize_pm_repeater( $_POST['_alrenas_procurement_items'] ?? null, ALRENAS_PRODUCT_PROCUREMENT_COUNT, array( 'title' => 'text', 'description' => 'textarea' ) ) );
+	update_post_meta( $post_id, '_alrenas_applications_items', alrenas_sanitize_pm_repeater( $_POST['_alrenas_applications_items'] ?? null, ALRENAS_PRODUCT_APPLICATION_COUNT, array( 'icon' => 'text', 'title' => 'text', 'description' => 'textarea' ) ) );
+	update_post_meta( $post_id, '_alrenas_procurement_items', alrenas_sanitize_pm_repeater( $_POST['_alrenas_procurement_items'] ?? null, ALRENAS_PRODUCT_PROCUREMENT_COUNT, array( 'icon' => 'text', 'title' => 'text', 'description' => 'textarea' ) ) );
 
 	update_post_meta( $post_id, '_alrenas_workflow_tabs', alrenas_sanitize_pm_dynamic_repeater(
 		$_POST['_alrenas_workflow_tabs'] ?? null,

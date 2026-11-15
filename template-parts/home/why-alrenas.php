@@ -48,7 +48,7 @@ $saved_items = alrenas_get_site_content( 'why_items', array() );
 				$title       = ! empty( $saved['title'] ) ? $saved['title'] : $default['title'];
 				$description = ! empty( $saved['description'] ) ? $saved['description'] : $default['description'];
 				?>
-				<article><span class="check" aria-hidden="true">✓</span><div><h3><?php echo esc_html( $title ); ?></h3><p><?php echo esc_html( $description ); ?></p></div></article>
+				<?php $why_icons = array( 1 => 'shield-check', 2 => 'graph-new-up', 3 => 'clipboard-check', 4 => 'hand-shake' ); ?><article><span class="check" aria-hidden="true"><?php echo isset( $why_icons[ $index ] ) ? alrenas_icon( $why_icons[ $index ] ) : '✓'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?></span><div><h3><?php echo esc_html( $title ); ?></h3><p><?php echo esc_html( $description ); ?></p></div></article>
 			<?php endforeach; ?>
 		</div>
 	</div>

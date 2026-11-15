@@ -1,0 +1,1118 @@
+/* Alrenas design system, version 2.
+ *
+ * Loaded last on every frontend view (see inc/brand.php), on top of the page
+ * stylesheets, so the original CSS stays intact and this layer can be removed
+ * in one place. Source of truth: the "Alrenas" design system artifact.
+ *
+ * Principles: flat fields of colour, tone steps instead of borders, no shadows
+ * at rest, pill controls, one type scale, teal kept for the signature.
+ * Hairline and shadow removals use !important because the page stylesheets
+ * repeat them in many media-query variants.
+ */
+
+/* ---------- Tokens ---------- */
+:root {
+	--blue-700: #0f5f9d;
+	--blue-800: #0b548d;
+	--blue-600: #1774b7;
+	--blue-100: #e8f4fb;
+	--blue-200: #d8e9f5; /* icon tiles: one step deeper, so they read on white and on canvas bands */
+	--blue-050: #f3f9fc;
+	--teal-600: #3e8f83;
+	--teal-700: #2e796f;
+	--teal-100: #e7f5f1;
+	--navy-900: #102d3b;
+	--ink-900: #173241;
+	--ink-700: #36515f;
+	--ink-600: #566d79;
+	--surface: #ffffff;
+	--canvas: #eef4f7;
+	--field-line: #7d97a4;
+	--line: #d9e5ea;
+	--warm: #f7f5f0;
+	--warm-200: #f0ece3;
+	--warm-700: #766953;
+	--danger: #b3261e;
+	--danger-bg: #fdecec;
+	--overlay: rgba(16, 45, 59, .6);
+	--radius-sm: 12px;
+	--radius: 24px;
+	--radius-lg: 24px;
+	--radius-md: 12px;
+	--radius-pill: 999px;
+	--shadow-float: 0 24px 64px rgba(16, 45, 59, .18);
+	--shadow-header: 0 8px 24px rgba(16, 45, 59, .07);
+	--shadow-soft: none;
+	--shadow-card: none;
+	--shadow: none;
+}
+
+/* ---------- Base ---------- */
+body { background: var(--surface); }
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 3px solid var(--blue-600); outline-offset: 3px; }
+
+h1, h2, h3, h4 { color: var(--ink-900); font-weight: 600; }
+/* Type scale: one size per role, fluid from a 375px phone to a 1440px desktop.
+   Display: the homepage and product heroes. Title: the h1 of every other page. Section: every
+   section's h2. Feature: large titles inside a section (product rows, solution cards, tabs).
+   Card: card and list-item titles. Prose: headings inside articles and editor content.
+   The roles are applied at the end of this file, after every component rule. */
+:root {
+	--fs-display: clamp(40px, calc(33px + 1.88vw), 60px);
+	--fs-title: clamp(32px, calc(26.4px + 1.5vw), 48px);
+	--fs-section: clamp(28px, calc(23.8px + 1.13vw), 40px);
+	--fs-feature: clamp(24px, calc(21.2px + .75vw), 32px);
+	--fs-card: clamp(20px, calc(19.3px + .19vw), 22px);
+	--fs-prose-h2: clamp(26px, calc(23.9px + .56vw), 32px);
+	--fs-prose-h3: clamp(21px, calc(19.9px + .28vw), 24px);
+	--fs-form-title: clamp(24px, calc(22.6px + .38vw), 28px);
+}
+h1 { font-size: var(--fs-title); line-height: 1.06; letter-spacing: -.04em; }
+h2 { font-size: var(--fs-section); line-height: 1.1; letter-spacing: -.035em; }
+h3 { font-size: var(--fs-card); line-height: 1.2; letter-spacing: -.02em; }
+h4 { line-height: 1.25; letter-spacing: -.02em; font-weight: 700; }
+.hero-copy h1, .product-hero h1 { line-height: 1.04; letter-spacing: -.045em; }
+h1 span, h2 span, .hero-copy h1 span, .product-hero h1 span { color: inherit; }
+p { color: var(--ink-700); font-size: 18px; line-height: 1.6; }
+.lead, .hero-lead, .product-hero-lead { font-size: 21px; line-height: 1.5; }
+
+/* Section labels: sentence case, led by a short teal rule */
+.eyebrow, .product-kicker, .kicker, .solution-label, .error-code,
+.care-card-kicker, .contact-detail-item span, .purpose-item span,
+.discipline-panel > span, .dynamic-care-caption span, .hero-product-chip-text em {
+	text-transform: none !important;
+	letter-spacing: -.005em !important;
+}
+.eyebrow, .product-kicker, .kicker { font-family: Manrope, sans-serif; font-size: 15px; font-weight: 700; color: var(--blue-700); }
+.eyebrow, .product-kicker { display: inline-flex; align-items: center; gap: 10px; }
+.eyebrow::before, .product-kicker::before { content: ""; display: block !important; flex: none; width: 22px; height: 2px; border-radius: 99px; background: var(--teal-600) !important; }
+.error-code { font-size: 15px; }
+.discipline-panel > span { color: var(--teal-700); font-size: 14px; }
+.purpose-item span { font-size: 13px; }
+.hero-product-chip-text em { font-size: 12px; }
+.contact-detail-item span { color: var(--ink-600); font-size: 13px; }
+.care-card-kicker { font-size: 13px; }
+
+/* Home contact section: flat canvas band */
+.contact-section { background: var(--canvas) !important; border-top: 0 !important; }
+
+/* ---------- Buttons ---------- */
+.btn {
+	min-height: 52px;
+	padding: 0 26px;
+	border: 0;
+	border-radius: var(--radius-pill);
+	font-size: 15px;
+	box-shadow: none !important;
+	transition: background .2s ease, color .2s ease, transform .15s var(--ease);
+}
+.btn:hover { transform: none; }
+.btn:active { transform: scale(.97); }
+.btn-primary { background: var(--blue-700); color: #fff; }
+.btn-primary:hover { background: var(--blue-800); }
+.btn-secondary, .btn-quiet { background: var(--blue-100); color: var(--blue-700); }
+.btn-secondary:hover, .btn-quiet:hover { background: #d6ebf7; }
+.text-link { font-size: 15px; }
+.text-link:hover { color: var(--blue-800); }
+
+/* ---------- Chips, tags, badges ---------- */
+.chip, .product-tags span, .hero-audiences span, .solution-capabilities span,
+.product-clinical-tags span, .soft-points span, .certification-row span, .application-card span {
+	border: 0 !important;
+	box-shadow: none !important;
+	font-size: 13px;
+}
+.hero-audiences span, .product-clinical-tags span, .solution-capabilities span, .certification-row span { background: var(--canvas); color: var(--ink-700); }
+.product-row:nth-child(n) .product-tags span { background: var(--canvas); color: var(--ink-700); }
+.chip.teal { color: var(--teal-700); }
+.product-badge, .solution-label, .intent-badge {
+	border: 0 !important;
+	box-shadow: none !important;
+	background: #fff;
+	font-size: 13px;
+}
+.intent-badge { background: var(--teal-100); color: var(--teal-700); }
+.status-dot, .hero-status-dot { box-shadow: none !important; animation: none !important; width: 8px; height: 8px; }
+
+/* ---------- Header ---------- */
+.site-header { border-bottom: 0 !important; background: var(--surface); }
+.site-header::before { background: var(--surface) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.site-header.is-scrolled { box-shadow: var(--shadow-header); }
+.site-nav a::before { background: var(--blue-700) !important; border-radius: 2px; }
+.site-nav .sub-menu { border: 0 !important; border-radius: var(--radius) !important; box-shadow: var(--shadow-float) !important; }
+.menu-product-thumb::before { display: none !important; }
+
+/* ---------- Heroes: flat ground, no glows or rings ---------- */
+.hero, .page-hero, .product-hero, .error-wrap, .single-product .alrenas-woocommerce-main { background: var(--surface) !important; }
+.hero::before, .hero-soft-shape, .page-hero::after, .product-hero::before,
+.product-image::after, .solution-media::after, .site-cta-card::after,
+.error-wrap::before, .error-wrap::after, .product-hero-halo { display: none !important; }
+.hero-photo { border-radius: var(--radius); box-shadow: none; background: transparent !important; }
+.hero-photo::after { display: none; }
+.hero-panel-soft { background: var(--blue-100) !important; border: 0 !important; border-radius: var(--radius); }
+
+/* Floating labels on photos: solid, no glass */
+.hero-photo-caption, .hero-product-chip, .dynamic-care-caption {
+	background: #fff !important;
+	border: 0 !important;
+	box-shadow: none !important;
+	backdrop-filter: none !important;
+	-webkit-backdrop-filter: none !important;
+	border-radius: var(--radius-sm);
+}
+.hero-product-chip { border-radius: var(--radius-pill); }
+
+/* ---------- Product panels: flat blue fields ---------- */
+.product-image, .product-image--blue, .product-image--mint, .product-image--warm,
+.solution-media, .solution-card:nth-child(n) .solution-media, .gallery-main,
+.related-card-media, .software-media { background: var(--blue-100) !important; border: 0 !important; }
+.product-image img, .product-hero-visual > img { filter: none; }
+
+/* ---------- Cards: tone steps, no borders or resting shadows ---------- */
+.product-row, .solution-card, .article-card, .feature-article, .related-card, .value-card,
+.mission-point, .quality-badge, .aside-card, .error-path, .care-card, .discipline-layout,
+.workflow-panel, .setting-card, .application-card, .procurement-item, .accessory-card,
+.purpose-item, .documentation-card, .contact-form, .contact-form-card, .quote-view-card,
+.clinical-note, .progress-callout, .contact-map, .quote-note, .inquiry-type, .inquiry-choice > div,
+.article-toc, .selector-grid, .contact-option-grid, .woocommerce ul.products li.product,
+.single-product div.product .woocommerce-product-gallery__wrapper {
+	border: 0 !important;
+	box-shadow: none !important;
+}
+.product-row, .solution-card, .article-card, .feature-article, .related-card, .value-card,
+.mission-point, .quality-badge, .aside-card, .error-path, .care-card, .discipline-layout,
+.workflow-panel, .application-card, .procurement-item, .accessory-card, .purpose-item,
+.documentation-card, .contact-form, .contact-form-card { border-radius: var(--radius); }
+.article-card:hover, .error-path:hover, .related-card:hover { box-shadow: none !important; transform: none; }
+.article-card:hover h3, .related-card:hover h3 { color: var(--blue-700); }
+.mission-point, .quality-badge, .feature-article, .related-card { background: var(--surface); }
+.feature-article:hover h2 { color: var(--blue-700); }
+.error-path { background: var(--canvas); }
+.value-card p, .mission-point p { font-size: 16px; }
+
+/* Sections that hold white cards sit on canvas */
+.products, .solutions, .care-values, .resources, .related-resources, .related-products,
+.contact-main, .faq-section { background: var(--canvas); }
+
+/* ---------- Lists and grids: spacing instead of hairlines ---------- */
+.story-points, .story-points > div, .why-list, .why-list article, .about-story-list > div,
+.care-feature-list, .care-feature-list article, .feature-checks, .feature-check,
+.quote-step, .contact-detail-item, .article-disclaimer, .footer-bottom, .care-list span,
+.discipline-tabs, .discipline-tab, .workflow-tab-list, .product-care-strip-grid > div,
+.details-accordions, .product-proof, .clinical-note-band, .story-media > img {
+	border-top: 0 !important;
+	border-bottom: 0 !important;
+	border-left: 0 !important;
+	border-right: 0 !important;
+}
+.why-list article, .care-feature-list article, .feature-check, .story-points > div { padding-top: 20px; padding-bottom: 20px; }
+.footer-bottom { margin-top: 56px; }
+
+/* Grids that were divided by rules become separate tiles */
+.selector-grid, .contact-option-grid, .product-proof-grid { gap: 8px; border-radius: 0; overflow: visible; background: transparent; }
+.selector-item, .contact-option, .product-proof-grid > div:nth-child(n) { border: 0 !important; border-radius: var(--radius); background: var(--canvas); }
+.contact-option:hover, .contact-option.is-active { background: var(--blue-100); }
+.product-proof { background: var(--surface); }
+.product-proof-grid > div:nth-child(n) { padding: 22px 26px; }
+
+/* ---------- Accordion: one component for specifications, FAQ and the mobile workflow ----------
+   Tone rows 8px apart, a plus that turns into a minus, and content that grows open
+   (max-height, padding and opacity together). Only the resting row colour differs per
+   section, so each row stands one tone step off its own band. */
+.faq-list, .details-accordions { border: 0 !important; display: grid; gap: 8px; }
+.faq-item, .detail-item { border: 0 !important; border-radius: var(--radius-sm); background: var(--surface); padding: 0 24px; transition: background .2s ease; }
+.faq-item.is-open, .detail-item.is-open { background: var(--blue-100); }
+.detail-item { background: var(--canvas); }
+.faq-item button, .detail-trigger { min-height: 78px; padding: 18px 0; font-size: 18px; line-height: 1.3; color: var(--ink-900); }
+.faq-item button i, .detail-trigger i, .workflow-tab i { width: 18px; height: 18px; position: relative; flex: 0 0 auto; }
+.faq-item button i::before, .faq-item button i::after,
+.detail-trigger i::before, .detail-trigger i::after,
+.workflow-tab i::before, .workflow-tab i::after { content: ""; position: absolute; background: var(--blue-700); border-radius: 2px; transition: transform .25s ease; }
+.faq-item button i::before, .detail-trigger i::before, .workflow-tab i::before { width: 14px; height: 2px; left: 2px; top: 8px; }
+.faq-item button i::after, .detail-trigger i::after, .workflow-tab i::after { width: 2px; height: 14px; left: 8px; top: 2px; }
+.faq-item.is-open button i::after, .detail-item.is-open .detail-trigger i::after, .workflow-tab.is-open i::after { transform: rotate(90deg); }
+.faq-answer, .detail-content { transition: max-height .3s ease, padding .3s ease, opacity .25s ease; }
+.faq-answer p { font-size: 17px; }
+
+/* Spec list: alternating tone rows */
+.spec-list > div { border: 0 !important; padding: 0 16px; border-radius: var(--radius-sm); }
+.spec-list > div:nth-child(odd) { background: var(--canvas); }
+.spec-list dt, .spec-list dd { font-size: 15px; }
+
+/* Filter tabs: pills without outlines */
+.filter-tab { border: 0 !important; background: var(--canvas); font-size: 14px; }
+.filter-tab:hover, .filter-tab.is-active { background: var(--blue-700); color: #fff; }
+
+/* ---------- CTA, care strip, workflow ---------- */
+/* Site CTA: a white card on the canvas band, the signature bleeding off its bottom right */
+/* The band carries on from a canvas section above it; after any other ground it opens with its own space */
+.site-cta { padding: 0 0 96px !important; background: var(--canvas) !important; }
+.quality-band + .site-cta, .quote-explainer + .site-cta { padding-top: 96px !important; }
+/* Two sections on the same ground in a row share one gap, not two */
+.resources + .contact-section, .product-software + .clinical-applications { padding-top: 0 !important; }
+.site-cta-card { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr auto; gap: 64px; align-items: start; min-height: 350px; padding: 58px 64px; background: var(--surface) !important; border-radius: var(--radius); color: var(--ink-900); }
+.site-cta-card > div { position: relative; z-index: 2; }
+.site-cta-card .eyebrow { color: var(--blue-700); }
+.site-cta-card h2 { color: var(--ink-900); margin-top: 18px; max-width: 760px; }
+.site-cta-card p { color: var(--ink-700); max-width: 640px; margin-top: 18px; }
+.site-cta-actions { display: flex; flex-direction: column; gap: 10px; min-width: 190px; }
+.site-cta-actions .btn-secondary { border: 0; background: var(--blue-100); color: var(--blue-700); }
+.site-cta-actions .btn-secondary:hover { background: #d6ebf7; }
+.site-cta-card .sig-corner.br { bottom: -64px; right: 64px; height: 200px; }
+/* Tablet and phone: the mark shrinks into the top right corner, behind the copy, adding no height */
+@media (max-width: 860px) {
+	.site-cta-card { grid-template-columns: 1fr; gap: 34px; min-height: 0; padding: 48px; }
+	.site-cta-actions { position: relative; z-index: 2; flex-direction: row; flex-wrap: wrap; }
+	.site-cta-card .sig-corner.br { top: -20px; bottom: auto; right: 36px; height: 120px; }
+}
+@media (max-width: 640px) {
+	.site-cta { padding-bottom: 64px !important; }
+	.quality-band + .site-cta, .quote-explainer + .site-cta { padding-top: 64px !important; }
+	.care-strip-inner > p { white-space: normal; }
+	.site-cta-card { padding: 38px 24px; }
+	.site-cta-actions { flex-direction: column; align-items: stretch; }
+	.site-cta-card .sig-corner.br { top: -16px; right: 20px; height: 92px; }
+}
+.care-list span, .product-care-strip-grid > div { padding-left: 0; }
+.care-list { gap: 8px 28px; }
+.workflow-tab { border: 0 !important; background: var(--canvas); }
+.discipline-tab.is-active { box-shadow: none !important; background: var(--blue-100); }
+
+/* ---------- Media ---------- */
+.story-small-image, .workflow-image--screen img, .dynamic-care-media > img, .video-embed { box-shadow: none !important; border-radius: var(--radius); }
+.documentation-icon { border: 0 !important; background: var(--blue-200); border-radius: var(--radius-sm); }
+.documentation-icon svg { stroke: var(--blue-700); }
+.setting-icon { box-shadow: none !important; }
+
+/* ---------- Forms: one field style ----------
+   Frameless tone fields: no border, a canvas fill one step off the white card, deepening to
+   blue-100 on hover. On focus the field turns white and gains a 2px blue-600 ring, which is
+   its focus indicator. The 1px transparent border keeps every field the height it had. */
+.contact-form input, .contact-form textarea, .contact-form select,
+.field input, .field select, .field textarea,
+.quote-field input, .quote-field textarea,
+.woocommerce input.input-text, .woocommerce textarea, .woocommerce select,
+.contact-form .fluentform input.ff-el-form-control, .contact-form .fluentform textarea.ff-el-form-control, .contact-form .fluentform select.ff-el-form-control,
+.contact-form-card .fluentform input.ff-el-form-control, .contact-form-card .fluentform textarea.ff-el-form-control, .contact-form-card .fluentform select.ff-el-form-control {
+	border: 1px solid transparent !important;
+	border-radius: var(--radius-sm) !important;
+	background: var(--canvas) !important;
+	color: var(--ink-900);
+	font-size: 17px;
+	box-shadow: none !important;
+	transition: background-color .2s ease, box-shadow .2s ease !important;
+}
+.contact-form input:hover, .contact-form textarea:hover, .contact-form select:hover,
+.field input:hover, .field select:hover, .field textarea:hover,
+.quote-field input:hover, .quote-field textarea:hover,
+.contact-form .fluentform .ff-el-form-control:hover, .contact-form-card .fluentform .ff-el-form-control:hover {
+	background: var(--blue-100) !important;
+}
+.contact-form input::placeholder, .contact-form textarea::placeholder,
+.field input::placeholder, .field textarea::placeholder,
+.quote-field input::placeholder, .quote-field textarea::placeholder,
+.contact-form-card .fluentform .ff-el-form-control::placeholder { color: var(--ink-600); opacity: 1; }
+.contact-form input:focus, .contact-form textarea:focus, .contact-form select:focus,
+.field input:focus, .field select:focus, .field textarea:focus,
+.quote-field input:focus, .quote-field textarea:focus,
+.woocommerce input.input-text:focus, .woocommerce textarea:focus, .woocommerce select:focus,
+.contact-form .fluentform .ff-el-form-control:focus, .contact-form-card .fluentform .ff-el-form-control:focus {
+	background: var(--surface) !important;
+	box-shadow: 0 0 0 2px var(--blue-600) !important;
+	outline: none;
+}
+/* A field that failed validation keeps its fill and gains a red ring instead */
+.fluentform .ff-el-is-error .ff-el-form-control { box-shadow: 0 0 0 2px #c0392b !important; }
+.contact-form .fluentform button.ff-btn-submit, .contact-form-card .fluentform button.ff-btn-submit {
+	border: 0 !important;
+	border-radius: var(--radius-pill) !important;
+	box-shadow: none !important;
+	min-height: 52px;
+	padding: 0 26px !important;
+}
+.contact-form .fluentform button.ff-btn-submit:hover, .contact-form-card .fluentform button.ff-btn-submit:hover { transform: none !important; box-shadow: none !important; }
+
+/* ---------- Quote view (customer page) ---------- */
+.quote-status-badge, .quote-items-table th { text-transform: none !important; letter-spacing: 0 !important; }
+.quote-item-thumb img { border: 0 !important; background: var(--canvas); }
+.quote-totals, .quote-totals-row.is-grand-total, .quote-customer-note { border-top: 0 !important; }
+
+/* ---------- Quote modal ---------- */
+.quote-modal { background: var(--overlay); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.quote-modal-card { border-radius: var(--radius); box-shadow: var(--shadow-float); }
+.quote-modal-close { width: 40px; height: 40px; border: 0; background: var(--canvas); }
+.quote-modal-panel h2 { margin: 0; line-height: 1.15; }
+.quote-modal-lead { margin: 12px 0 0; max-width: 400px; font-size: 17px; line-height: 1.5; }
+.quote-product-card { margin: 24px 0 32px; border: 0; background: var(--blue-100); }
+.quote-product-thumb { border: 0; }
+.quote-product-name { font-size: 17px; }
+.quote-field { color: var(--ink-700); font-size: 14px; font-weight: 600; margin-bottom: 16px; }
+.quote-field small { display: none; }
+/* Required fields: a red asterisk after the label, and a red outline when left empty on send */
+.quote-field em { display: inline; margin-left: 2px; color: var(--danger); font-style: normal; }
+.quote-field .is-invalid { border-color: var(--danger) !important; box-shadow: 0 0 0 3px var(--danger-bg) !important; }
+.quote-form-note { margin: 12px 0 0; color: var(--ink-600); font-size: 15px; text-align: center; }
+.quote-form-terms { margin-top: 6px; font-size: 13px; line-height: 1.45; }
+.quote-modal-panel[data-quote-modal-panel="success"] { text-align: center; }
+.quote-modal-panel[data-quote-modal-panel="success"] .sig { height: 88px; width: auto; margin: 8px auto 20px; }
+.quote-modal-panel[data-quote-modal-panel="success"] .quote-product-card { text-align: left; }
+.quote-success-status {
+	margin-bottom: 14px;
+	min-height: 32px;
+	padding: 0 14px;
+	border-radius: var(--radius-pill);
+	background: var(--teal-100);
+	color: var(--teal-700);
+	font-size: 13px;
+	letter-spacing: 0;
+	text-transform: none;
+}
+.quote-success-status .status-dot { box-shadow: none; }
+.quote-modal-panel[data-quote-modal-panel="success"] p { margin: 14px auto 24px; max-width: 420px; }
+
+/* ---------- 404 ---------- */
+.error-card h1 { line-height: 1.08; }
+.error-card .sig-off { height: 220px; width: auto; margin: 0 auto 32px; aspect-ratio: 400 / 380; }
+.error-code span { background: transparent; width: auto; height: auto; }
+
+/* ---------- Footer ---------- */
+.site-footer .footer-bottom { border-top: 0 !important; }
+
+/* ------------------------------------------------------------------
+ * Signature: the face of the brand.
+ * A tall blue-700 slab, a teal-600 square, a tall navy-900 slab (232 x 380).
+ * Printed by alrenas_signature(); animated by brand.js adding .animate.
+ * ------------------------------------------------------------------ */
+.sig { display: block; overflow: visible; aspect-ratio: 232 / 380; }
+.sig .b { fill: var(--blue-700); }
+.sig .t { fill: var(--teal-600); }
+.sig .n { fill: var(--navy-900); }
+.sig rect { transform-box: fill-box; transform-origin: center; }
+
+/* Hidden until it plays, only when scripts run (html.sig-ready is set inline in the head). */
+.sig-ready .sig:not(.animate):not(.sig-static) rect { opacity: 0; }
+
+/* "backwards" fill: the entrance lets go of the blocks once it ends, so hover transitions can move them. */
+.sig.animate .b { animation: sig-from-top .42s var(--ease) backwards; }
+.sig.animate .n { animation: sig-from-bottom .42s var(--ease) .08s backwards; }
+.sig.animate .t { animation: sig-pop .26s cubic-bezier(.34, 1.45, .64, 1) .3s backwards; }
+@keyframes sig-from-top { from { opacity: 0; transform: translateY(-32%); } }
+@keyframes sig-from-bottom { from { opacity: 0; transform: translateY(32%); } }
+@keyframes sig-pop { from { opacity: 0; transform: scale(.3); } }
+
+/* Balance cue: while a product is pointed at, the blue block settles down and the navy block
+   rises with the teal square on top of it, all by the same 15 units of the 380 grid, like a
+   scale tipping; everything returns on leave. Percentages are of each block's own height. */
+.sig .b, .sig .n, .sig .t { transition: transform .9s cubic-bezier(.22, .75, .25, 1); }
+/* The teal square also slides right until its right edge lines up with the navy block's
+   (40 units = 62.5% of its width), on the same 900ms curve so every block lands together. */
+.sig .t { transition: transform .9s cubic-bezier(.22, .75, .25, 1), translate .9s cubic-bezier(.22, .75, .25, 1); }
+.has-sway:hover .sig .b { transform: translateY(5%); }
+.has-sway:hover .sig .n { transform: translateY(-6.15%); }
+.has-sway:hover .sig .t { transform: translateY(-23.44%); translate: 62.5% 0; }
+
+/* Crest: above a heading where a popup or form opens */
+.sig-crest { height: 48px; width: auto; margin-bottom: 24px; }
+
+/* Corner: large, bleeding off the top right of a light panel */
+.sig-corner { position: absolute; z-index: 1; top: -24px; right: 28px; height: 220px; width: auto; pointer-events: none; }
+.sig-corner.br { top: auto; bottom: -72px; right: 24px; height: 180px; }
+.value-card.has-corner { position: relative; overflow: hidden; padding-bottom: 112px; }
+
+/* Platform: the product stands in front of the full signature on product pages */
+.product-hero-visual { background: var(--surface) !important; border: 0 !important; border-radius: 0; overflow: visible; }
+.product-hero-visual .sig-platform { position: absolute; z-index: 1; left: 58%; bottom: 0; height: 94%; width: auto; transform: translateX(-50%); }
+.product-hero-visual > img { position: absolute; z-index: 2; inset: 4% 0 5%; width: 100%; height: 91%; max-width: none; max-height: none; object-fit: contain; object-position: center; }
+.product-hero-visual::after { left: 18%; right: 18%; bottom: 2%; height: 26px; background: rgba(16, 45, 59, .2); filter: blur(12px); z-index: 1; }
+
+/* Peek: the signature standing behind a hero photo's top left corner, its teal square
+   resting exactly on the photo's top edge (teal bottom = 120/380 of the height). */
+.hero-media > .sig-peek, .hero-panel-soft > .sig-peek { position: absolute; z-index: 0; left: -48px; top: -82px; bottom: auto; height: 260px; width: auto; pointer-events: none; }
+.hero-media > .sig-peek { left: 32px; top: -72px; }
+.hero-panel-soft > .sig-peek { top: -48px; } /* clears the header by about 24px */
+.hero-media .hero-photo { z-index: 2; }
+.hero-panel-soft { overflow: visible !important; background: transparent !important; isolation: isolate; }
+.hero-panel-soft > img { position: relative; z-index: 1; border-radius: var(--radius); }
+.product-hero-visual .clinical-badge { z-index: 4; }
+
+/* Off balance (404 only): blue tips over, teal falls to the floor, navy stays standing */
+.sig-off .b { transform-origin: left bottom; transform: rotate(-9deg); }
+.sig-off .t { transform: translate(140px, 260px) rotate(12deg); }
+.sig-off.animate .b { animation: sig-off-b 1.5s var(--ease) both; }
+.sig-off.animate .t { animation: sig-off-t 1.6s both; }
+@keyframes sig-off-b { 0% { opacity: 0; transform: translateY(-32%); } 28% { opacity: 1; transform: none; } 62% { transform: none; } 100% { transform: rotate(-9deg); } }
+@keyframes sig-off-t { 0% { opacity: 0; transform: scale(.3); } 18% { opacity: 1; transform: none; } 58% { transform: none; animation-timing-function: cubic-bezier(.55, 0, 1, .45); } 86% { transform: translate(140px, 260px) rotate(14deg); } 93% { transform: translate(140px, 248px) rotate(10deg); } 100% { transform: translate(140px, 260px) rotate(12deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+	.sig rect, .sig.animate rect { animation: none !important; }
+	.has-sway:hover .sig .b, .has-sway:hover .sig .n, .has-sway:hover .sig .t { transform: none; translate: none; }
+	.sig-ready .sig rect { opacity: 1 !important; }
+	.product-row:hover .product-image img { transform: none; }
+	.btn:active { transform: none; }
+}
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 860px) {
+	.sig-corner { height: 180px; }
+	.product-hero-visual .sig-platform { height: 86%; }
+}
+@media (max-width: 640px) {
+	p { font-size: 17px; }
+	.lead, .hero-lead, .product-hero-lead { font-size: 18px; }
+	.sig-corner { height: 150px; right: 20px; }
+	.product-hero-visual .sig-platform { height: 84%; }
+	.hero-panel-soft > .sig-peek, .hero-media > .sig-peek { display: none; }
+	.error-card .sig-off { height: 170px; }
+}
+
+/* The home hero photo's left inset shrinks at these widths; keep the peek 48px left of it. */
+@media (max-width: 1100px) and (min-width: 861px) { .hero-media > .sig-peek { left: 2px; } }
+@media (max-width: 860px) and (min-width: 641px) { .hero-media > .sig-peek { left: 0; } }
+
+
+/* ------------------------------------------------------------------
+ * Icons: Solar "Linear" (inc/icons.php) and, for clinical subject sections, Health Icons
+ * "Outline" (inc/health-icons.php); one library per section. Always blue-700, single tone.
+ * Used to lead an item, never as decoration on their own.
+ * ------------------------------------------------------------------ */
+.icon { display: block; width: 24px; height: 24px; flex: none; color: var(--blue-700); }
+
+/* Why Alrenas list: icon tile instead of the check circle */
+.why-list .check { width: 48px; height: 48px; border-radius: var(--radius-sm); background: var(--blue-200); }
+.why-list article { grid-template-columns: 48px 1fr; gap: 20px; }
+.why-list .check .icon { width: 26px; height: 26px; }
+
+/* Contact options: icon in place of the 01-04 numbers */
+.contact-option small { display: block; margin-bottom: 14px; }
+.contact-option small .icon { box-sizing: content-box; width: 26px; height: 26px; padding: 11px; border-radius: var(--radius-sm); background: var(--blue-200); transition: background .2s ease; }
+/* The card itself turns blue-100 when hovered or chosen, so its tile steps to white */
+.contact-option:hover small .icon, .contact-option.is-active small .icon { background: var(--surface); }
+
+
+/* Mission points and product selector: icon above the title */
+.icon-lead { box-sizing: content-box; width: 26px; height: 26px; padding: 11px; margin-bottom: 16px; border-radius: var(--radius-sm); background: var(--blue-200); }
+.selector-item .icon-lead { margin-bottom: 18px; }
+
+/* Quote steps: icon tile instead of the numbered circle */
+.quote-step { grid-template-columns: 48px 1fr; }
+.quote-step > span { width: 48px; height: 48px; border-radius: var(--radius-sm); background: var(--blue-200); }
+.quote-step > span .icon { width: 24px; height: 24px; }
+
+/* Check marks: the check-circle icon, no teal disc */
+.about-story-list > div > span, .feature-check > span { width: 36px; height: 36px; display: grid; place-items: center; background: var(--blue-200); border-radius: var(--radius-sm); }
+.about-story-list > div > span .icon, .feature-check > span .icon { width: 22px; height: 22px; }
+
+/* Documentation tile */
+.documentation-icon .icon { width: 30px; height: 30px; }
+
+/* Footer contact links */
+.footer-menu--contact a { display: inline-flex; align-items: center; gap: 12px; }
+/* Each line leads with a 36px blue-100 tile holding its icon in blue-700 */
+.footer-menu--contact a::before { content: ""; flex: none; width: 36px; height: 36px; border-radius: var(--radius-sm); background: var(--blue-200) var(--footer-icon) center / 20px no-repeat; }
+.footer-menu--contact a[href^="mailto:"] { --footer-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.5%22%3E%3Cpath%20d%3D%22M2%2012c0-3.771%200-5.657%201.172-6.828S6.229%204%2010%204h4c3.771%200%205.657%200%206.828%201.172S22%208.229%2022%2012s0%205.657-1.172%206.828S17.771%2020%2014%2020h-4c-3.771%200-5.657%200-6.828-1.172S2%2015.771%202%2012Z%22/%3E%3Cpath%20stroke-linecap%3D%22round%22%20d%3D%22m6%208l2.159%201.8c1.837%201.53%202.755%202.295%203.841%202.295s2.005-.765%203.841-2.296L18%208%22/%3E%3C/g%3E%3C/svg%3E"); }
+.footer-menu--contact a[href^="tel:"] { --footer-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22%23000%22%20d%3D%22m16.1%2013.359l-.528-.532zm.456-.453l.529.532zm2.417-.317l-.358.66zm1.91%201.039l-.358.659zm.539%203.255l.529.532zm-1.42%201.412l-.53-.531zm-1.326.67l.07.747zm-9.86-4.238l.528-.532zM4.002%205.746l-.749.042zm6.474%201.451l.53.532zm.157-2.654l.6-.449zM9.374%202.86l-.601.45zM6.26%202.575l.53.532zm-1.57%201.56l-.528-.531zm7.372%207.362l.529-.532zm4.567%202.394l.455-.453l-1.058-1.064l-.455.453zm1.985-.643l1.91%201.039l.716-1.318l-1.91-1.038zm2.278%203.103l-1.42%201.413l1.057%201.063l1.42-1.412zm-2.286%201.867c-1.45.136-5.201.015-9.263-4.023l-1.057%201.063c4.432%204.407%208.65%204.623%2010.459%204.454zm-9.263-4.023c-3.871-3.85-4.512-7.087-4.592-8.492l-1.498.085c.1%201.768.895%205.356%205.033%209.47zm1.376-6.18l.286-.286L9.95%206.666l-.287.285zm.515-3.921L9.974%202.41l-1.201.899l1.26%201.684zM5.733%202.043l-1.57%201.56l1.058%201.064l1.57-1.56zm4.458%205.44c-.53-.532-.53-.532-.53-.53h-.002l-.003.004a1%201%200%200%200-.127.157c-.054.08-.113.185-.163.318a2.1%202.1%200%200%200-.088%201.071c.134.865.73%202.008%202.256%203.526l1.058-1.064c-1.429-1.42-1.769-2.284-1.832-2.692c-.03-.194.001-.29.01-.312q.009-.02%200-.006a.3.3%200%200%201-.03.039l-.01.01l-.01.009zm1.343%204.546c1.527%201.518%202.676%202.11%203.542%202.242c.443.068.8.014%201.071-.087a1.5%201.5%200%200%200%20.42-.236l.05-.045l.007-.006l.003-.003l.001-.002s.002-.001-.527-.533c-.53-.532-.528-.533-.528-.533l.002-.002l.002-.002l.006-.005l.01-.01l.038-.03q.014-.009-.007.002c-.025.009-.123.04-.32.01c-.414-.064-1.284-.404-2.712-1.824zm-1.56-9.62C8.954%201.049%206.95.834%205.733%202.044L6.79%203.107c.532-.529%201.476-.475%201.983.202zM4.752%205.704c-.02-.346.139-.708.469-1.036L4.163%203.604c-.537.534-.96%201.29-.909%202.184zm14.72%2012.06c-.274.274-.57.428-.865.455l.139%201.494c.735-.069%201.336-.44%201.784-.885zM11.006%207.73c.985-.979%201.058-2.527.229-3.635l-1.201.899c.403.539.343%201.246-.085%201.673zm9.52%206.558c.817.444.944%201.49.367%202.064l1.058%201.064c1.34-1.333.927-3.557-.71-4.446zm-3.441-.849c.384-.382%201.002-.476%201.53-.19l.716-1.317c-1.084-.59-2.428-.427-3.304.443z%22/%3E%3C/svg%3E"); }
+.footer-menu--contact a:not([href^="mailto:"]):not([href^="tel:"]) { --footer-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.5%22%3E%3Cpath%20d%3D%22M4%2010.143C4%205.646%207.582%202%2012%202s8%203.646%208%208.143c0%204.462-2.553%209.67-6.537%2011.531a3.45%203.45%200%200%201-2.926%200C6.553%2019.812%204%2014.606%204%2010.144Z%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2210%22%20r%3D%223%22/%3E%3C/g%3E%3C/svg%3E"); }
+
+/* About mission points sit on a white band: give them the canvas tone step */
+.about-mission .mission-point { background: var(--canvas); }
+
+/* ------------------------------------------------------------------
+ * UX pass (audit 2026-10-30): contrast, minimum text size, tap targets,
+ * heading length. Every value below fixes a measured failure.
+ * ------------------------------------------------------------------ */
+
+/* Contrast: secondary text in ink-600 (5.4:1), teal text in teal-700 (5.2:1) */
+.breadcrumbs, .breadcrumbs a { color: var(--ink-600); }
+.article-meta, .article-meta time { color: var(--ink-600); }
+.article-meta .category, .hero-product-chip-text em { color: var(--teal-700); }
+.purpose-item span, .application-card span { color: var(--blue-700); font-size: 13px; letter-spacing: 0; }
+.footer-bottom { color: var(--footer-muted); }
+
+/* Minimum text size: nothing readable below 13px */
+.hero-photo-caption small, .hero-photo-caption-text small, .hero-photo-caption-text span,
+.clinical-badge--top small, .clinical-badge--bottom span, .product-badge, .solution-label { font-size: 13px; }
+.hero-product-chip-text em, .hero-product-chip-text strong, .hero-product-chip b { font-size: 13px; }
+.footer-bottom, .footer-bottom a { font-size: 14px; }
+.value-number { font-size: 13px; }
+@media (max-width: 640px) {
+	.eyebrow, .product-kicker, .kicker { font-size: 14px; }
+}
+
+/* Tap targets: at least 24px tall, with the hit area grown rather than the text */
+.text-link { min-height: 32px; }
+.breadcrumbs a { display: inline-flex; align-items: center; min-height: 28px; }
+.site-footer a, .footer-menu a { display: inline-flex; align-items: center; min-height: 28px; }
+.article-toc a { display: block; padding-top: 5px; padding-bottom: 5px; }
+.showcase-dots { gap: 4px; }
+.showcase-dot { position: relative; width: 10px; height: 10px; margin: 7px; }
+.showcase-dot::after { content: ""; position: absolute; inset: -8px; }
+.showcase-dot.is-active { background: var(--blue-700); }
+
+/* Headings: balanced line breaks */
+h1, h2, h3 { text-wrap: balance; }
+
+/* Audit follow-ups */
+.workflow-tab span { color: var(--blue-700); font-size: 13px; }
+.workflow-tab.is-active span { color: var(--blue-700); }
+.contact-details a { display: inline-flex; align-items: center; min-height: 28px; }
+@media (max-width: 640px) {
+	.hero-copy .eyebrow, .hero .eyebrow { font-size: 14px; }
+}
+
+/* Text selection: the signature's navy with white text; inverted on the navy footer */
+::selection { background: var(--navy-900); color: #fff; }
+.site-footer ::selection { background: var(--blue-100); color: var(--navy-900); }
+
+/* Products and hero images stay still on hover: no lift, no zoom. The signature's balance
+   cue is the only movement on product areas. Blog and photo cards keep their hover zoom. */
+.hero-photo:hover > img,
+.product-row:hover .product-image img,
+.solution-card:hover .solution-media img,
+.product-hero-visual:hover > img,
+.gallery-main:hover img { transform: none !important; }
+.hero-product-chip:hover { transform: none !important; }
+.site-nav .sub-menu:has(.menu-item-product) a:hover,
+.site-nav .sub-menu:has(.menu-item-product) a:focus-visible { transform: none !important; }
+
+/* Hero reveal: the image (and the labels on it) in front of a Platform or Peek signature waits
+   while blue and navy enter, then rises in as the teal square pops (300ms), labels 200ms later.
+   Hidden only when scripts run (html.sig-ready); the Peek is hidden on phones, so its content
+   is never held back there. */
+.sig-ready .sig-platform:not(.animate) ~ * { opacity: 0; }
+@media (min-width: 641px) {
+	.sig-ready .sig-peek:not(.animate) ~ * { opacity: 0; }
+}
+/* Belt and braces: on phones the Peek is hidden, so nothing in front of it ever animates. */
+@media (max-width: 640px) {
+	.sig-peek.animate ~ img, .sig-peek.animate ~ .hero-photo { animation: none; }
+}
+.sig-platform.animate ~ img,
+.sig-peek.animate ~ img,
+.sig-peek.animate ~ .hero-photo { animation: sig-content-in .8s cubic-bezier(.22, .75, .25, 1) .3s backwards; }
+.sig-platform.animate ~ .clinical-badge,
+.sig-peek.animate ~ .hero-photo .hero-photo-caption,
+.sig-peek.animate ~ .hero-photo .hero-product-chip { animation: sig-label-in .6s cubic-bezier(.22, .75, .25, 1) .5s backwards; }
+@keyframes sig-content-in { from { opacity: 0; transform: translateY(14px) scale(.985); } }
+@keyframes sig-label-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) {
+	.sig-ready .sig-platform:not(.animate) ~ *, .sig-ready .sig-peek:not(.animate) ~ * { opacity: 1; }
+	.sig.animate ~ *, .sig.animate ~ .hero-photo * { animation: none !important; }
+}
+
+/* Sticky side columns on blog posts. "overflow-x: hidden" on html/body turns them into
+   scroll containers, which silently disables position: sticky everywhere; "clip" hides
+   sideways overflow the same way without creating a scroll container. */
+html, body { overflow-x: clip; }
+@media (min-width: 861px) {
+	.article-toc, .article-aside { top: 104px; align-self: start; }
+}
+
+/* The side columns enter like every other section: a 16px rise and fade, staggered */
+.article-toc, .article-aside { animation: column-in .65s cubic-bezier(.22, .75, .25, 1) backwards; }
+.article-toc { animation-delay: .15s; }
+.article-aside { animation-delay: .25s; }
+@keyframes column-in { from { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) {
+	.article-toc, .article-aside { animation: none; }
+}
+
+/* ------------------------------------------------------------------
+ * Single blog post, aligned with the design system
+ * ------------------------------------------------------------------ */
+
+/* Heading area: breadcrumbs closer to the header, a calmer title size */
+.article-hero { padding: 32px 0 56px; }
+.article-hero .breadcrumbs { margin-bottom: 28px; }
+.article-hero .eyebrow { margin-bottom: 16px; }
+.article-hero h1 { max-width: 980px; margin-inline: auto; line-height: 1.08; }
+.article-hero .article-meta { margin-top: 20px; }
+.article-cover { margin-top: 40px; border-radius: var(--radius); }
+
+/* Heading entrance: each part rises 10px and fades in, 70ms apart, the cover last */
+.article-hero-inner > *, .article-cover { animation: article-in .7s cubic-bezier(.22, .75, .25, 1) backwards; }
+.article-hero-inner > :nth-child(1) { animation-delay: .05s; }
+.article-hero-inner > :nth-child(2) { animation-delay: .12s; }
+.article-hero-inner > :nth-child(3) { animation-delay: .19s; }
+.article-hero-inner > :nth-child(4) { animation-delay: .26s; }
+.article-hero-inner > :nth-child(5) { animation-delay: .33s; }
+.article-cover { animation-name: article-cover-in; animation-duration: .9s; animation-delay: .36s; }
+@keyframes article-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes article-cover-in { from { opacity: 0; transform: translateY(14px) scale(.99); } }
+
+/* Body text in the running-text ink; images on the system radius */
+.article-body ul, .article-body ol { color: var(--ink-700); font-size: 18px; line-height: 1.6; }
+.article-body figure { border-radius: var(--radius); }
+.article-disclaimer { color: var(--ink-600); font-size: 14px; }
+
+/* Clinical note: a blue tone field, ink text (teal stays with the signature) */
+.clinical-note { background: var(--blue-100); border: 0 !important; border-radius: var(--radius-sm); }
+.clinical-note strong { color: var(--ink-900); }
+.clinical-note p { color: var(--ink-700); font-size: 16px; }
+
+/* Table of contents: a canvas track, the active section marked in blue */
+.article-toc strong { font-size: 15px; color: var(--ink-900); }
+.article-toc a { border-left-color: var(--canvas); }
+.article-toc a:hover, .article-toc a.is-active { color: var(--blue-700); border-left-color: var(--blue-700); }
+
+/* Sidebar cards and share buttons: tone fields, no outlines */
+.aside-card { border: 0 !important; border-radius: var(--radius); background: var(--canvas); padding: 24px; }
+.aside-card p { font-size: 15px; }
+.article-share button { width: 40px; height: 40px; border: 0; border-radius: var(--radius-sm); background: var(--surface); transition: background .2s ease; }
+.article-share button:hover { background: var(--blue-100); }
+
+/* Related articles: white cards on the canvas band */
+.related-card { border-radius: var(--radius); }
+
+@media (max-width: 640px) {
+	.article-hero { padding: 20px 0 40px; }
+	.article-hero .breadcrumbs { margin-bottom: 20px; }
+	.article-cover { margin-top: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.article-hero-inner > *, .article-cover { animation: none; }
+}
+
+/* Breadcrumbs: every part on one centre line (links keep their 28px tap height),
+   quiet slashes, current page in ink. */
+.breadcrumbs { align-items: center; gap: 4px 10px; font-size: 14px; line-height: 1.4; }
+.breadcrumbs > * { display: inline-flex; align-items: center; min-height: 28px; }
+.breadcrumbs > span[aria-hidden] { color: #b6c6cf; }
+.breadcrumbs a { color: var(--ink-600); transition: color .2s ease; }
+.breadcrumbs a:hover { color: var(--blue-700); }
+.breadcrumbs strong { color: var(--ink-900); font-weight: 600; }
+
+/* Product workflow: one joined tab bar rounded only at its outer ends, the panel set slightly apart with the same corners */
+.workflow-tab-list { gap: 0; }
+.workflow-tab { border-radius: 0; }
+.workflow-tab:first-child { border-radius: 4px 0 0 4px; }
+.workflow-tab:last-child { border-radius: 0 4px 4px 0; }
+.workflow-panel { margin-top: 8px; border-radius: 4px; }
+
+/* Under 860px the workflow becomes the same accordion: each panel sits under its own tab
+   (the template numbers both with --i) and brand.js opens and closes them independently. */
+.workflow-tab i { display: none; }
+@media (max-width: 860px) {
+	.workflow-tabs { display: flex; flex-direction: column; gap: 8px; }
+	.workflow-tab-list, .workflow-panels { display: contents; }
+	.workflow-tab, .workflow-tab:hover, .workflow-tab.is-active {
+		order: calc(var(--i) * 2); min-height: 78px; padding: 0 24px; gap: 12px;
+		border-radius: var(--radius-sm) !important; background: var(--surface);
+		color: var(--ink-900); font-size: 18px; text-align: left;
+		transition: background .2s ease, border-radius .2s ease; scroll-margin-top: 96px;
+	}
+	.workflow-tab i { display: block; margin-left: auto; }
+	.workflow-tab.is-open { background: var(--blue-100); border-radius: var(--radius-sm) var(--radius-sm) 0 0 !important; }
+	.workflow-panel {
+		order: calc(var(--i) * 2 + 1); min-height: 0; margin-top: -8px; padding: 0 24px;
+		max-height: 0; opacity: 0; overflow: hidden;
+		background: var(--blue-100); border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+		transition: max-height .3s ease, padding .3s ease, opacity .25s ease;
+	}
+	.workflow-panel.is-open { max-height: 1600px; padding: 0 24px 28px; opacity: 1; }
+	.workflow-panel.is-fading-in { animation: none; }
+	.workflow-image { min-height: 260px; border-radius: var(--radius-sm); }
+	.workflow-copy { padding: 24px 0 0; background: transparent; }
+}
+
+/* ---------- Slider gallery: product images and software screens ----------
+   One blue-100 panel around a 16:9 stage. The slides sit side by side on a track that moves
+   on the brand easing, and a finger or the mouse can drag it (product.js). Arrows sit on the
+   stage's left and right edges. With a mouse, every thumbnail floats over the stage's foot,
+   small and faint, and grows onto a white tray while the gallery is hovered or keyboard-focused
+   (not after a mouse click). On touch screens the thumbnails run as a row beneath the stage.
+   Thumbnails carry no border: the active one gets a ring drawn inside its own tile and the rest
+   rest at 60%, so nothing spills out. */
+.slider-gallery {
+	position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px;
+	padding: 12px; border-radius: var(--radius); background: var(--blue-100);
+}
+.slider-gallery .gallery-stage {
+	position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-sm); overflow: hidden;
+	background: var(--surface); touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+.gallery-track { display: flex; height: 100%; transition: transform .55s cubic-bezier(.22,.75,.25,1); will-change: transform; }
+.gallery-stage.is-dragging .gallery-track { transition: none; }
+.gallery-slide { flex: 0 0 100%; height: 100%; margin: 0; padding: 0; border: 0; background: none; }
+button.gallery-slide { cursor: zoom-in; }
+.gallery-stage.is-dragging, .gallery-stage.is-dragging .gallery-slide { cursor: grabbing; }
+.gallery-slide img {
+	display: block; width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important;
+	object-fit: cover; border-radius: 0; pointer-events: none; -webkit-user-drag: none;
+}
+.gallery-arrows {
+	position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: center;
+	padding: 0 12px; pointer-events: none;
+}
+.gallery-arrow {
+	width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%;
+	background: var(--canvas); color: var(--ink-900); cursor: pointer; pointer-events: auto;
+	transition: background .2s ease, color .2s ease, transform .15s ease;
+}
+.gallery-arrow svg { width: 20px; height: 20px; }
+.gallery-arrow:hover { background: var(--blue-700); color: #fff; }
+.gallery-arrow:active { transform: scale(.97); }
+.slider-gallery .gallery-thumbs {
+	--fade: 32px; position: relative; display: flex; flex-direction: row; gap: 8px; height: auto; min-height: 0; max-height: none;
+	padding: 0; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; scrollbar-width: none;
+}
+.slider-gallery .gallery-thumbs::-webkit-scrollbar { display: none; }
+.slider-gallery .gallery-thumbs.has-more-end { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--fade)), transparent); mask-image: linear-gradient(to right, #000 calc(100% - var(--fade)), transparent); }
+.slider-gallery .gallery-thumbs.has-more-start { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - var(--fade)), transparent); mask-image: linear-gradient(to left, #000 calc(100% - var(--fade)), transparent); }
+.slider-gallery .gallery-thumbs.has-more-start.has-more-end { -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); }
+.slider-gallery .gallery-thumb {
+	position: relative; flex: 0 0 64px; width: 64px; aspect-ratio: 1; padding: 0; border: 0 !important;
+	border-radius: var(--radius-sm); background: var(--surface); box-shadow: none !important; overflow: hidden;
+	opacity: .6; scroll-snap-align: center; cursor: pointer; transition: opacity .2s ease;
+}
+.slider-gallery .gallery-thumb img,
+.slider-gallery .gallery-thumb:first-child img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; background: transparent; }
+.slider-gallery .gallery-thumb::after { content: ""; position: absolute; inset: 0; border: 2px solid transparent; border-radius: inherit; transition: border-color .2s ease; }
+.slider-gallery .gallery-thumb:hover, .slider-gallery .gallery-thumb.is-active { opacity: 1; }
+.slider-gallery .gallery-thumb.is-active::after { border-color: var(--blue-700); }
+.slider-gallery .gallery-thumb:focus-visible { outline-offset: -3px; opacity: 1; }
+
+@media (hover: hover) and (min-width: 861px) {
+	/* Laid over the stage's foot, clear of the arrows; bottom = panel padding + 14px inside the stage */
+	.slider-gallery .gallery-thumbs {
+		position: absolute; left: 50%; bottom: 26px; z-index: 2; width: max-content; max-width: calc(100% - 152px);
+		gap: 6px; padding: 6px; border-radius: 18px; background: transparent; opacity: .4;
+		transform: translateX(-50%) scale(.72); transform-origin: 50% 100%;
+		transition: opacity .35s cubic-bezier(.22,.75,.25,1), transform .35s cubic-bezier(.22,.75,.25,1), background-color .35s ease;
+	}
+	/* Revealed, it sits on a solid white tray so the thumbnails read against light images.
+	   Keyboard focus reveals it too, but not the focus a mouse click leaves on a button. */
+	.slider-gallery:hover .gallery-thumbs,
+	.slider-gallery:has(:focus-visible) .gallery-thumbs { opacity: 1; transform: translateX(-50%) scale(1); background: var(--surface); }
+	.slider-gallery .gallery-thumb { width: 56px; flex-basis: 56px; background: var(--canvas); opacity: .75; }
+	.slider-gallery .gallery-thumb:hover,
+	.slider-gallery .gallery-thumb.is-active { opacity: 1; }
+}
+@media (max-width: 860px) {
+	.slider-gallery { gap: 8px; padding: 8px; border-radius: 20px; }
+	.gallery-arrows { padding: 0 8px; }
+	.gallery-arrow { width: 36px; height: 36px; }
+	.gallery-arrow svg { width: 18px; height: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.gallery-track { transition: none; }
+}
+
+/* ---------- Contact details: icon tile beside the value, no label line ----------
+   The label stays for screen readers only; the icon says what each line is. */
+.contact-detail-list { display: grid; margin-top: 28px; gap: 10px; }
+.contact-detail-item { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 14px; padding: 0 !important; }
+.contact-detail-item .contact-detail-icon {
+	width: 40px; height: 40px; display: grid; place-items: center; border-radius: var(--radius-sm);
+	background: var(--blue-200); color: var(--blue-700);
+}
+.contact-detail-item .contact-detail-icon .icon { width: 20px; height: 20px; }
+.contact-detail-item a, .contact-detail-item strong {
+	margin: 0; color: var(--ink-900); font-family: 'Source Sans 3', sans-serif; font-size: 16px; font-weight: 600; line-height: 1.4;
+}
+.contact-detail-item a:hover { color: var(--blue-700); }
+.contact-map { position: relative; margin-top: 24px; aspect-ratio: 4 / 3; border-radius: var(--radius-sm); overflow: hidden; background: var(--canvas); }
+.contact-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* ---------- Form card (Contact page and homepage) ----------
+   One card on both pages; its styles live here because the homepage doesn't load theme.css.
+   The signature Crest stands to the left of the heading and lead, its top level with the heading;
+   the Get a Quote popup opens with the same head. */
+.contact-form-card { padding: 42px; border-radius: var(--radius); background: var(--surface); }
+.contact-form-head {
+	display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 24px; margin-bottom: 32px;
+}
+.contact-form-head .sig-crest { height: 72px; margin: 5px 0 0; }
+.quote-modal-panel .contact-form-head { margin-bottom: 28px; padding-right: 40px; }
+.quote-modal-panel .contact-form-head .quote-modal-lead { margin-top: 8px; font-size: 15px; }
+.contact-form-head h3 { margin: 0; line-height: 1.15; }
+.contact-form-head p { max-width: 460px; margin: 8px 0 0; color: var(--ink-700); font-size: 15px; line-height: 1.55; }
+@media (max-width: 640px) {
+	.contact-form-card { padding: 28px 20px; }
+	.contact-form-head { gap: 16px; margin-bottom: 24px; }
+	.contact-form-head .sig-crest { height: 56px; }
+}
+
+/* ---------- Prose: blog articles and WordPress-editor content on every page ----------
+   One reading style wherever text comes from the editor: a 720px column, Manrope headings,
+   18px Source Sans body at 1.6. Alignment chosen in the editor (e.g. centred) is kept. */
+.page-editor-content .entry-content, .entry-content.container, .entry-header.container { max-width: 768px; } /* 720px of text inside the container's 24px gutters; plain pages line their title up with it */
+.article-body h2, .entry-content h2 {
+	margin: 54px 0 16px; color: var(--ink-900); font-family: Manrope, sans-serif; font-weight: 600;
+	line-height: 1.08; letter-spacing: -.035em; text-wrap: balance; scroll-margin-top: 100px;
+}
+.article-body h3, .entry-content h3 {
+	margin: 34px 0 12px; color: var(--ink-900); font-family: Manrope, sans-serif; font-weight: 600;
+	line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; scroll-margin-top: 100px;
+}
+.entry-content p { margin: 18px 0 0; color: var(--ink-700); font-size: 18px; line-height: 1.6; }
+.article-body ul, .article-body ol, .entry-content ul, .entry-content ol {
+	margin: 18px 0; padding-left: 22px; color: var(--ink-700); font-size: 18px; line-height: 1.6;
+}
+.article-body li + li, .entry-content li + li { margin-top: 8px; }
+.entry-content figure { margin: 42px 0; border-radius: var(--radius); overflow: hidden; }
+.entry-content > :first-child { margin-top: 0; }
+/* A Spacer block placed in the editor sets the gap on its own */
+.entry-content .wp-block-spacer + * { margin-top: 0; }
+
+/* ---------- Category and tag archives ----------
+   A compact hero (no photo) naming the archive, then the blog's own cards. The section
+   starts closer to the hero than a normal chapter does, since it continues the same page. */
+.archive-hero .page-hero-copy { max-width: 760px; }
+.archive-list.section { padding-top: 56px; }
+
+/* ---------- Homepage hero: the photograph ----------
+   One large picture fills the right of the hero to the window's edge and fades into the
+   ground on its left, where the copy sits. Photographs are cropped to fill; cut-out products
+   (.is-cutout, set in the template) are shown whole. */
+.hero {
+	--hero-ground: #eceef2;
+	display: flex; flex-direction: column; min-height: clamp(600px, 48vw, 700px);
+	padding: 0 !important; background: var(--hero-ground);
+}
+.hero .hero-soft-shape { display: none; }
+.hero .hero-grid { position: static; display: flex; flex: 1; align-items: center; min-height: 0; }
+.hero .hero-copy { z-index: 2; max-width: 540px; padding: 72px 0; }
+.hero .hero-media {
+	position: absolute; z-index: 1; top: 0; right: 0; bottom: 0; width: 62%; min-height: 0;
+	/* fades in from the left, and out at the foot into the white below */
+	-webkit-mask-image: linear-gradient(90deg, transparent, #000 22%), linear-gradient(180deg, #000 92%, transparent);
+	-webkit-mask-composite: source-in;
+	mask-image: linear-gradient(90deg, transparent, #000 22%), linear-gradient(180deg, #000 92%, transparent);
+	mask-composite: intersect;
+}
+.hero .hero-photo { inset: 0; border-radius: 0; box-shadow: none; background: transparent; }
+.hero .hero-photo::after { display: none; }
+.hero .hero-photo > img { object-fit: cover; object-position: 40% 40%; }
+.hero .hero-photo.is-cutout { inset: 40px 6% 104px 22%; }
+.hero .hero-photo.is-cutout > img { object-fit: contain; object-position: center bottom; }
+.hero .hero-photo:hover > img { transform: none; }
+/* The copy rises in on load, a line at a time, with the same 16px lift and easing as .reveal.
+   Pure CSS, so it starts with the first paint and never waits on a script. */
+@keyframes hero-copy-in { from { opacity: 0; transform: translateY(16px); } }
+.hero .hero-copy > * { animation: hero-copy-in .65s var(--ease) both; }
+.hero .hero-copy > :nth-child(2) { animation-delay: .08s; }
+.hero .hero-copy > :nth-child(3) { animation-delay: .16s; }
+.hero .hero-copy > :nth-child(4) { animation-delay: .24s; }
+/* The clinical fields: small glass tags laid on the picture, one at a time (brand.js turns
+   them every four seconds), all in the same spot */
+.hero-tags { position: absolute; inset: 0; z-index: 3; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.hero-tag {
+	position: absolute; display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px 10px 14px;
+	border: 1px solid rgba(255, 255, 255, .75); border-radius: var(--radius-pill);
+	background: rgba(255, 255, 255, .5); -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6);
+	box-shadow: 0 10px 30px rgba(16, 45, 59, .12);
+	font: 600 14px/1.2 Manrope, sans-serif; color: var(--ink-900); white-space: nowrap;
+	/* Leaving: a quick settle down and away. Arriving (below) waits for it, then drifts up slowly,
+	   so two tags never overlap in the shared spot. */
+	opacity: 0; transform: translateY(10px) scale(.96); transform-origin: left center;
+	transition: opacity .4s ease, transform .5s cubic-bezier(.4, 0, .6, 1);
+}
+.hero-tag.is-visible {
+	opacity: 1; transform: none;
+	transition: opacity .9s cubic-bezier(.22, .75, .25, 1) .35s, transform 1.1s cubic-bezier(.16, 1, .3, 1) .35s;
+}
+.hero-tag .hero-status-dot { margin-top: 0; }
+.hero-tag { bottom: 10%; left: 28%; } /* all in one spot, by the platform; only the text changes */
+@media (prefers-reduced-motion: reduce) { .hero-tag { transition: none; transform: none; } }
+/* Tablet and phone: the tags take the bottom-left corner of the smaller picture */
+@media (max-width: 860px) {
+	.hero .hero-tag { top: auto; right: auto; bottom: 20px; left: 20px; }
+}
+@media (max-width: 640px) {
+	.hero .hero-tag { bottom: 14px; left: 14px; padding: 8px 14px 8px 12px; font-size: 13px; }
+}
+/* Tablet and phone: the copy, then the picture at full width, fading in at the top and out along its bottom 8% */
+@media (max-width: 860px) {
+	.hero { min-height: 0; }
+	.hero .hero-grid { display: block; width: 100%; }
+	.hero .hero-copy { width: var(--container); max-width: none; margin-inline: auto; padding: 48px 0 32px; }
+	.hero .hero-copy > * { max-width: 640px; }
+	.hero .hero-media { position: relative; width: auto; max-width: none; margin: 0; height: 62vw; max-height: 480px; -webkit-mask-image: linear-gradient(180deg, transparent, #000 24%, #000 92%, transparent); mask-image: linear-gradient(180deg, transparent, #000 24%, #000 92%, transparent); }
+	.hero .hero-photo.is-cutout { inset: 16px 12% 0; }
+}
+@media (max-width: 640px) {
+	.hero .hero-copy { padding: 32px 0 24px; }
+	.hero .hero-media { height: 72vw; }
+}
+
+/* ---------- Type scale: the roles ----------
+   Last in the file, and marked important, so the page stylesheets' own sizes give way.
+   Sizes are the tokens at the top of this file; nothing below sets a number of its own. */
+.hero-copy h1, .product-hero h1 { font-size: var(--fs-display) !important; }
+.page-hero h1, .article-hero h1, .entry-title, .error-card h1 { font-size: var(--fs-title) !important; }
+main h2 { font-size: var(--fs-section) !important; }
+main h3 { font-size: var(--fs-card) !important; }
+.product-content h3, .solution-copy h3, .discipline-panel h3, .workflow-copy h3,
+.showcase-fade h2, .feature-article h2, .documentation-copy h2 { font-size: var(--fs-feature) !important; }
+.article-body h2, .entry-content h2 { font-size: var(--fs-prose-h2) !important; }
+.article-body h3, .entry-content h3 { font-size: var(--fs-prose-h3) !important; }
+.contact-form-head h2, .contact-form-head h3, .quote-modal-panel h2 { font-size: var(--fs-form-title) !important; }
+.aside-card h2 { font-size: 17px !important; letter-spacing: -.02em; }
+
+/* ---------- Products page: the whole system card opens the product ----------
+   "View System" already stretches its link over the card; lift that layer above the image
+   panel and its signature, and keep "Request a quote" above it so it still goes to the quote. */
+.solution-card .stretched-link::after { z-index: 4; border-radius: inherit; }
+.solution-card .solution-quote-link { z-index: 5; }
+.solution-card:has(.stretched-link) { cursor: pointer; }
+/* A stretched link must never take a transform: it would become the box its ::after fills, so
+   the press-in on .btn:active would shrink the card-wide hit area to the button mid-click. */
+.stretched-link:active { transform: none; }
+
+/* ---------- Eyebrow to heading: one gap per level ----------
+   Section and page stylesheets each set their own margins, which left anything from 0 to 24px
+   between a label and its heading. The heading now owns the gap, by level: 22px under a page
+   title, 18px under a section heading, 12px under a card title. */
+main :is(.eyebrow, .product-kicker, .kicker):has(+ :is(h1, h2, h3)) { margin-bottom: 0 !important; }
+main :is(.eyebrow, .product-kicker, .kicker) + h1 { margin-top: 22px !important; }
+main :is(.eyebrow, .product-kicker, .kicker) + h2 { margin-top: 18px !important; }
+main :is(.eyebrow, .product-kicker, .kicker) + h3 { margin-top: 12px !important; }
+
+/* ---------- Product cards: a larger, quieter mark ----------
+   On the system cards (Products page and homepage) the mark stands larger behind the device at
+   45% strength, so it reads as a backdrop rather than a stamp. */
+:is(.solution-card, .product-row) .sig-corner { opacity: .45; height: 320px; top: -36px; }
+@media (max-width: 860px) { :is(.solution-card, .product-row) .sig-corner { height: 260px; top: -30px; } }
+@media (max-width: 640px) { :is(.solution-card, .product-row) .sig-corner { height: 220px; top: -24px; } }
+
+/* ---------- Product pages: icons on the purpose, applications and "before you quote" cards ----------
+   Each card leads with the same tile as the rest of the site (.icon-lead). Clinical applications use
+   Health Icons, the other two use Solar; inc/health-icons.php picks the icon. */
+:is(.purpose-item, .application-card, .procurement-item) > .icon-lead { display: block; }
+.application-card > .icon-lead + h3 { margin-top: 0; }
+/* The quote checklist is a list, so its icon sits beside the text rather than above it */
+.procurement-item:has(> .icon-lead) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 20px; align-items: start; }
+.procurement-item > .icon-lead { grid-row: span 2; margin-bottom: 0; }
+.procurement-item > .icon-lead + strong { display: block; align-self: end; margin-top: 2px; }
+
+/* ---------- Product hero on tablets and phones: the device first ----------
+   Once the hero stacks, the picture leads and the breadcrumbs, label, title and actions follow.
+   The picture is shorter than before so the title still reaches the first screen. */
+@media (max-width: 860px) {
+	/* The copy column dissolves so its breadcrumbs can go above the picture:
+	   breadcrumbs, then the picture, then the label, title and the rest. */
+	.product-hero-grid { gap: 0; }
+	.product-hero-copy { display: contents; }
+	.product-hero-copy > * { justify-self: start; }
+	.product-hero-copy > .breadcrumbs { order: -2; margin-bottom: 16px; }
+	.product-hero-media { order: -1; min-height: 440px; margin-bottom: 28px; }
+	.product-hero-visual { min-height: 440px; }
+}
+@media (max-width: 640px) {
+	.product-hero { padding-top: 16px; }
+	.product-hero-media, .product-hero-visual { min-height: 400px; }
+}
+
+/* ---------- Phones: a slimmer header and an earlier start ----------
+   The header drops from 64px to 56px, and the first section starts closer under it. */
+@media (max-width: 640px) {
+	.header-inner { min-height: 56px; }
+	.page-hero, .article-hero { padding-top: 28px; }
+	.hero .hero-copy { padding-top: 24px; }
+}
+
+/* ---------- Product hero tag: the homepage hero tag, exactly ----------
+   One glass pill at a time in the picture's bottom-left corner, laid over it; brand.js turns
+   between the label and the stat every four seconds with the homepage's fade. The two stack in
+   one grid cell, so the spot keeps its place while they swap. The label shows its title only;
+   the stat reads as "20° controlled platform movement". */
+.product-hero-tags { position: absolute; z-index: 4; bottom: 10%; left: 0; display: grid; justify-items: start; pointer-events: none; }
+.product-hero-tags > .clinical-badge {
+	grid-area: 1 / 1; position: relative; inset: auto;
+	display: inline-flex; align-items: center; gap: 10px; max-width: none; padding: 10px 18px 10px 14px;
+	border: 1px solid rgba(255, 255, 255, .75); border-radius: var(--radius-pill);
+	background: rgba(255, 255, 255, .5); -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6);
+	box-shadow: 0 10px 30px rgba(16, 45, 59, .12);
+	font: 600 14px/1.2 Manrope, sans-serif; color: var(--ink-900); white-space: nowrap;
+	opacity: 0; transform: translateY(10px) scale(.96); transform-origin: left center;
+	transition: opacity .4s ease, transform .5s cubic-bezier(.4, 0, .6, 1);
+}
+.product-hero-tags > .clinical-badge.is-visible {
+	opacity: 1; transform: none;
+	transition: opacity .9s cubic-bezier(.22, .75, .25, 1) .35s, transform 1.1s cubic-bezier(.16, 1, .3, 1) .35s;
+}
+.product-hero-tags .clinical-badge--top strong { font: inherit; }
+.product-hero-tags .clinical-badge--top small { display: none; }
+.product-hero-tags .clinical-badge--bottom { gap: 6px; padding-left: 18px; }
+.product-hero-tags .clinical-badge--bottom strong { font: inherit; color: var(--blue-700); }
+.product-hero-tags .clinical-badge--bottom span { margin: 0; font: inherit; color: var(--ink-900); }
+/* The entrance plays on the pill itself, never on its wrapper: a wrapper fading through opacity
+   switches the pill's frosted blur off until the fade ends, which made the glass "snap" in. */
+.sig-platform.animate ~ .product-hero-tags > .clinical-badge.is-visible { animation: sig-label-in .6s cubic-bezier(.22, .75, .25, 1) .5s backwards; }
+@media (prefers-reduced-motion: reduce) { .product-hero-tags > .clinical-badge { transition: none; transform: none; } }
+/* Tablets and phones: the signature centres. */
+@media (max-width: 860px) {
+	.product-hero-visual .sig-platform { left: 50%; } /* centred: the same space either side */
+}
+@media (max-width: 640px) {
+	.product-hero-tags > .clinical-badge { padding: 8px 14px 8px 12px; font-size: 13px; }
+	.product-hero-tags .clinical-badge--bottom { padding-left: 14px; }
+}
+
+/* ---------- Product hero buttons: an icon each, side by side on phones ----------
+   The icon takes the button's own text colour. On phones the two buttons share one row, and the
+   secondary label drops its leading words ("Download"), which the file icon already says. */
+.product-hero-actions .btn .icon { width: 20px; height: 20px; color: currentColor; }
+@media (max-width: 640px) {
+	.product-hero-actions { flex-direction: row; flex-wrap: nowrap; gap: 8px; justify-self: stretch; }
+	.product-hero-actions .btn { flex: 1 1 0; width: auto; min-width: 0; padding-inline: 12px; gap: 8px; white-space: nowrap; }
+	.product-hero-actions .btn-label-lead { display: none; }
+}
+
+/* ---------- Quote form: one 16px step between every field ----------
+   A field in a two-up row kept its own 16px margin on top of the row's 16px gap, so stacked on a
+   phone the paired fields sat 32px apart and the rows only 16px. The row now owns the spacing. */
+.quote-field-row > .quote-field { margin-bottom: 0; }
+.quote-field-row { margin-bottom: 16px; }
+
+/* ---------- Quote form: quantity stepper ----------
+   A white pill beside the product name, on every screen: − number +. The buttons are 32px
+   circles (the − one fades out at 1) and the number is typed or stepped; the browser's own
+   spin arrows are hidden. */
+.quote-product-info { flex-direction: row !important; align-items: center !important; gap: 12px !important; }
+.quote-product-name { white-space: normal !important; line-height: 1.3; }
+.quote-product-qty { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: var(--radius-pill); background: var(--surface); }
+.quote-qty-btn {
+	display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%;
+	background: var(--blue-100); color: var(--blue-700); cursor: pointer; transition: background .2s, opacity .2s;
+}
+.quote-qty-btn svg { width: 18px; height: 18px; }
+.quote-qty-btn:hover { background: var(--blue-200); }
+.quote-qty-btn:focus-visible { outline: 2px solid var(--blue-700); outline-offset: 2px; }
+.quote-qty-btn:disabled { opacity: .4; cursor: default; background: var(--blue-100); }
+.quote-product-qty input {
+	width: 36px; min-height: 0; padding: 0; border: 0 !important; background: transparent; box-shadow: none !important;
+	font: 700 16px/1 Manrope, sans-serif; color: var(--ink-900); text-align: center; -moz-appearance: textfield; appearance: textfield;
+}
+.quote-product-qty input::-webkit-inner-spin-button, .quote-product-qty input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.quote-product-qty input:focus { outline: none; }
+.quote-product-qty:focus-within { box-shadow: 0 0 0 2px var(--blue-200); }
+@media (max-width: 640px) {
+	.quote-product-card { gap: 10px; padding: 10px; }
+	.quote-product-thumb { width: 44px; height: 44px; }
+	.quote-product-name { font-size: 14px; }
+	.quote-product-info { gap: 8px !important; }
+	.quote-qty-btn { width: 30px; height: 30px; }
+	.quote-product-qty input { width: 28px; }
+}
+
+/* ---------- Mobile menu: the Products list ----------
+   Inside the full-screen menu the products open as a quiet list, not a floating popup: no
+   shadow and no grey box, just three light cards (thumbnail on a white tile, name beside it)
+   under the Products link. */
+@media (max-width: 860px) {
+	.site-nav .sub-menu:has(.menu-item-product) {
+		width: min(100%, 320px); margin: 10px auto 6px !important; padding: 0 !important; gap: 8px !important;
+		background: transparent !important; box-shadow: none !important; border-radius: 0 !important;
+	}
+	.site-nav .sub-menu:has(.menu-item-product) a {
+		flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; gap: 14px !important;
+		width: 100%; padding: 8px 16px 8px 8px !important; border-radius: 16px !important; background: var(--blue-050) !important; text-align: left;
+	}
+	.site-nav .sub-menu:has(.menu-item-product) > li { width: 100%; }
+	.site-nav .sub-menu:has(.menu-item-product) a:hover,
+	.site-nav .sub-menu:has(.menu-item-product) a:focus-visible { background: var(--blue-100) !important; }
+	.site-nav .sub-menu .menu-product-thumb { flex: none; width: 52px !important; height: 52px !important; border-radius: 12px !important; background: var(--surface); }
+	.site-nav .sub-menu .menu-product-thumb img { padding: 4px !important; }
+	.site-nav .sub-menu .menu-product-name { width: auto !important; font: 600 15px/1.3 Manrope, sans-serif; text-align: left !important; color: var(--ink-900); }
+}

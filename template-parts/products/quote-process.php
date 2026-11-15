@@ -29,6 +29,6 @@ $saved_steps = alrenas_get_site_content( 'products_quote_steps', array() );
 		$title       = ! empty( $saved['title'] ) ? $saved['title'] : $default['title'];
 		$description = ! empty( $saved['description'] ) ? $saved['description'] : $default['description'];
 		?>
-		<div class="quote-step"><span><?php echo esc_html( str_pad( $index, 2, '0', STR_PAD_LEFT ) ); ?></span><div><h3><?php echo esc_html( $title ); ?></h3><p><?php echo esc_html( $description ); ?></p></div></div>
+		<?php $step_icons = array( 1 => 'buildings', 2 => 'clipboard-heart', 3 => 'document-text' ); ?><div class="quote-step"><span><?php echo isset( $step_icons[ $index ] ) ? alrenas_icon( $step_icons[ $index ] ) : esc_html( str_pad( $index, 2, '0', STR_PAD_LEFT ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?></span><div><h3><?php echo esc_html( $title ); ?></h3><p><?php echo esc_html( $description ); ?></p></div></div>
 	<?php endforeach; ?>
 </div></div></section>

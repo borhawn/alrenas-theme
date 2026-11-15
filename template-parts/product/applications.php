@@ -1,6 +1,7 @@
 <?php
 /**
- * Single-product clinical-applications section (4 numbered cards).
+ * Single-product clinical-applications section (4 cards, each led by a Health Icons icon:
+ * this section is about clinical specialties, so it never uses Solar).
  *
  * @package Alrenas
  */
@@ -36,7 +37,7 @@ if ( ! $items ) {
 		<div class="application-grid">
 			<?php foreach ( $items as $i => $item ) : ?>
 				<article class="application-card reveal">
-					<span><?php echo esc_html( str_pad( $i + 1, 2, '0', STR_PAD_LEFT ) ); ?></span>
+					<?php echo alrenas_section_icon( 'health', $item['icon'] ?? '', $item['title'], $i ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?>
 					<h3><?php echo esc_html( $item['title'] ); ?></h3>
 					<p><?php echo esc_html( $item['description'] ?? '' ); ?></p>
 				</article>
