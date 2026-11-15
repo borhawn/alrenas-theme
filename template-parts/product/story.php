@@ -1,7 +1,7 @@
 <?php
 /**
- * Single-product feature-story section: image + eyebrow/heading/paragraph
- * and a 4-item feature checklist.
+ * Single-product feature-story section: image (or a short muted clip with a
+ * poster) + eyebrow/heading/paragraph and a 4-item feature checklist.
  *
  * @package Alrenas
  */
@@ -17,6 +17,7 @@ $eyebrow    = alrenas_get_product_meta( $product_id, 'story_eyebrow' );
 $heading    = alrenas_get_product_meta( $product_id, 'story_heading' );
 $paragraph  = alrenas_get_product_meta( $product_id, 'story_paragraph' );
 $image_id   = (int) alrenas_get_product_meta( $product_id, 'story_image_id', 0 );
+$poster_id  = (int) alrenas_get_product_meta( $product_id, 'story_poster_id', 0 );
 $checks_raw = alrenas_get_product_meta( $product_id, 'feature_checks', array() );
 
 $checks = array();
@@ -34,7 +35,7 @@ if ( ! $heading && ! $image_id ) {
 	<div class="container software-story-grid">
 		<?php if ( $image_id ) : ?>
 			<div class="software-media reveal">
-				<?php echo wp_get_attachment_image( $image_id, 'large' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- self-escaping. ?>
+				<?php echo alrenas_product_media_html( $image_id, $poster_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- self-escaping. ?>
 			</div>
 		<?php endif; ?>
 		<div class="software-copy reveal">

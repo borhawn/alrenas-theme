@@ -9,6 +9,9 @@
  * arrows on its sides, a strip of every thumbnail). Thumbnails switch
  * the copy through the theme's generic [data-tabs] handler; product.js
  * moves the slider to match and runs the autoplay. Renders fine with just one screen and no strip.
+ * A screen can be a screenshot or a short muted clip with a poster (the
+ * poster doubles as its thumbnail); only the active screen's clip plays.
+ * Screen titles are H3s under the section's eyebrow.
  *
  * @package Alrenas
  */
@@ -42,7 +45,7 @@ if ( ! $items ) {
 					<?php if ( $eyebrow ) : ?><span class="eyebrow"><?php echo esc_html( $eyebrow ); ?></span><?php endif; ?>
 					<?php foreach ( $items as $i => $item ) : ?>
 						<div class="showcase-fade" data-panel="sw-<?php echo esc_attr( $i ); ?>" <?php echo 0 === $i ? '' : 'hidden'; ?>>
-							<h2><?php echo esc_html( $item['title'] ); ?></h2>
+							<h3><?php echo esc_html( $item['title'] ); ?></h3>
 							<?php if ( ! empty( $item['description'] ) ) : ?><p><?php echo esc_html( $item['description'] ); ?></p><?php endif; ?>
 						</div>
 					<?php endforeach; ?>
@@ -56,7 +59,7 @@ if ( ! $items ) {
 								<div class="gallery-slide">
 									<?php
 									if ( $image_id ) {
-										echo wp_get_attachment_image( $image_id, 'large', false, array( 'loading' => 0 === $i ? 'eager' : 'lazy' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- self-escaping.
+										echo alrenas_product_media_html( $image_id, $item['poster_id'] ?? 0, 'large', array( 'loading' => 0 === $i ? 'eager' : 'lazy' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- self-escaping.
 									}
 									?>
 								</div>
@@ -73,7 +76,7 @@ if ( ! $items ) {
 					<?php if ( count( $items ) > 1 ) : ?>
 						<div class="gallery-thumbs" role="tablist" aria-label="<?php echo esc_attr( $product->get_name() ); ?> software">
 							<?php foreach ( $items as $i => $item ) : ?>
-								<?php $image_id = ! empty( $item['image_id'] ) ? (int) $item['image_id'] : 0; ?>
+								<?php $image_id = alrenas_product_media_thumb_id( $item['image_id'] ?? 0, $item['poster_id'] ?? 0 ); ?>
 								<button class="gallery-thumb<?php echo 0 === $i ? ' is-active' : ''; ?>" type="button" role="tab" aria-selected="<?php echo 0 === $i ? 'true' : 'false'; ?>" aria-label="<?php echo esc_attr( $item['title'] ); ?>" data-tab="sw-<?php echo esc_attr( $i ); ?>"><?php echo $image_id ? wp_get_attachment_image( $image_id, 'thumbnail', false, array( 'alt' => '', 'sizes' => '64px', 'loading' => 'lazy' ) ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- self-escaping. ?></button>
 							<?php endforeach; ?>
 						</div>

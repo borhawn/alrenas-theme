@@ -477,7 +477,8 @@ function alrenas_render_workflow_meta_box( $post ) {
 			'kicker'        => array( 'label' => __( 'Panel kicker', 'alrenas' ), 'type' => 'text', 'placeholder' => __( 'e.g. Objective assessment', 'alrenas' ) ),
 			'heading'       => array( 'label' => __( 'Panel heading', 'alrenas' ), 'type' => 'text', 'placeholder' => __( 'e.g. Understand balance and postural control before planning the challenge.', 'alrenas' ) ),
 			'description'   => array( 'label' => __( 'Panel description', 'alrenas' ), 'type' => 'textarea', 'placeholder' => __( 'e.g. The testing module provides static and dynamic insight...', 'alrenas' ) ),
-			'image_id'      => array( 'label' => __( 'Panel image', 'alrenas' ), 'type' => 'media', 'placeholder' => __( 'Select panel image', 'alrenas' ) ),
+			'image_id'      => array( 'label' => __( 'Panel image or video clip (MP4/WebM, muted)', 'alrenas' ), 'type' => 'media', 'placeholder' => __( 'Select panel image or clip', 'alrenas' ) ),
+			'poster_id'     => array( 'label' => __( 'Clip poster image (only when the panel uses a video clip)', 'alrenas' ), 'type' => 'media', 'placeholder' => __( 'Select poster image', 'alrenas' ) ),
 			'highlights'    => array( 'label' => __( 'Highlight pills (comma-separated, optional)', 'alrenas' ), 'type' => 'text', 'placeholder' => __( 'e.g. Maze, Plane, Tennis, Cognitive Memory', 'alrenas' ) ),
 			'callout_title' => array( 'label' => __( 'Boxed callout title (optional)', 'alrenas' ), 'type' => 'text', 'placeholder' => __( 'e.g. Automatic calibration', 'alrenas' ) ),
 			'callout_text'  => array( 'label' => __( 'Boxed callout text', 'alrenas' ), 'type' => 'text', 'placeholder' => __( 'e.g. The system includes automatic platform and sensor calibration...', 'alrenas' ) ),
@@ -499,7 +500,8 @@ function alrenas_render_story_meta_box( $post ) {
 	alrenas_pm_text( '_alrenas_story_eyebrow', __( 'Eyebrow', 'alrenas' ), alrenas_get_product_meta( $post->ID, 'story_eyebrow' ), __( 'e.g. Assessment-driven personalization', 'alrenas' ) );
 	alrenas_pm_text( '_alrenas_story_heading', __( 'Heading', 'alrenas' ), alrenas_get_product_meta( $post->ID, 'story_heading' ), __( 'e.g. Use the Limits of Stability result to help tailor the next stage.', 'alrenas' ) );
 	alrenas_pm_textarea( '_alrenas_story_paragraph', __( 'Paragraph', 'alrenas' ), alrenas_get_product_meta( $post->ID, 'story_paragraph' ), __( 'e.g. The current product page states that the software can use...', 'alrenas' ) );
-	alrenas_pm_media( '_alrenas_story_image_id', __( 'Image', 'alrenas' ), alrenas_get_product_meta( $post->ID, 'story_image_id', 0 ), __( 'Select feature image', 'alrenas' ) );
+	alrenas_pm_media( '_alrenas_story_image_id', __( 'Image or video clip (MP4/WebM, muted)', 'alrenas' ), alrenas_get_product_meta( $post->ID, 'story_image_id', 0 ), __( 'Select feature image or clip', 'alrenas' ) );
+	alrenas_pm_media( '_alrenas_story_poster_id', __( 'Clip poster image (only when a video clip is used)', 'alrenas' ), alrenas_get_product_meta( $post->ID, 'story_poster_id', 0 ), __( 'Select poster image', 'alrenas' ) );
 	echo '<p class="description">' . esc_html__( 'Feature checklist (4 items):', 'alrenas' ) . '</p>';
 	alrenas_pm_fixed_repeater(
 		'feature_checks',
@@ -523,13 +525,14 @@ function alrenas_render_software_meta_box( $post ) {
 	alrenas_pm_text( '_alrenas_software_eyebrow', __( 'Eyebrow', 'alrenas' ), alrenas_get_product_meta( $post->ID, 'software_eyebrow' ), __( 'e.g. Software', 'alrenas' ) );
 	alrenas_pm_text( '_alrenas_software_heading', __( 'Heading', 'alrenas' ), alrenas_get_product_meta( $post->ID, 'software_heading' ), __( 'e.g. See what the software can do.', 'alrenas' ) );
 	alrenas_pm_textarea( '_alrenas_software_lead', __( 'Paragraph (optional)', 'alrenas' ), alrenas_get_product_meta( $post->ID, 'software_lead' ), __( 'e.g. A closer look at the screens clinicians and patients use every day.', 'alrenas' ) );
-	echo '<p class="description">' . esc_html__( 'Add as many software screens as this product has -- one is fine, so is ten. Each needs a title, description, and a 16:9 screenshot.', 'alrenas' ) . '</p>';
+	echo '<p class="description">' . esc_html__( 'Add as many software screens as this product has -- one is fine, so is ten. Each needs a title, description, and a 16:9 screenshot or a short muted video clip (MP4/WebM) with a poster image.', 'alrenas' ) . '</p>';
 	alrenas_pm_dynamic_repeater(
 		'software_items',
 		array(
 			'title'       => array( 'label' => __( 'Title', 'alrenas' ), 'type' => 'text', 'placeholder' => __( 'e.g. Assessment dashboard', 'alrenas' ) ),
 			'description' => array( 'label' => __( 'Description', 'alrenas' ), 'type' => 'textarea', 'placeholder' => __( 'e.g. Review balance scores, patient history and session comparisons at a glance.', 'alrenas' ) ),
-			'image_id'    => array( 'label' => __( 'Screenshot (16:9 recommended)', 'alrenas' ), 'type' => 'media', 'placeholder' => __( 'Select screenshot', 'alrenas' ) ),
+			'image_id'    => array( 'label' => __( 'Screenshot or video clip (16:9 recommended)', 'alrenas' ), 'type' => 'media', 'placeholder' => __( 'Select screenshot or clip', 'alrenas' ) ),
+			'poster_id'   => array( 'label' => __( 'Clip poster image (only when this screen uses a video clip)', 'alrenas' ), 'type' => 'media', 'placeholder' => __( 'Select poster image', 'alrenas' ) ),
 		),
 		alrenas_get_product_meta( $post->ID, 'software_items', array() ),
 		__( '+ Add software screen', 'alrenas' )
@@ -668,7 +671,7 @@ function alrenas_save_product_meta( $post_id ) {
 		}
 	}
 
-	$media_fields = array( '_alrenas_story_image_id', '_alrenas_document_id' );
+	$media_fields = array( '_alrenas_story_image_id', '_alrenas_story_poster_id', '_alrenas_document_id' );
 
 	foreach ( $media_fields as $key ) {
 		if ( isset( $_POST[ $key ] ) ) {
@@ -684,7 +687,7 @@ function alrenas_save_product_meta( $post_id ) {
 
 	update_post_meta( $post_id, '_alrenas_workflow_tabs', alrenas_sanitize_pm_dynamic_repeater(
 		$_POST['_alrenas_workflow_tabs'] ?? null,
-		array( 'label' => 'required', 'kicker' => 'text', 'heading' => 'text', 'description' => 'textarea', 'image_id' => 'int', 'highlights' => 'text', 'callout_title' => 'text', 'callout_text' => 'text' )
+		array( 'label' => 'required', 'kicker' => 'text', 'heading' => 'text', 'description' => 'textarea', 'image_id' => 'int', 'poster_id' => 'int', 'highlights' => 'text', 'callout_title' => 'text', 'callout_text' => 'text' )
 	) );
 
 	update_post_meta( $post_id, '_alrenas_faq_items', alrenas_sanitize_pm_dynamic_repeater(
@@ -694,7 +697,7 @@ function alrenas_save_product_meta( $post_id ) {
 
 	update_post_meta( $post_id, '_alrenas_software_items', alrenas_sanitize_pm_dynamic_repeater(
 		$_POST['_alrenas_software_items'] ?? null,
-		array( 'title' => 'required', 'description' => 'textarea', 'image_id' => 'int' )
+		array( 'title' => 'required', 'description' => 'textarea', 'image_id' => 'int', 'poster_id' => 'int' )
 	) );
 }
 add_action( 'save_post', 'alrenas_save_product_meta' );

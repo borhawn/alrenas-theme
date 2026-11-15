@@ -3,7 +3,8 @@
  * Single-product clinical workflow: an admin-managed, add/remove-able set
  * of tabs (Site Content > per-product editor). Tab switching reuses the
  * theme's existing generic [data-tabs] handler (same one driving the
- * homepage specialty tabs), so no extra JS is needed here.
+ * homepage specialty tabs). A tab's media can be an image or a short muted
+ * clip with a poster; product.js plays only the visible tab's clip.
  *
  * @package Alrenas
  */
@@ -61,7 +62,7 @@ if ( ! $tabs ) {
 							<?php endif; ?>
 						</div>
 						<?php if ( $image_id ) : ?>
-							<div class="workflow-image"><?php echo wp_get_attachment_image( $image_id, 'large' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- self-escaping. ?></div>
+							<div class="workflow-image"><?php echo alrenas_product_media_html( $image_id, $tab['poster_id'] ?? 0 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- self-escaping. ?></div>
 						<?php endif; ?>
 					</article>
 				<?php endforeach; ?>

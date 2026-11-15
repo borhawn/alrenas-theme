@@ -327,3 +327,65 @@ document.querySelectorAll('[data-software-autoplay]').forEach(root => {
   restart();
 });
 
+
+// Product clips: short muted software clips in workflow tabs, software screens and the
+// feature story. Only the clip the visitor can actually see plays: its section is on
+// screen, its tab panel is open (workflow) or its slide is the active one (software),
+// and the browser tab is in front. Everything else stays paused, and a clip downloads
+// nothing until it first plays (preload="none"). Tab switches, the software autoplay and
+// slider drags all end in a click on a [data-tab] trigger, so one click listener keeps
+// up with every way of changing tabs. With prefers-reduced-motion nothing autoplays;
+// the clips show their poster with controls instead.
+(() => {
+  const clips = [...document.querySelectorAll('video[data-product-clip]')];
+  if (!clips.length) return;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    clips.forEach(clip => { clip.controls = true; });
+    return;
+  }
+
+  const onScreen = new Set();
+
+  const isCurrent = clip => {
+    const panel = clip.closest('[data-panel]');
+    if (panel && panel.hidden) return false;
+    const slide = clip.closest('.gallery-slide');
+    const root = slide && slide.closest('[data-tabs]');
+    if (root) {
+      const thumbs = [...root.querySelectorAll('.gallery-thumb[data-tab]')];
+      if (thumbs.length) {
+        const active = Math.max(0, thumbs.findIndex(thumb => thumb.classList.contains('is-active')));
+        return [...root.querySelectorAll('.gallery-slide')].indexOf(slide) === active;
+      }
+    }
+    return true;
+  };
+
+  const sync = () => {
+    clips.forEach(clip => {
+      const shouldPlay = !document.hidden && onScreen.has(clip.closest('section')) && isCurrent(clip);
+      if (shouldPlay && clip.paused) {
+        const playing = clip.play();
+        if (playing) playing.catch(() => {});
+      } else if (!shouldPlay && !clip.paused) {
+        clip.pause();
+      }
+    });
+  };
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) onScreen.add(entry.target);
+      else onScreen.delete(entry.target);
+    });
+    sync();
+  }, { threshold: 0.25 });
+  new Set(clips.map(clip => clip.closest('section')).filter(Boolean)).forEach(section => observer.observe(section));
+
+  // Runs after the tab handler has moved is-active and the hidden flags.
+  document.addEventListener('click', event => {
+    if (event.target.closest('[data-tab]')) window.requestAnimationFrame(sync);
+  });
+  document.addEventListener('visibilitychange', sync);
+})();

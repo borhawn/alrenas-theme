@@ -504,7 +504,7 @@
 .showcase-copy { min-height:200px; }
 .showcase-copy > .eyebrow { margin-bottom:16px; }
 .showcase-fade.is-fading-in { animation:alrenas-panel-fade-in .18s ease-out; }
-.showcase-copy h2 { font-size:clamp(26px,2.4vw,32px);line-height:1.15;letter-spacing:-.03em; }
+.showcase-copy h2, .showcase-copy h3 { font-size:clamp(26px,2.4vw,32px);line-height:1.15;letter-spacing:-.03em; }
 .showcase-copy p { margin-top:18px;color:var(--ink-600);font-size:17px;line-height:1.65;max-width:460px; }
 
 .showcase-media-stack { position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#edf5f8; }

@@ -943,7 +943,7 @@ button.gallery-slide { cursor: zoom-in; }
 main h2 { font-size: var(--fs-section) !important; }
 main h3 { font-size: var(--fs-card) !important; }
 .product-content h3, .solution-copy h3, .discipline-panel h3, .workflow-copy h3,
-.showcase-fade h2, .feature-article h2, .documentation-copy h2 { font-size: var(--fs-feature) !important; }
+.showcase-fade h2, .showcase-fade h3, .feature-article h2, .documentation-copy h2 { font-size: var(--fs-feature) !important; }
 .article-body h2, .entry-content h2 { font-size: var(--fs-prose-h2) !important; }
 .article-body h3, .entry-content h3 { font-size: var(--fs-prose-h3) !important; }
 .contact-form-head h2, .contact-form-head h3, .quote-modal-panel h2 { font-size: var(--fs-form-title) !important; }
@@ -1116,3 +1116,13 @@ main :is(.eyebrow, .product-kicker, .kicker) + h3 { margin-top: 12px !important;
 	.site-nav .sub-menu .menu-product-thumb img { padding: 4px !important; }
 	.site-nav .sub-menu .menu-product-name { width: auto !important; font: 600 15px/1.3 Manrope, sans-serif; text-align: left !important; color: var(--ink-900); }
 }
+
+/* ---------- Product clips ----------
+   Short muted software clips in workflow tabs, software screens and the feature story fill the
+   same box as the screenshot they replace. product.js decides which one plays. */
+.workflow-image .product-clip, .software-media .product-clip, .gallery-slide .product-clip {
+	display: block; width: 100%; height: 100%; object-fit: cover; background: var(--blue-100);
+}
+.software-media .product-clip { min-height: 520px; }
+.gallery-slide .product-clip { pointer-events: none; }
+@media (max-width: 640px) { .software-media .product-clip { min-height: 340px; } }

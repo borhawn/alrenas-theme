@@ -168,6 +168,71 @@ function alrenas_render_media_html( $attachment_id, $class = '' ) {
 }
 
 /**
+ * Render a product-page media slot (workflow tab, software screen, feature
+ * story): a short muted clip when the attachment is a video, an <img>
+ * otherwise. Clips carry a poster and preload nothing; product.js plays
+ * only the clip that's on screen in the active tab and pauses the rest, so
+ * hidden tabs never download their clips. The poster image's alt text (or
+ * the clip's own title) becomes the clip's accessible label.
+ *
+ * @param int    $attachment_id Image or video attachment ID.
+ * @param int    $poster_id     Poster image attachment ID, used for videos.
+ * @param string $size          Image size for the picture or the poster.
+ * @param array  $img_attr      Extra attributes for wp_get_attachment_image().
+ * @return string
+ */
+function alrenas_product_media_html( $attachment_id, $poster_id = 0, $size = 'large', $img_attr = array() ) {
+	$attachment_id = (int) $attachment_id;
+	$poster_id     = (int) $poster_id;
+
+	if ( ! $attachment_id ) {
+		return '';
+	}
+
+	$mime = get_post_mime_type( $attachment_id );
+
+	if ( ! $mime || 0 !== strpos( $mime, 'video/' ) ) {
+		$image = wp_get_attachment_image( $attachment_id, $size, false, $img_attr );
+		return $image ? $image : '';
+	}
+
+	$src = wp_get_attachment_url( $attachment_id );
+
+	if ( ! $src ) {
+		return '';
+	}
+
+	$poster = $poster_id ? wp_get_attachment_image_url( $poster_id, $size ) : '';
+	$label  = $poster_id ? get_post_meta( $poster_id, '_wp_attachment_image_alt', true ) : '';
+
+	if ( ! $label ) {
+		$label = get_post_meta( $attachment_id, '_wp_attachment_image_alt', true ) ?: get_the_title( $attachment_id );
+	}
+
+	return sprintf(
+		'<video class="product-clip" muted loop playsinline preload="none" data-product-clip%1$s aria-label="%2$s"><source src="%3$s" type="%4$s"></video>',
+		$poster ? ' poster="' . esc_url( $poster ) . '"' : '',
+		esc_attr( $label ),
+		esc_url( $src ),
+		esc_attr( $mime )
+	);
+}
+
+/**
+ * Attachment to show as a small thumbnail for a media slot: the poster when
+ * the slot holds a video clip, the picture itself otherwise.
+ *
+ * @param int $attachment_id Image or video attachment ID.
+ * @param int $poster_id     Poster image attachment ID.
+ * @return int
+ */
+function alrenas_product_media_thumb_id( $attachment_id, $poster_id = 0 ) {
+	$mime = $attachment_id ? get_post_mime_type( (int) $attachment_id ) : '';
+
+	return ( $mime && 0 === strpos( $mime, 'video/' ) ) ? (int) $poster_id : (int) $attachment_id;
+}
+
+/**
  * URL of the page using the "Contact" page template, resolved by template
  * rather than a hardcoded slug so it keeps working if the page is ever
  * renamed/moved. Falls back to /contact/ if no such page is found.
