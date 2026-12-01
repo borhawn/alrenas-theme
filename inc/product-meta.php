@@ -465,11 +465,67 @@ function alrenas_render_purpose_meta_box( $post ) {
 	);
 }
 
+/**
+ * Clip-card slots for a workflow tab: a muted looping clip, its poster, a
+ * title and one or two sentences each. Flat keys (clip1_id ... clip4_text)
+ * so they ride on the existing one-level dynamic repeater.
+ */
+define( 'ALRENAS_WORKFLOW_CLIP_COUNT', 4 );
+
+function alrenas_workflow_clip_fields() {
+	$fields = array();
+	for ( $n = 1; $n <= ALRENAS_WORKFLOW_CLIP_COUNT; $n++ ) {
+		/* translators: %d: clip card number. */
+		$fields[ "clip{$n}_id" ]     = array( 'label' => sprintf( __( 'Clip card %d: video (WebM/MP4, muted)', 'alrenas' ), $n ), 'type' => 'media', 'placeholder' => __( 'Select clip', 'alrenas' ) );
+		/* translators: %d: clip card number. */
+		$fields[ "clip{$n}_poster" ] = array( 'label' => sprintf( __( 'Clip card %d: poster image', 'alrenas' ), $n ), 'type' => 'media', 'placeholder' => __( 'Select poster', 'alrenas' ) );
+		/* translators: %d: clip card number. */
+		$fields[ "clip{$n}_title" ]  = array( 'label' => sprintf( __( 'Clip card %d: title', 'alrenas' ), $n ), 'type' => 'text', 'placeholder' => __( 'e.g. Weight shift training', 'alrenas' ) );
+		/* translators: %d: clip card number. */
+		$fields[ "clip{$n}_text" ]   = array( 'label' => sprintf( __( 'Clip card %d: short text', 'alrenas' ), $n ), 'type' => 'textarea', 'placeholder' => __( 'One or two sentences.', 'alrenas' ) );
+	}
+	return $fields;
+}
+
+function alrenas_workflow_clip_sanitize_map() {
+	$map = array();
+	for ( $n = 1; $n <= ALRENAS_WORKFLOW_CLIP_COUNT; $n++ ) {
+		$map[ "clip{$n}_id" ]     = 'int';
+		$map[ "clip{$n}_poster" ] = 'int';
+		$map[ "clip{$n}_title" ]  = 'text';
+		$map[ "clip{$n}_text" ]   = 'textarea';
+	}
+	return $map;
+}
+
+/**
+ * The filled clip cards of a workflow tab, in order.
+ *
+ * @param array $tab Saved tab.
+ * @return array[] Each: id, poster, title, text.
+ */
+function alrenas_workflow_tab_clips( $tab ) {
+	$clips = array();
+	for ( $n = 1; $n <= ALRENAS_WORKFLOW_CLIP_COUNT; $n++ ) {
+		$id = ! empty( $tab[ "clip{$n}_id" ] ) ? (int) $tab[ "clip{$n}_id" ] : 0;
+		if ( ! $id ) {
+			continue;
+		}
+		$clips[] = array(
+			'id'     => $id,
+			'poster' => ! empty( $tab[ "clip{$n}_poster" ] ) ? (int) $tab[ "clip{$n}_poster" ] : 0,
+			'title'  => $tab[ "clip{$n}_title" ] ?? '',
+			'text'   => $tab[ "clip{$n}_text" ] ?? '',
+		);
+	}
+	return $clips;
+}
+
 function alrenas_render_workflow_meta_box( $post ) {
 	alrenas_pm_text( '_alrenas_workflow_eyebrow', __( 'Eyebrow', 'alrenas' ), alrenas_get_product_meta( $post->ID, 'workflow_eyebrow' ), __( 'e.g. Clinical workflow', 'alrenas' ) );
 	alrenas_pm_text( '_alrenas_workflow_heading', __( 'Heading', 'alrenas' ), alrenas_get_product_meta( $post->ID, 'workflow_heading' ), __( 'e.g. Evaluate. Progress. Engage. Reassess.', 'alrenas' ) );
 	alrenas_pm_textarea( '_alrenas_workflow_lead', __( 'Paragraph', 'alrenas' ), alrenas_get_product_meta( $post->ID, 'workflow_lead' ), __( 'e.g. Al Balance Dyn is designed around a complete balance-rehabilitation cycle...', 'alrenas' ) );
-	echo '<p class="description">' . esc_html__( 'Add as many tabs as this product needs. Each tab shows either highlight pills or a single boxed callout below its description -- fill in whichever fits, leave the other blank.', 'alrenas' ) . '</p>';
+	echo '<p class="description">' . esc_html__( 'Add as many tabs as this product needs. Each tab shows either highlight pills or a single boxed callout below its description -- fill in whichever fits, leave the other blank. A tab with clip cards (up to 4: WebM/MP4 clip, poster, title, short text) shows them as a row of looping videos under its heading instead of the single panel image.', 'alrenas' ) . '</p>';
 	alrenas_pm_dynamic_repeater(
 		'workflow_tabs',
 		array(
@@ -482,7 +538,7 @@ function alrenas_render_workflow_meta_box( $post ) {
 			'highlights'    => array( 'label' => __( 'Highlight pills (comma-separated, optional)', 'alrenas' ), 'type' => 'text', 'placeholder' => __( 'e.g. Maze, Plane, Tennis, Cognitive Memory', 'alrenas' ) ),
 			'callout_title' => array( 'label' => __( 'Boxed callout title (optional)', 'alrenas' ), 'type' => 'text', 'placeholder' => __( 'e.g. Automatic calibration', 'alrenas' ) ),
 			'callout_text'  => array( 'label' => __( 'Boxed callout text', 'alrenas' ), 'type' => 'text', 'placeholder' => __( 'e.g. The system includes automatic platform and sensor calibration...', 'alrenas' ) ),
-		),
+		) + alrenas_workflow_clip_fields(),
 		alrenas_get_product_meta( $post->ID, 'workflow_tabs', array() ),
 		__( '+ Add tab', 'alrenas' )
 	);
@@ -687,7 +743,7 @@ function alrenas_save_product_meta( $post_id ) {
 
 	update_post_meta( $post_id, '_alrenas_workflow_tabs', alrenas_sanitize_pm_dynamic_repeater(
 		$_POST['_alrenas_workflow_tabs'] ?? null,
-		array( 'label' => 'required', 'kicker' => 'text', 'heading' => 'text', 'description' => 'textarea', 'image_id' => 'int', 'poster_id' => 'int', 'highlights' => 'text', 'callout_title' => 'text', 'callout_text' => 'text' )
+		array( 'label' => 'required', 'kicker' => 'text', 'heading' => 'text', 'description' => 'textarea', 'image_id' => 'int', 'poster_id' => 'int', 'highlights' => 'text', 'callout_title' => 'text', 'callout_text' => 'text' ) + alrenas_workflow_clip_sanitize_map()
 	) );
 
 	update_post_meta( $post_id, '_alrenas_faq_items', alrenas_sanitize_pm_dynamic_repeater(

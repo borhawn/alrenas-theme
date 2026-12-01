@@ -349,7 +349,8 @@ document.querySelectorAll('[data-software-autoplay]').forEach(root => {
 
   const isCurrent = clip => {
     const panel = clip.closest('[data-panel]');
-    if (panel && panel.hidden) return false;
+    // Tabs hide panels with [hidden]; the mobile accordion (brand.js) closes them with aria-hidden.
+    if (panel && (panel.hidden || panel.getAttribute('aria-hidden') === 'true')) return false;
     const slide = clip.closest('.gallery-slide');
     const root = slide && slide.closest('[data-tabs]');
     if (root) {
@@ -383,9 +384,10 @@ document.querySelectorAll('[data-software-autoplay]').forEach(root => {
   }, { threshold: 0.25 });
   new Set(clips.map(clip => clip.closest('section')).filter(Boolean)).forEach(section => observer.observe(section));
 
-  // Runs after the tab handler has moved is-active and the hidden flags.
+  // Runs after the tab handler has moved is-active and the hidden flags. Capture phase,
+  // because the mobile accordion stops the click before it bubbles up to the document.
   document.addEventListener('click', event => {
     if (event.target.closest('[data-tab]')) window.requestAnimationFrame(sync);
-  });
+  }, true);
   document.addEventListener('visibilitychange', sync);
 })();

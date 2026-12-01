@@ -44,7 +44,31 @@ if ( ! $tabs ) {
 					<?php
 					$image_id   = ! empty( $tab['image_id'] ) ? (int) $tab['image_id'] : 0;
 					$highlights = ! empty( $tab['highlights'] ) ? array_filter( array_map( 'trim', explode( ',', $tab['highlights'] ) ) ) : array();
+					$clips      = alrenas_workflow_tab_clips( $tab );
 					?>
+					<?php if ( $clips ) : ?>
+					<article class="workflow-panel workflow-panel--clips" data-panel="tab-<?php echo esc_attr( $i ); ?>" style="--i:<?php echo (int) $i; ?>" <?php echo 0 === $i ? '' : 'hidden'; ?>>
+						<div class="workflow-copy">
+							<?php if ( ! empty( $tab['kicker'] ) ) : ?><span class="product-kicker"><?php echo esc_html( $tab['kicker'] ); ?></span><?php endif; ?>
+							<?php if ( ! empty( $tab['heading'] ) ) : ?><h3><?php echo esc_html( $tab['heading'] ); ?></h3><?php endif; ?>
+							<?php if ( ! empty( $tab['description'] ) ) : ?><p><?php echo esc_html( $tab['description'] ); ?></p><?php endif; ?>
+						</div>
+						<div class="workflow-clips" style="--clips:<?php echo (int) count( $clips ); ?>">
+							<?php foreach ( $clips as $clip ) : ?>
+								<figure class="workflow-clip">
+									<div class="workflow-clip-media"><?php echo alrenas_product_media_html( $clip['id'], $clip['poster'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- self-escaping. ?></div>
+									<?php if ( $clip['title'] || $clip['text'] ) : ?>
+										<figcaption>
+											<?php if ( $clip['title'] ) : ?><h4><?php echo esc_html( $clip['title'] ); ?></h4><?php endif; ?>
+											<?php if ( $clip['text'] ) : ?><p><?php echo esc_html( $clip['text'] ); ?></p><?php endif; ?>
+										</figcaption>
+									<?php endif; ?>
+								</figure>
+							<?php endforeach; ?>
+						</div>
+					</article>
+						<?php continue; ?>
+					<?php endif; ?>
 					<article class="workflow-panel" data-panel="tab-<?php echo esc_attr( $i ); ?>" style="--i:<?php echo (int) $i; ?>" <?php echo 0 === $i ? '' : 'hidden'; ?>>
 						<div class="workflow-copy" <?php echo $image_id ? '' : 'style="grid-column:1/-1"'; ?>>
 							<?php if ( ! empty( $tab['kicker'] ) ) : ?><span class="product-kicker"><?php echo esc_html( $tab['kicker'] ); ?></span><?php endif; ?>
