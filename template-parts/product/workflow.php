@@ -48,11 +48,13 @@ if ( ! $tabs ) {
 					?>
 					<?php if ( $clips ) : ?>
 					<article class="workflow-panel workflow-panel--clips" data-panel="tab-<?php echo esc_attr( $i ); ?>" style="--i:<?php echo (int) $i; ?>" <?php echo 0 === $i ? '' : 'hidden'; ?>>
+						<?php if ( ! empty( $tab['kicker'] ) || ! empty( $tab['heading'] ) || ! empty( $tab['description'] ) ) : ?>
 						<div class="workflow-copy">
 							<?php if ( ! empty( $tab['kicker'] ) ) : ?><span class="product-kicker"><?php echo esc_html( $tab['kicker'] ); ?></span><?php endif; ?>
 							<?php if ( ! empty( $tab['heading'] ) ) : ?><h3><?php echo esc_html( $tab['heading'] ); ?></h3><?php endif; ?>
 							<?php if ( ! empty( $tab['description'] ) ) : ?><p><?php echo esc_html( $tab['description'] ); ?></p><?php endif; ?>
 						</div>
+						<?php endif; ?>
 						<div class="workflow-clips" style="--clips:<?php echo (int) count( $clips ); ?>">
 							<?php foreach ( $clips as $clip ) : ?>
 								<figure class="workflow-clip">
