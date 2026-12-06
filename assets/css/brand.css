@@ -732,7 +732,18 @@ html, body { overflow-x: clip; }
 }
 .gallery-track { display: flex; height: 100%; transition: transform .55s cubic-bezier(.22,.75,.25,1); will-change: transform; }
 .gallery-stage.is-dragging .gallery-track { transition: none; }
-.gallery-slide { flex: 0 0 100%; height: 100%; margin: 0; padding: 0; border: 0; background: none; }
+.gallery-slide { position: relative; flex: 0 0 100%; height: 100%; margin: 0; padding: 0; border: 0; background: none; overflow: hidden; }
+/* Square and portrait media (alrenas_slide_fit / product.js): shown whole, centered, over a soft
+   blurred copy of itself, so nothing is cropped and the 16:9 frame never looks empty. */
+.gallery-slide--contain { background: var(--blue-050); }
+.gallery-slide-backdrop {
+	position: absolute; inset: -32px; background-position: center; background-size: cover;
+	filter: blur(28px) saturate(1.05); opacity: .55; transform: scale(1.08); pointer-events: none;
+}
+.gallery-slide--contain img, .gallery-slide--contain .product-clip {
+	position: relative; object-fit: contain !important; background: transparent !important;
+	filter: drop-shadow(0 12px 28px rgba(13, 40, 54, .16));
+}
 button.gallery-slide { cursor: zoom-in; }
 .gallery-stage.is-dragging, .gallery-stage.is-dragging .gallery-slide { cursor: grabbing; }
 .gallery-slide img {

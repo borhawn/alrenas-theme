@@ -115,6 +115,37 @@ const makeSlider = (stage, onMove) => {
   }, true);
   stage.addEventListener('dragstart', event => event.preventDefault());
 
+  // Slides whose size the server didn't know (a clip without stored
+  // dimensions) are fitted once their media reports its shape.
+  slides.forEach(slide => {
+    if (slide.classList.contains('gallery-slide--contain')) return;
+    const media = slide.querySelector('img, video');
+    if (!media) return;
+    const fit = () => {
+      const w = media.naturalWidth || media.videoWidth;
+      const h = media.naturalHeight || media.videoHeight;
+      if (!w || !h) return;
+      const ratio = w / h;
+      if (ratio >= 1.55 && ratio <= 2.05) return;
+      slide.classList.add('gallery-slide--contain');
+      const backdropSrc = media.currentSrc && media.tagName === 'IMG' ? media.currentSrc : media.poster;
+      if (backdropSrc && !slide.querySelector('.gallery-slide-backdrop')) {
+        const backdrop = document.createElement('span');
+        backdrop.className = 'gallery-slide-backdrop';
+        backdrop.setAttribute('aria-hidden', 'true');
+        backdrop.style.backgroundImage = `url("${backdropSrc}")`;
+        slide.prepend(backdrop);
+      }
+    };
+    if (media.tagName === 'VIDEO') {
+      if (media.readyState >= 1) fit(); else media.addEventListener('loadedmetadata', fit, { once: true });
+    } else if (media.complete) {
+      fit();
+    } else {
+      media.addEventListener('load', fit, { once: true });
+    }
+  });
+
   loadNear();
   return {
     go,

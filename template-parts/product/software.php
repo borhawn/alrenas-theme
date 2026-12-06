@@ -55,9 +55,13 @@ if ( ! $items ) {
 					<div class="gallery-stage" data-slider>
 						<div class="gallery-track">
 							<?php foreach ( $items as $i => $item ) : ?>
-								<?php $image_id = ! empty( $item['image_id'] ) ? (int) $item['image_id'] : 0; ?>
-								<div class="gallery-slide">
+								<?php
+								$image_id  = ! empty( $item['image_id'] ) ? (int) $item['image_id'] : 0;
+								$slide_fit = $image_id ? alrenas_slide_fit( $image_id, $item['poster_id'] ?? 0 ) : array( 'class' => '', 'backdrop' => '' );
+								?>
+								<div class="gallery-slide <?php echo esc_attr( $slide_fit['class'] ); ?>">
 									<?php
+									echo $slide_fit['backdrop']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in alrenas_slide_fit().
 									if ( $image_id ) {
 										echo alrenas_product_media_html( $image_id, $item['poster_id'] ?? 0, 'large', array( 'loading' => 0 === $i ? 'eager' : 'lazy' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- self-escaping.
 									}

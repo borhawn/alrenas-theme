@@ -13,7 +13,8 @@ if ( ! $product instanceof WC_Product ) {
 	return;
 }
 
-$image_ids = array_filter( array_merge( array( $product->get_image_id() ), $product->get_gallery_image_ids() ) );
+// The main image is often added to the gallery too; show each picture once.
+$image_ids = array_values( array_unique( array_filter( array_map( 'intval', array_merge( array( $product->get_image_id() ), $product->get_gallery_image_ids() ) ) ) ) );
 
 if ( ! $image_ids ) {
 	return;
@@ -48,9 +49,13 @@ $lead    = alrenas_get_product_meta( $product->get_id(), 'gallery_lead', esc_htm
 		<div class="gallery-stage" data-slider>
 			<div class="gallery-track">
 				<?php foreach ( $images as $i => $image ) : ?>
-					<?php $slide_alt = $image['alt'] ? $image['alt'] : $product->get_name(); ?>
-					<button class="gallery-slide" type="button" data-gallery-open aria-label="<?php echo esc_attr( sprintf( /* translators: %d: image number */ __( 'Open image %d', 'alrenas' ), $i + 1 ) ); ?>">
+					<?php
+					$slide_alt = $image['alt'] ? $image['alt'] : $product->get_name();
+					$slide_fit = alrenas_slide_fit( $image['id'] );
+					?>
+					<button class="gallery-slide <?php echo esc_attr( $slide_fit['class'] ); ?>" type="button" data-gallery-open aria-label="<?php echo esc_attr( sprintf( /* translators: %d: image number */ __( 'Open image %d', 'alrenas' ), $i + 1 ) ); ?>">
 						<?php
+						echo $slide_fit['backdrop']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in alrenas_slide_fit().
 						// Only the first slide loads up front; product.js loads each neighbour as it comes close.
 						echo wp_get_attachment_image(
 							$image['id'],

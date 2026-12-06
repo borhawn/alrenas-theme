@@ -219,6 +219,40 @@ function alrenas_product_media_html( $attachment_id, $poster_id = 0, $size = 'la
 }
 
 /**
+ * How a slide in a 16:9 slider should hold its picture or clip. Wide media
+ * (roughly 16:9) fills the frame; square and portrait media is shown whole,
+ * centered on a soft blurred copy of itself so the frame never looks empty.
+ *
+ * @param int $attachment_id Image or video attachment ID.
+ * @param int $poster_id     Poster image for a video, if any.
+ * @return array{class:string,backdrop:string} Extra slide class and backdrop markup.
+ */
+function alrenas_slide_fit( $attachment_id, $poster_id = 0 ) {
+	$fit  = array( 'class' => '', 'backdrop' => '' );
+	$meta = wp_get_attachment_metadata( (int) $attachment_id );
+
+	if ( empty( $meta['width'] ) || empty( $meta['height'] ) ) {
+		return $fit; // Unknown size: product.js decides once the media loads.
+	}
+
+	$ratio = $meta['width'] / $meta['height'];
+	if ( $ratio >= 1.55 && $ratio <= 2.05 ) {
+		return $fit;
+	}
+
+	$is_video = 0 === strpos( (string) get_post_mime_type( $attachment_id ), 'video/' );
+	$source   = $is_video ? (int) $poster_id : (int) $attachment_id;
+	$url      = $source ? wp_get_attachment_image_url( $source, 'medium' ) : '';
+
+	$fit['class'] = 'gallery-slide--contain';
+	if ( $url ) {
+		$fit['backdrop'] = '<span class="gallery-slide-backdrop" aria-hidden="true" style="background-image:url(' . esc_url( $url ) . ')"></span>';
+	}
+
+	return $fit;
+}
+
+/**
  * Attachment to show as a small thumbnail for a media slot: the poster when
  * the slot holds a video clip, the picture itself otherwise.
  *
