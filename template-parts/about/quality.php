@@ -16,7 +16,7 @@ $badge_defaults = array(
 	),
 	3 => array(
 		'value' => esc_html__( '2 years', 'alrenas' ),
-		'label' => esc_html__( 'Parts and labor warranty*', 'alrenas' ),
+		'label' => esc_html__( 'Parts and labor warranty', 'alrenas' ),
 	),
 	4 => array(
 		'value' => esc_html__( 'Global', 'alrenas' ),

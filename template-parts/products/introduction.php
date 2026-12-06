@@ -1,7 +1,7 @@
 <?php
 /** Products introduction. @package Alrenas */
 
-$eyebrow    = alrenas_get_site_content( 'products_intro_eyebrow', esc_html__( 'Not a catalogue of commodities', 'alrenas' ) );
+$eyebrow    = alrenas_get_site_content( 'products_intro_eyebrow', esc_html__( 'Not a catalog of commodities', 'alrenas' ) );
 $heading    = alrenas_get_site_content( 'products_intro_heading', esc_html__( 'Choose by clinical need, not by a price tag.', 'alrenas' ) );
 $lead       = alrenas_get_site_content( 'products_intro_lead', esc_html__( 'Alrenas systems are configured for professional rehabilitation environments. Instead of fixed online pricing, we discuss your facility, patient population, training requirements and support needs before preparing a quotation.', 'alrenas' ) );
 $link_label = alrenas_get_site_content( 'products_intro_link_label', esc_html__( 'Discuss your requirements', 'alrenas' ) );
