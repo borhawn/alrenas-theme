@@ -47,17 +47,7 @@ function alrenas_woocommerce_wrappers() {
 }
 add_action( 'wp', 'alrenas_woocommerce_wrappers' );
 
-/**
- * Print Product + FAQPage structured data for single-product pages.
- */
-function alrenas_output_product_schema() {
-	if ( ! function_exists( 'is_product' ) || ! is_product() ) {
-		return;
-	}
-
-	get_template_part( 'template-parts/product/schema' );
-}
-add_action( 'wp_head', 'alrenas_output_product_schema' );
+// Product structured data lives in inc/schema.php (Rank Math's @graph).
 
 /**
  * Open the theme's WooCommerce content wrapper.

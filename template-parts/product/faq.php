@@ -2,7 +2,7 @@
 /**
  * Single-product FAQ section. Question/answer pairs are admin-managed,
  * add/remove-able, per product. The same data also powers the FAQPage
- * structured data printed in <head> (see template-parts/product/schema.php)
+ * structured data in Rank Math's JSON-LD graph (see inc/schema.php)
  * so there's only one place to maintain the answers.
  *
  * @package Alrenas
