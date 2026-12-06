@@ -27,6 +27,7 @@ require_once get_template_directory() . '/inc/disable-comments.php';
 require_once get_template_directory() . '/inc/product-attributes.php';
 require_once get_template_directory() . '/inc/product-meta.php';
 require_once get_template_directory() . '/inc/schema.php';
+require_once get_template_directory() . '/inc/social.php';
 require_once get_template_directory() . '/inc/quotes/statuses.php';
 require_once get_template_directory() . '/inc/quotes/intake.php';
 require_once get_template_directory() . '/inc/quotes/emails.php';

@@ -1160,3 +1160,14 @@ main :is(.eyebrow, .product-kicker, .kicker) + h3 { margin-top: 12px !important;
 @media (max-width: 600px) {
 	.workflow-clips { grid-template-columns: 1fr; }
 }
+
+/* ---------- Social profiles (inc/social.php) ---------- */
+.social-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; padding: 0; list-style: none; }
+.social-links li { margin: 0; padding: 0; }
+.footer-grid .social-links a {
+	width: 40px; height: 40px; display: grid; place-items: center; border-radius: var(--radius-sm);
+	border: 1px solid rgba(169, 190, 201, .35); color: #A9BEC9; transition: color .2s, border-color .2s, background-color .2s;
+}
+.footer-grid .social-links a:hover, .footer-grid .social-links a:focus-visible { color: #fff; border-color: #fff; background: rgba(255, 255, 255, .06); }
+.social-links .icon { width: 20px; height: 20px; color: inherit; }
+.contact-detail-list--social { margin-top: 10px; }

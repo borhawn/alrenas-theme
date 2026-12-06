@@ -25,4 +25,6 @@ $footer_description = alrenas_get_site_content( 'footer_description', get_blogin
 	<?php if ( $footer_description ) : ?>
 		<p><?php echo nl2br( esc_html( $footer_description ) ); ?></p>
 	<?php endif; ?>
+
+	<?php get_template_part( 'template-parts/global/social-links', null, array( 'variant' => 'footer' ) ); ?>
 </div>

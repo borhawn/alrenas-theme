@@ -2,7 +2,8 @@
 /**
  * Contact details beside the form on the Contact page and the homepage: each
  * email, phone and address line as an icon tile with its value beside it, then
- * the location map. Entries come from the Contact menu, the map from Site Content.
+ * the social profiles (from Rank Math), then the location map. Entries come
+ * from the Contact menu, the map from Site Content.
  *
  * @package Alrenas
  */
@@ -25,4 +26,5 @@ $map_embed_url   = alrenas_get_site_content( 'contact_map_embed_url', 'https://w
 		<?php endforeach; ?>
 	</div>
 <?php endif; ?>
+<?php get_template_part( 'template-parts/global/social-links', null, array( 'variant' => 'contact' ) ); ?>
 <?php if ( $map_embed_url ) : ?><div class="contact-map"><iframe src="<?php echo esc_url( $map_embed_url ); ?>" title="<?php esc_attr_e( 'Alrenas location map', 'alrenas' ); ?>" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><?php endif; ?>
