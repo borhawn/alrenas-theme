@@ -27,7 +27,9 @@ $title_words = explode( ' ', $title );
 $title_last  = array_pop( $title_words );
 $title_rest  = implode( ' ', $title_words );
 
-$lead = $product->get_short_description();
+$lead     = $product->get_short_description();
+$best_for = alrenas_get_product_meta( $product_id, 'best_for' );
+$certs    = array_filter( array_map( 'trim', explode( ',', (string) alrenas_get_product_meta( $product_id, 'certifications' ) ) ) );
 $tags = wc_get_product_tag_list( $product_id, ',' );
 $tags = $tags ? array_filter( array_map( 'trim', explode( ',', wp_strip_all_tags( $tags ) ) ) ) : array();
 
@@ -66,7 +68,6 @@ $quote_modal_image = $image_id ? wp_get_attachment_image_url( $image_id, 'thumbn
 				'parent_label'  => esc_html__( 'Products', 'alrenas' ),
 				'parent_url'    => function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : '',
 			) ); ?>
-			<?php if ( $kicker ) : ?><span class="eyebrow"><?php echo esc_html( $kicker ); ?></span><?php endif; ?>
 			<h1><?php echo esc_html( $title_rest ? $title_rest . ' ' : '' ); ?><span><?php echo esc_html( $title_last ); ?></span></h1>
 			<?php if ( $lead ) : ?><p class="product-hero-lead"><?php echo esc_html( wp_strip_all_tags( $lead ) ); ?></p><?php endif; ?>
 
@@ -75,7 +76,15 @@ $quote_modal_image = $image_id ? wp_get_attachment_image_url( $image_id, 'thumbn
 				<a href="<?php echo esc_url( $secondary_url ); ?>" class="btn btn-secondary" <?php echo $secondary_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed attribute string, not user input. ?>><?php echo alrenas_icon( $secondary_icon ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?><span><?php if ( $secondary_lead ) : ?><span class="btn-label-lead"><?php echo esc_html( $secondary_lead ); ?> </span><?php endif; ?><?php echo esc_html( $secondary_last ); ?></span></a>
 			</div>
 
-			<?php if ( $tags ) : ?>
+			<?php if ( $best_for ) : ?>
+				<p class="product-best-for"><strong><?php esc_html_e( 'Best for:', 'alrenas' ); ?></strong> <?php echo esc_html( $best_for ); ?></p>
+			<?php endif; ?>
+
+			<?php if ( $certs ) : ?>
+				<ul class="product-trust-chips" aria-label="<?php esc_attr_e( 'Certification and warranty', 'alrenas' ); ?>">
+					<?php foreach ( $certs as $cert ) : ?><li><?php echo alrenas_icon( 'check-circle' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?><?php echo esc_html( $cert ); ?></li><?php endforeach; ?>
+				</ul>
+			<?php elseif ( $tags ) : ?>
 				<div class="product-clinical-tags" aria-label="<?php esc_attr_e( 'Clinical capabilities', 'alrenas' ); ?>">
 					<?php foreach ( $tags as $tag ) : ?><span><?php echo esc_html( $tag ); ?></span><?php endforeach; ?>
 				</div>

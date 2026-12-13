@@ -43,7 +43,6 @@ if ( ! $slides ) {
 	<div class="container hero-grid">
 		<div class="hero-soft-shape" aria-hidden="true"></div>
 		<div class="hero-copy">
-			<span class="eyebrow"><?php echo esc_html( $eyebrow ); ?></span>
 			<h1><?php echo esc_html( $headline ); ?> <span><?php echo esc_html( $headline_highlight ); ?></span></h1>
 			<p class="hero-lead"><?php echo esc_html( $lead ); ?></p>
 			<div class="hero-actions">

@@ -8,7 +8,6 @@ if ( ! is_active_sidebar( 'product-inquiry-form' ) ) {
 <section class="contact-section product-inquiry" id="inquiry">
 	<div class="container contact-grid">
 		<div class="contact-copy reveal">
-			<span class="eyebrow"><?php esc_html_e( 'Request a quote or demo', 'alrenas' ); ?></span>
 			<h2><?php esc_html_e( 'Discuss this system with our rehabilitation team.', 'alrenas' ); ?></h2>
 			<p><?php esc_html_e( 'Tell us about your facility, patient population and intended clinical use. We will help define the appropriate configuration and next step.', 'alrenas' ); ?></p>
 			<div class="inquiry-choice">

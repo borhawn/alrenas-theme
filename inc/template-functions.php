@@ -565,3 +565,20 @@ function alrenas_get_article_content_with_anchors( $post_id = 0 ) {
 
 	return alrenas_get_article_toc_data( $post_id )['content'];
 }
+
+/**
+ * Split a Site Content textarea of "left | right" lines into pairs.
+ *
+ * @param string $key Site Content key.
+ * @return array<int,array{0:string,1:string}>
+ */
+function alrenas_site_content_pairs( $key ) {
+	$pairs = array();
+	foreach ( preg_split( '/\r?\n/', (string) alrenas_get_site_content( $key, '' ) ) as $line ) {
+		$parts = array_map( 'trim', explode( '|', $line, 2 ) );
+		if ( 2 === count( $parts ) && '' !== $parts[0] && '' !== $parts[1] ) {
+			$pairs[] = $parts;
+		}
+	}
+	return $pairs;
+}

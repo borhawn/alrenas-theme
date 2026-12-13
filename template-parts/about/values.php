@@ -22,7 +22,7 @@ $card_defaults = array(
 
 $saved_cards = alrenas_get_site_content( 'about_value_cards', array() );
 ?>
-<section class="section care-values"><div class="container"><div class="care-values-head reveal"><span class="eyebrow"><?php echo esc_html( $eyebrow ); ?></span><h2><?php echo esc_html( $heading ); ?></h2><p><?php echo esc_html( $lead ); ?></p></div><div class="value-grid">
+<section class="section care-values"><div class="container"><div class="care-values-head reveal"><h2><?php echo esc_html( $heading ); ?></h2><p><?php echo esc_html( $lead ); ?></p></div><div class="value-grid">
 	<?php foreach ( $card_defaults as $index => $default ) : ?>
 		<?php
 		$saved       = isset( $saved_cards[ $index ] ) ? $saved_cards[ $index ] : array();

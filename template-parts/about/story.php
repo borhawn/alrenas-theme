@@ -28,7 +28,7 @@ $point_defaults = array(
 
 $saved_points = alrenas_get_site_content( 'about_story_points', array() );
 ?>
-<section class="section about-story"><div class="container about-story-grid"><div class="about-story-image reveal"><?php echo wp_kses_post( $image ); ?></div><div class="about-story-copy reveal"><span class="eyebrow"><?php echo esc_html( $eyebrow ); ?></span><h2><?php echo esc_html( $heading ); ?></h2><p><?php echo esc_html( $paragraph_1 ); ?></p><p><?php echo esc_html( $paragraph_2 ); ?></p><div class="about-story-list">
+<section class="section about-story"><div class="container about-story-grid"><div class="about-story-image reveal"><?php echo wp_kses_post( $image ); ?></div><div class="about-story-copy reveal"><h2><?php echo esc_html( $heading ); ?></h2><p><?php echo esc_html( $paragraph_1 ); ?></p><p><?php echo esc_html( $paragraph_2 ); ?></p><div class="about-story-list">
 	<?php foreach ( $point_defaults as $index => $default ) : ?>
 		<?php
 		$saved       = isset( $saved_points[ $index ] ) ? $saved_points[ $index ] : array();

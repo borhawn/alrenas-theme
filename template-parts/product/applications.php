@@ -31,7 +31,6 @@ if ( ! $items ) {
 <section class="section clinical-applications">
 	<div class="container">
 		<div class="application-head reveal">
-			<?php if ( $eyebrow ) : ?><span class="eyebrow"><?php echo esc_html( $eyebrow ); ?></span><?php endif; ?>
 			<?php if ( $heading ) : ?><h2 style="margin-top:18px"><?php echo esc_html( $heading ); ?></h2><?php endif; ?>
 		</div>
 		<div class="application-grid">

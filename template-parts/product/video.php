@@ -18,12 +18,11 @@ if ( ! $embed_url ) {
 }
 
 $eyebrow = alrenas_get_site_content( 'sp_video_eyebrow', esc_html__( 'See it in action', 'alrenas' ) );
-$heading = alrenas_get_site_content( 'sp_video_heading', esc_html__( 'Watch the system in a clinical setting.', 'alrenas' ) );
+$heading = sprintf( /* translators: %s: product name */ __( '%s video', 'alrenas' ), $product->get_name() );
 ?>
 <section class="section product-video">
 	<div class="container">
 		<div class="video-heading reveal">
-			<span class="eyebrow"><?php echo esc_html( $eyebrow ); ?></span>
 			<h2><?php echo esc_html( $heading ); ?></h2>
 		</div>
 		<div class="video-embed reveal">

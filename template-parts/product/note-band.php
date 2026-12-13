@@ -26,7 +26,6 @@ if ( ! $heading && ! $paragraph && ! $list_items ) {
 <section class="clinical-note-band">
 	<div class="container clinical-note-grid">
 		<div class="reveal">
-			<?php if ( $eyebrow ) : ?><span class="eyebrow"><?php echo esc_html( $eyebrow ); ?></span><?php endif; ?>
 			<?php if ( $heading ) : ?><h2><?php echo esc_html( $heading ); ?></h2><?php endif; ?>
 		</div>
 		<div class="reveal">

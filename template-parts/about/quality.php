@@ -26,7 +26,7 @@ $badge_defaults = array(
 
 $saved_badges = alrenas_get_site_content( 'about_quality_badges', array() );
 ?>
-<section class="section quality-band"><div class="container quality-grid"><div class="quality-copy reveal"><span class="eyebrow"><?php echo esc_html( $eyebrow ); ?></span><h2><?php echo esc_html( $heading ); ?></h2><p><?php echo esc_html( $lead ); ?></p></div><div class="quality-badges reveal">
+<section class="section quality-band"><div class="container quality-grid"><div class="quality-copy reveal"><h2><?php echo esc_html( $heading ); ?></h2><p><?php echo esc_html( $lead ); ?></p></div><div class="quality-badges reveal">
 	<?php foreach ( $badge_defaults as $index => $default ) : ?>
 		<?php
 		$saved = isset( $saved_badges[ $index ] ) ? $saved_badges[ $index ] : array();

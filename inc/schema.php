@@ -213,6 +213,35 @@ function alrenas_schema_graph( $data ) {
 		}
 	}
 
+	if ( is_front_page() && function_exists( 'alrenas_site_content_pairs' ) ) {
+		// Homepage FAQ (Site Content > Home — FAQ): the page node also becomes
+		// an FAQPage with the visible questions as its mainEntity.
+		$questions = array();
+		foreach ( alrenas_site_content_pairs( 'home_faq' ) as $item ) {
+			$questions[] = array(
+				'@type'          => 'Question',
+				'name'           => $item[0],
+				'acceptedAnswer' => array( '@type' => 'Answer', 'text' => $item[1] ),
+			);
+		}
+		if ( $questions ) {
+			foreach ( $data as $key => $node ) {
+				if ( ! is_array( $node ) || empty( $node['@type'] ) ) {
+					continue;
+				}
+				$types = (array) $node['@type'];
+				if ( in_array( 'FAQPage', $types, true ) && ! in_array( 'WebPage', $types, true ) ) {
+					unset( $data[ $key ] );
+					continue;
+				}
+				if ( in_array( 'WebPage', $types, true ) ) {
+					$data[ $key ]['@type']      = array_values( array_unique( array_merge( $types, array( 'FAQPage' ) ) ) );
+					$data[ $key ]['mainEntity'] = $questions;
+				}
+			}
+		}
+	}
+
 	if ( is_singular( 'post' ) || ( function_exists( 'is_product' ) && is_product() ) ) {
 		// The Organization speaks for the site; drop the WordPress-login Person.
 		foreach ( $data as $key => $node ) {

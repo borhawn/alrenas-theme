@@ -16,7 +16,9 @@ if ( ! $product instanceof WC_Product ) {
 $product_id = $product->get_id();
 $eyebrow    = alrenas_get_product_meta( $product_id, 'purpose_eyebrow' );
 $heading    = alrenas_get_product_meta( $product_id, 'purpose_heading' );
-$paragraph  = $product->get_description();
+// The long Description is no longer printed here: the page keeps to short,
+// scannable facts. It still feeds WooCommerce and search as the product body.
+$paragraph  = '';
 $items_raw  = alrenas_get_product_meta( $product_id, 'purpose_items', array() );
 
 $items = array();
@@ -33,7 +35,6 @@ if ( ! $heading && ! $paragraph && ! $items ) {
 <section class="section product-purpose">
 	<div class="container product-purpose-grid">
 		<div class="section-heading reveal">
-			<?php if ( $eyebrow ) : ?><span class="eyebrow"><?php echo esc_html( $eyebrow ); ?></span><?php endif; ?>
 			<?php if ( $heading ) : ?><h2><?php echo esc_html( $heading ); ?></h2><?php endif; ?>
 		</div>
 		<div class="product-purpose-copy reveal">

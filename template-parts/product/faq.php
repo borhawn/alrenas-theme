@@ -26,7 +26,6 @@ if ( ! $items ) {
 <section class="section faq-section">
 	<div class="container faq-grid">
 		<div class="faq-copy reveal">
-			<span class="eyebrow"><?php echo esc_html( $eyebrow ); ?></span>
 			<?php if ( $heading ) : ?><h2><?php echo esc_html( $heading ); ?></h2><?php endif; ?>
 		</div>
 		<div class="faq-list reveal" data-faq>

@@ -62,8 +62,8 @@ function alrenas_site_content_tabs() {
 		'home-products'   => esc_html__( 'Home — Products', 'alrenas' ),
 		'home-process'    => esc_html__( 'Home — Process', 'alrenas' ),
 		'home-discipline' => esc_html__( 'Home — Disciplines', 'alrenas' ),
-		'home-story'      => esc_html__( 'Home — Clinical Story', 'alrenas' ),
-		'home-care-strip' => esc_html__( 'Home — Care Strip', 'alrenas' ),
+		'home-proof'      => esc_html__( 'Home — Proof & Evidence', 'alrenas' ),
+		'home-faq'        => esc_html__( 'Home — FAQ', 'alrenas' ),
 		'home-why'        => esc_html__( 'Home — Why Alrenas', 'alrenas' ),
 		'products-page'   => esc_html__( 'Products Page', 'alrenas' ),
 		'contact-page'    => esc_html__( 'Contact Page', 'alrenas' ),
@@ -345,40 +345,22 @@ function alrenas_site_content_settings() {
 		);
 	}
 
-	// --- Home — Clinical Story -----------------------------------------
-	add_settings_section( 'alrenas_story_text', esc_html__( 'Section text', 'alrenas' ), '__return_false', 'alrenas-content-home-story' );
+	// --- Home — Proof & Evidence ----------------------------------------
+	add_settings_section( 'alrenas_home_proof', esc_html__( 'Proof bar (under the hero)', 'alrenas' ), '__return_false', 'alrenas-content-home-proof' );
+	add_settings_field( 'home_proof', esc_html__( 'Stats, one per line: value | label', 'alrenas' ), 'alrenas_field_textarea', 'alrenas-content-home-proof', 'alrenas_home_proof', array( 'key' => 'home_proof', 'placeholder' => "7 | standard balance tests, incl. mCTSIB and BESS\n15° | dynamic platform tilt" ) );
+	add_settings_section( 'alrenas_home_evidence', esc_html__( 'Evidence band', 'alrenas' ), '__return_false', 'alrenas-content-home-proof' );
+	add_settings_field( 'evidence_eyebrow', esc_html__( 'Eyebrow', 'alrenas' ), 'alrenas_field_text', 'alrenas-content-home-proof', 'alrenas_home_evidence', array( 'key' => 'evidence_eyebrow', 'placeholder' => esc_html__( 'Clinical evidence', 'alrenas' ) ) );
+	add_settings_field( 'evidence_heading', esc_html__( 'Heading', 'alrenas' ), 'alrenas_field_text', 'alrenas-content-home-proof', 'alrenas_home_evidence', array( 'key' => 'evidence_heading', 'placeholder' => esc_html__( 'Is there clinical evidence for Alrenas devices?', 'alrenas' ), 'wide' => true ) );
+	add_settings_field( 'evidence_lead', esc_html__( 'Short answer', 'alrenas' ), 'alrenas_field_textarea', 'alrenas-content-home-proof', 'alrenas_home_evidence', array( 'key' => 'evidence_lead', 'placeholder' => '' ) );
+	add_settings_field( 'evidence_stat_value', esc_html__( 'Big stat', 'alrenas' ), 'alrenas_field_text', 'alrenas-content-home-proof', 'alrenas_home_evidence', array( 'key' => 'evidence_stat_value', 'placeholder' => '0.946' ) );
+	add_settings_field( 'evidence_stat_label', esc_html__( 'Big stat label', 'alrenas' ), 'alrenas_field_text', 'alrenas-content-home-proof', 'alrenas_home_evidence', array( 'key' => 'evidence_stat_label', 'placeholder' => '', 'wide' => true ) );
+	add_settings_field( 'evidence_link_label', esc_html__( 'Link label', 'alrenas' ), 'alrenas_field_text', 'alrenas-content-home-proof', 'alrenas_home_evidence', array( 'key' => 'evidence_link_label', 'placeholder' => esc_html__( 'See the Al Balance Stabilometric', 'alrenas' ) ) );
+	add_settings_field( 'evidence_link_url', esc_html__( 'Link URL', 'alrenas' ), 'alrenas_field_text', 'alrenas-content-home-proof', 'alrenas_home_evidence', array( 'key' => 'evidence_link_url', 'placeholder' => '/product/al-balance-stabilometric/' ) );
 
-	add_settings_field( 'story_eyebrow', esc_html__( 'Eyebrow (small label)', 'alrenas' ), 'alrenas_field_text', 'alrenas-content-home-story', 'alrenas_story_text', array( 'key' => 'story_eyebrow', 'placeholder' => esc_html__( 'For real clinical environments', 'alrenas' ) ) );
-	add_settings_field( 'story_heading', esc_html__( 'Heading', 'alrenas' ), 'alrenas_field_text', 'alrenas-content-home-story', 'alrenas_story_text', array( 'key' => 'story_heading', 'placeholder' => esc_html__( 'Technology should support therapy, not get in the way of it.', 'alrenas' ), 'wide' => true ) );
-	add_settings_field( 'story_lead', esc_html__( 'Lead paragraph', 'alrenas' ), 'alrenas_field_textarea', 'alrenas-content-home-story', 'alrenas_story_text', array( 'key' => 'story_lead', 'placeholder' => esc_html__( 'Every interaction is built around the practical needs of rehabilitation: patient safety, adjustable support, clear feedback and repeatable clinical assessment.', 'alrenas' ) ) );
-
-	add_settings_section( 'alrenas_story_images', esc_html__( 'Images', 'alrenas' ), '__return_false', 'alrenas-content-home-story' );
-
-	add_settings_field( 'story_main_image', esc_html__( 'Main image', 'alrenas' ), 'alrenas_field_story_image', 'alrenas-content-home-story', 'alrenas_story_images', array( 'key' => 'story_main_image_id', 'title' => esc_html__( 'Select main image', 'alrenas' ) ) );
-	add_settings_field( 'story_small_image', esc_html__( 'Small overlapping image', 'alrenas' ), 'alrenas_field_story_image', 'alrenas-content-home-story', 'alrenas_story_images', array( 'key' => 'story_small_image_id', 'title' => esc_html__( 'Select small image', 'alrenas' ) ) );
-
-	add_settings_section( 'alrenas_story_points', esc_html__( 'Points', 'alrenas' ), '__return_false', 'alrenas-content-home-story' );
-
-	for ( $i = 1; $i <= ALRENAS_STORY_POINT_COUNT; $i++ ) {
-		add_settings_field(
-			'story_point_' . $i,
-			sprintf(
-				/* translators: %d: point slot number. */
-				esc_html__( 'Point %d', 'alrenas' ),
-				$i
-			),
-			'alrenas_field_story_point',
-			'alrenas-content-home-story',
-			'alrenas_story_points',
-			array( 'index' => $i )
-		);
-	}
-
-	// --- Home — Care Strip -----------------------------------------------
-	add_settings_section( 'alrenas_site_content_care_strip', esc_html__( 'Care strip', 'alrenas' ), '__return_false', 'alrenas-content-home-care-strip' );
-
-	add_settings_field( 'care_strip_text', esc_html__( 'Intro text', 'alrenas' ), 'alrenas_field_text', 'alrenas-content-home-care-strip', 'alrenas_site_content_care_strip', array( 'key' => 'care_strip_text', 'placeholder' => esc_html__( 'Supporting rehabilitation across the continuum of care', 'alrenas' ), 'wide' => true ) );
-	add_settings_field( 'care_strip_tags', esc_html__( 'Tags (comma-separated)', 'alrenas' ), 'alrenas_field_text', 'alrenas-content-home-care-strip', 'alrenas_site_content_care_strip', array( 'key' => 'care_strip_tags', 'placeholder' => esc_html__( 'Balance rehabilitation, Fall-risk assessment, Postural control, Mobility training, Muscle strengthening', 'alrenas' ), 'wide' => true ) );
+	// --- Home — FAQ -----------------------------------------------------
+	add_settings_section( 'alrenas_home_faq', esc_html__( 'Homepage FAQ (also published as FAQ structured data)', 'alrenas' ), '__return_false', 'alrenas-content-home-faq' );
+	add_settings_field( 'home_faq_heading', esc_html__( 'Heading', 'alrenas' ), 'alrenas_field_text', 'alrenas-content-home-faq', 'alrenas_home_faq', array( 'key' => 'home_faq_heading', 'placeholder' => esc_html__( 'Questions buyers ask', 'alrenas' ), 'wide' => true ) );
+	add_settings_field( 'home_faq', esc_html__( 'Questions, one per line: question | answer', 'alrenas' ), 'alrenas_field_textarea', 'alrenas-content-home-faq', 'alrenas_home_faq', array( 'key' => 'home_faq', 'placeholder' => 'What does Alrenas make? | Balance assessment and rehabilitation equipment...' ) );
 
 	// --- Home -- Why Alrenas ------------------------------------------------
 	add_settings_section( 'alrenas_why_text', esc_html__( 'Section text', 'alrenas' ), '__return_false', 'alrenas-content-home-why' );
@@ -1215,6 +1197,12 @@ function alrenas_sanitize_site_content( $input ) {
 		? sanitize_textarea_field( wp_unslash( $input['footer_description'] ) )
 		: '';
 
+	foreach ( array( 'home_proof', 'evidence_lead', 'home_faq' ) as $key ) {
+		if ( isset( $input[ $key ] ) ) {
+			$output[ $key ] = sanitize_textarea_field( wp_unslash( $input[ $key ] ) );
+		}
+	}
+
 	$text_keys = array(
 		'hero_eyebrow',
 		'hero_headline',
@@ -1230,6 +1218,13 @@ function alrenas_sanitize_site_content( $input ) {
 		'care_strip_tags',
 		'why_eyebrow',
 		'why_heading',
+		'evidence_eyebrow',
+		'evidence_heading',
+		'evidence_stat_value',
+		'evidence_stat_label',
+		'evidence_link_label',
+		'evidence_link_url',
+		'home_faq_heading',
 		'process_eyebrow',
 		'process_heading',
 		'process_link_label',

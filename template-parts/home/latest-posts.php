@@ -29,8 +29,7 @@ $posts_url     = $posts_page_id ? get_permalink( $posts_page_id ) : '';
 	<div class="container">
 		<div class="resource-filter reveal">
 			<div>
-				<span class="eyebrow"><?php esc_html_e( 'Latest insights', 'alrenas' ); ?></span>
-				<h2 id="latest-posts-title"><?php esc_html_e( 'Explore the latest rehabilitation resources.', 'alrenas' ); ?></h2>
+				<h2 id="latest-posts-title"><?php esc_html_e( 'Balance training and assessment articles', 'alrenas' ); ?></h2>
 			</div>
 			<?php if ( $posts_url ) : ?>
 				<a class="text-link" href="<?php echo esc_url( $posts_url ); ?>">

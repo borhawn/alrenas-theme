@@ -1,9 +1,9 @@
 <?php
 /** Product quotation process. @package Alrenas */
 
-$eyebrow = alrenas_get_site_content( 'products_quote_eyebrow', esc_html__( 'How quotations work', 'alrenas' ) );
-$heading = alrenas_get_site_content( 'products_quote_heading', esc_html__( 'A configuration based on your clinical environment.', 'alrenas' ) );
-$lead    = alrenas_get_site_content( 'products_quote_lead', esc_html__( 'Medical equipment is rarely a one-size-fits-all purchase. We use a short consultation to understand what you actually need before pricing the system.', 'alrenas' ) );
+$eyebrow = alrenas_get_site_content( 'products_quote_eyebrow', esc_html__( 'Get a quote', 'alrenas' ) );
+$heading = alrenas_get_site_content( 'products_quote_heading', esc_html__( 'How do I get a quote?', 'alrenas' ) );
+$lead    = alrenas_get_site_content( 'products_quote_lead', esc_html__( 'Three steps. We reply with a quote for your country and configuration.', 'alrenas' ) );
 
 $step_defaults = array(
 	1 => array(
@@ -22,7 +22,7 @@ $step_defaults = array(
 
 $saved_steps = alrenas_get_site_content( 'products_quote_steps', array() );
 ?>
-<section class="section quote-explainer"><div class="container quote-grid"><div class="reveal"><span class="eyebrow"><?php echo esc_html( $eyebrow ); ?></span><h2><?php echo esc_html( $heading ); ?></h2><p><?php echo esc_html( $lead ); ?></p></div><div class="quote-steps reveal">
+<section class="section quote-explainer"><div class="container quote-grid"><div class="reveal"><h2><?php echo esc_html( $heading ); ?></h2><p><?php echo esc_html( $lead ); ?></p></div><div class="quote-steps reveal">
 	<?php foreach ( $step_defaults as $index => $default ) : ?>
 		<?php
 		$saved       = isset( $saved_steps[ $index ] ) ? $saved_steps[ $index ] : array();

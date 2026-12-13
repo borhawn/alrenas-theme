@@ -22,7 +22,6 @@ $secondary_url   = alrenas_get_site_content( 'site_cta_secondary_url', $contact_
 		<div class="site-cta-card has-sway reveal">
 			<?php echo alrenas_signature( 'sig-corner br' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?>
 			<div>
-				<span class="eyebrow"><?php echo esc_html( $eyebrow ); ?></span>
 				<h2><?php echo esc_html( $heading ); ?></h2>
 				<p><?php echo esc_html( $lead ); ?></p>
 			</div>

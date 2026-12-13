@@ -47,7 +47,6 @@ if ( '' === $archive_lead ) {
 					)
 				);
 				?>
-				<span class="eyebrow"><?php echo esc_html( $archive_eyebrow ); ?></span>
 				<h1><?php echo esc_html( wp_strip_all_tags( $archive_title ) ); ?></h1>
 				<p class="lead"><?php echo esc_html( $archive_lead ); ?></p>
 			</div>

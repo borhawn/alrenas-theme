@@ -38,11 +38,11 @@ if ( ! $images ) {
 
 $eyebrow = alrenas_get_site_content( 'sp_gallery_eyebrow', esc_html__( 'Product gallery', 'alrenas' ) );
 $heading = alrenas_get_product_meta( $product->get_id(), 'gallery_heading', esc_html__( 'See the system in detail.', 'alrenas' ) );
-$lead    = alrenas_get_product_meta( $product->get_id(), 'gallery_lead', esc_html__( 'Product, clinical use and software views from the current system.', 'alrenas' ) );
+$lead    = alrenas_get_product_meta( $product->get_id(), 'gallery_lead', '' );
 ?>
 <section class="section product-gallery-section">
 	<div class="container gallery-heading reveal">
-		<div><span class="eyebrow"><?php echo esc_html( $eyebrow ); ?></span><h2><?php echo esc_html( $heading ); ?></h2></div>
+		<div><h2><?php echo esc_html( $heading ); ?></h2></div>
 		<?php if ( $lead ) : ?><p><?php echo esc_html( $lead ); ?></p><?php endif; ?>
 	</div>
 	<div class="container product-gallery slider-gallery reveal" data-product-gallery>

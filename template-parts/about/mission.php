@@ -27,7 +27,7 @@ $point_defaults = array(
 
 $saved_points = alrenas_get_site_content( 'about_mission_points', array() );
 ?>
-<section class="section about-mission"><div class="container about-mission-grid"><div class="about-mission-copy reveal"><span class="eyebrow"><?php echo esc_html( $eyebrow ); ?></span><h2><?php echo esc_html( $heading ); ?></h2></div><div class="about-mission-body reveal"><p><?php echo esc_html( $paragraph_1 ); ?></p><p><?php echo esc_html( $paragraph_2 ); ?></p><div class="mission-points">
+<section class="section about-mission"><div class="container about-mission-grid"><div class="about-mission-copy reveal"><h2><?php echo esc_html( $heading ); ?></h2></div><div class="about-mission-body reveal"><p><?php echo esc_html( $paragraph_1 ); ?></p><p><?php echo esc_html( $paragraph_2 ); ?></p><div class="mission-points">
 	<?php foreach ( $point_defaults as $index => $default ) : ?>
 		<?php
 		$saved       = isset( $saved_points[ $index ] ) ? $saved_points[ $index ] : array();

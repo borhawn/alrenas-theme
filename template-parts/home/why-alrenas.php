@@ -10,7 +10,7 @@ $about_url     = $about_page_id ? get_permalink( $about_page_id ) : '';
 
 $eyebrow = alrenas_get_site_content( 'why_eyebrow', esc_html__( 'Why Alrenas', 'alrenas' ) );
 $heading = alrenas_get_site_content( 'why_heading', esc_html__( 'A rehabilitation technology partner for clinical professionals.', 'alrenas' ) );
-$lead    = alrenas_get_site_content( 'why_lead', esc_html__( 'Alrenas develops balance assessment and rehabilitation systems with a focus on practical clinical use, patient-specific progression and measurable information.', 'alrenas' ) );
+$lead    = alrenas_get_site_content( 'why_lead', '' );
 
 $item_defaults = array(
 	1 => array(
@@ -36,9 +36,8 @@ $saved_items = alrenas_get_site_content( 'why_items', array() );
 <section class="section why" id="why">
 	<div class="container why-grid">
 		<div class="why-copy reveal">
-			<span class="eyebrow"><?php echo esc_html( $eyebrow ); ?></span>
 			<h2><?php echo esc_html( $heading ); ?></h2>
-			<p><?php echo esc_html( $lead ); ?></p>
+			<?php if ( $lead ) : ?><p><?php echo esc_html( $lead ); ?></p><?php endif; ?>
 			<?php if ( $about_url ) : ?><a href="<?php echo esc_url( $about_url ); ?>" class="btn btn-secondary"><?php esc_html_e( 'About Alrenas', 'alrenas' ); ?></a><?php endif; ?>
 		</div>
 		<div class="why-list reveal">

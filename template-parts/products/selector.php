@@ -27,7 +27,7 @@ $item_defaults = array(
 
 $saved_items = alrenas_get_site_content( 'products_selector_items', array() );
 ?>
-<section class="section selector"><div class="container"><div class="selector-head reveal"><span class="eyebrow"><?php echo esc_html( $eyebrow ); ?></span><h2><?php echo esc_html( $heading ); ?></h2></div><div class="selector-grid reveal">
+<section class="section selector"><div class="container"><div class="selector-head reveal"><h2><?php echo esc_html( $heading ); ?></h2></div><div class="selector-grid reveal">
 	<?php foreach ( $item_defaults as $index => $default ) : ?>
 		<?php
 		$saved       = isset( $saved_items[ $index ] ) ? $saved_items[ $index ] : array();

@@ -22,7 +22,6 @@ $decision_url  = admin_url( 'admin-post.php' );
 <section class="section quote-view">
 	<div class="container quote-view-inner">
 		<div class="quote-view-head reveal">
-			<span class="eyebrow"><?php esc_html_e( 'Your Quote', 'alrenas' ); ?></span>
 			<?php /* translators: %s: order number. */ ?>
 			<h1><?php printf( esc_html__( 'Quote #%s', 'alrenas' ), esc_html( $order->get_order_number() ) ); ?></h1>
 			<span class="quote-status-badge quote-status-<?php echo esc_attr( $status ); ?>"><?php echo esc_html( $status_label ); ?></span>

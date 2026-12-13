@@ -422,3 +422,22 @@ document.querySelectorAll('[data-software-autoplay]').forEach(root => {
   }, true);
   document.addEventListener('visibilitychange', sync);
 })();
+
+// Phone sticky quote bar: shown once the hero's buttons have scrolled out of
+// view, hidden again near the inquiry form so it never covers it.
+(() => {
+  const bar = document.querySelector('[data-sticky-cta]');
+  const actions = document.querySelector('.product-hero-actions');
+  if (!bar || !actions || !('IntersectionObserver' in window)) return;
+  const form = document.getElementById('inquiry');
+  let heroGone = false;
+  let formVisible = false;
+  const update = () => { bar.hidden = !heroGone || formVisible; };
+  new IntersectionObserver(([entry]) => {
+    heroGone = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+    update();
+  }).observe(actions);
+  if (form) {
+    new IntersectionObserver(([entry]) => { formVisible = entry.isIntersecting; update(); }).observe(form);
+  }
+})();

@@ -11,9 +11,8 @@ get_header();
 	<?php while ( have_posts() ) : ?>
 		<?php the_post(); ?>
 		<?php get_template_part( 'template-parts/products/hero' ); ?>
-		<?php get_template_part( 'template-parts/products/introduction' ); ?>
 		<?php get_template_part( 'template-parts/products/systems' ); ?>
-		<?php get_template_part( 'template-parts/products/selector' ); ?>
+		<?php get_template_part( 'template-parts/products/compare' ); ?>
 		<?php get_template_part( 'template-parts/products/quote-process' ); ?>
 		<?php get_template_part( 'template-parts/content/page-content' ); ?>
 		<?php get_template_part( 'template-parts/global/site-cta' ); ?>

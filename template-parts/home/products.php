@@ -11,7 +11,7 @@
 
 $eyebrow       = alrenas_get_site_content( 'home_products_eyebrow', esc_html__( 'Rehabilitation systems', 'alrenas' ) );
 $heading       = alrenas_get_site_content( 'home_products_heading', esc_html__( 'Purpose-built devices for balance, mobility and recovery.', 'alrenas' ) );
-$lead          = alrenas_get_site_content( 'home_products_lead', esc_html__( 'Choose a system based on the patient group, treatment goals and level of support required.', 'alrenas' ) );
+$lead          = alrenas_get_site_content( 'home_products_lead', '' );
 $product_slots = alrenas_get_site_content( 'home_products', array() );
 
 $variants = array(
@@ -61,7 +61,6 @@ if ( ! $rows ) {
 <section class="section products" id="products" aria-labelledby="home-products-title">
 	<div class="container products-head reveal">
 		<div>
-			<span class="eyebrow"><?php echo esc_html( $eyebrow ); ?></span>
 			<h2 id="home-products-title"><?php echo esc_html( $heading ); ?></h2>
 		</div>
 		<?php if ( $lead ) : ?><p><?php echo esc_html( $lead ); ?></p><?php endif; ?>
@@ -80,9 +79,6 @@ if ( ! $rows ) {
 					<?php endif; ?>
 				</div>
 				<div class="product-content">
-					<?php if ( $row['kicker'] ) : ?>
-						<span class="product-kicker"><?php echo esc_html( $row['kicker'] ); ?></span>
-					<?php endif; ?>
 					<h3><?php echo esc_html( $row['title'] ); ?></h3>
 					<?php if ( $row['description'] ) : ?>
 						<p><?php echo esc_html( $row['description'] ); ?></p>

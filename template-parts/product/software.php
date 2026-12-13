@@ -36,13 +36,20 @@ foreach ( $raw_items as $item ) {
 if ( ! $items ) {
 	return;
 }
+
+// When the workflow section already shows the games and tests as clip cards,
+// this showcase would repeat them, so it only appears on pages without clips.
+foreach ( (array) alrenas_get_product_meta( $product_id, 'workflow_tabs', array() ) as $tab ) {
+	if ( alrenas_workflow_tab_clips( $tab ) ) {
+		return;
+	}
+}
 ?>
 <section class="section product-software" id="software">
 	<div class="container">
 		<div class="showcase-tabs" data-tabs data-software-autoplay="5000">
 			<div class="showcase-layout reveal">
 				<div class="showcase-copy">
-					<?php if ( $eyebrow ) : ?><span class="eyebrow"><?php echo esc_html( $eyebrow ); ?></span><?php endif; ?>
 					<?php foreach ( $items as $i => $item ) : ?>
 						<div class="showcase-fade" data-panel="sw-<?php echo esc_attr( $i ); ?>" <?php echo 0 === $i ? '' : 'hidden'; ?>>
 							<h3><?php echo esc_html( $item['title'] ); ?></h3>

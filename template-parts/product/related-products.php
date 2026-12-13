@@ -51,7 +51,6 @@ if ( ! $related ) {
 	<div class="container">
 		<div class="related-head reveal">
 			<div>
-				<span class="eyebrow"><?php echo esc_html( $eyebrow ); ?></span>
 				<?php if ( $heading ) : ?><h2 style="margin-top:18px"><?php echo esc_html( $heading ); ?></h2><?php endif; ?>
 			</div>
 			<?php if ( $shop_url ) : ?><a href="<?php echo esc_url( $shop_url ); ?>" class="text-link"><?php echo esc_html( $link_label ); ?> <span aria-hidden="true">→</span></a><?php endif; ?>
@@ -61,7 +60,6 @@ if ( ! $related ) {
 				<article class="related-card reveal">
 					<div class="related-card-media"><?php echo $item['thumbnail']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- from get_the_post_thumbnail(). ?></div>
 					<div>
-						<?php if ( $item['kicker'] ) : ?><span class="product-kicker"><?php echo esc_html( $item['kicker'] ); ?></span><?php endif; ?>
 						<h3><?php echo esc_html( $item['title'] ); ?></h3>
 						<?php if ( $item['description'] ) : ?><p><?php echo esc_html( $item['description'] ); ?></p><?php endif; ?>
 						<a class="text-link stretched-link" href="<?php echo esc_url( $item['permalink'] ); ?>"><?php esc_html_e( 'View system', 'alrenas' ); ?> <span aria-hidden="true">→</span></a>

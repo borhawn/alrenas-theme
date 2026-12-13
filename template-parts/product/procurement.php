@@ -32,7 +32,6 @@ if ( ! $heading && ! $items ) {
 <section class="section procurement-section">
 	<div class="container procurement-grid">
 		<div class="procurement-copy reveal">
-			<span class="eyebrow"><?php echo esc_html( $eyebrow ); ?></span>
 			<?php if ( $heading ) : ?><h2><?php echo esc_html( $heading ); ?></h2><?php endif; ?>
 			<?php if ( $lead ) : ?><p><?php echo esc_html( $lead ); ?></p><?php endif; ?>
 		</div>

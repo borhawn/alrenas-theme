@@ -3,7 +3,7 @@
  * Per-product content for the custom single-product template (matching
  * the al-balance-dyn/al-balance-stabilometric/standing-balance-trainer
  * reference pages): hero kicker/badges, proof stats, purpose section,
- * workflow tabs, clinical note band, feature-story section, clinical
+ * workflow tabs, clinical note band, benefit tiles, comparison cells, clinical
  * applications, gallery/details text, procurement questions, FAQ, video,
  * and documentation. Everything here is specific to one product; sitewide
  * copy repeated identically across every product page lives in Site
@@ -18,7 +18,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 define( 'ALRENAS_PRODUCT_PROOF_COUNT', 4 );
 define( 'ALRENAS_PRODUCT_PURPOSE_COUNT', 4 );
-define( 'ALRENAS_PRODUCT_FEATURE_COUNT', 4 );
 define( 'ALRENAS_PRODUCT_APPLICATION_COUNT', 4 );
 define( 'ALRENAS_PRODUCT_PROCUREMENT_COUNT', 4 );
 define( 'ALRENAS_PRODUCT_META_NONCE', 'alrenas_product_meta_nonce' );
@@ -67,7 +66,9 @@ function alrenas_register_product_meta_boxes() {
 		'alrenas-product-purpose'       => array( __( 'Alrenas: Purpose section', 'alrenas' ), 'alrenas_render_purpose_meta_box' ),
 		'alrenas-product-workflow'      => array( __( 'Alrenas: Clinical workflow', 'alrenas' ), 'alrenas_render_workflow_meta_box' ),
 		'alrenas-product-note'          => array( __( 'Alrenas: Clinical note band', 'alrenas' ), 'alrenas_render_note_meta_box' ),
-		'alrenas-product-story'         => array( __( 'Alrenas: Feature story section', 'alrenas' ), 'alrenas_render_story_meta_box' ),
+		'alrenas-product-features'      => array( __( 'Alrenas: Feature sections (platform, touchscreen, profiles...)', 'alrenas' ), 'alrenas_render_features_meta_box' ),
+		'alrenas-product-benefits'      => array( __( 'Alrenas: Why clinics choose it (benefit tiles)', 'alrenas' ), 'alrenas_render_benefits_meta_box' ),
+		'alrenas-product-compare'       => array( __( 'Alrenas: Comparison table', 'alrenas' ), 'alrenas_render_compare_meta_box' ),
 		'alrenas-product-software'      => array( __( 'Alrenas: Software showcase', 'alrenas' ), 'alrenas_render_software_meta_box' ),
 		'alrenas-product-applications'  => array( __( 'Alrenas: Clinical applications (4 cards)', 'alrenas' ), 'alrenas_render_applications_meta_box' ),
 		'alrenas-product-gallery-text'  => array( __( 'Alrenas: Gallery section text', 'alrenas' ), 'alrenas_render_gallery_text_meta_box' ),
@@ -75,7 +76,7 @@ function alrenas_register_product_meta_boxes() {
 		'alrenas-product-procurement'   => array( __( 'Alrenas: Before-you-quote questions', 'alrenas' ), 'alrenas_render_procurement_meta_box' ),
 		'alrenas-product-faq'           => array( __( 'Alrenas: FAQ', 'alrenas' ), 'alrenas_render_faq_meta_box' ),
 		'alrenas-product-video'         => array( __( 'Alrenas: Video', 'alrenas' ), 'alrenas_render_video_meta_box' ),
-		'alrenas-product-document'      => array( __( 'Alrenas: Documentation', 'alrenas' ), 'alrenas_render_document_meta_box' ),
+		'alrenas-product-document'      => array( __( 'Alrenas: Catalog PDF (download button in hero and specs)', 'alrenas' ), 'alrenas_render_document_meta_box' ),
 		'alrenas-product-related'       => array( __( 'Alrenas: Related products', 'alrenas' ), 'alrenas_render_related_meta_box' ),
 	);
 
@@ -403,6 +404,8 @@ function alrenas_pm_dynamic_repeater_row( $meta_key, $index, $row, $fields ) {
 				<?php alrenas_pm_media( "{$name}[{$key}]", $field['label'], $value ?: 0, $field['placeholder'] ?? '' ); ?>
 			<?php elseif ( 'textarea' === $field['type'] ) : ?>
 				<?php alrenas_pm_textarea( "{$name}[{$key}]", $field['label'], $value, $field['placeholder'] ?? '' ); ?>
+			<?php elseif ( 'select' === $field['type'] ) : ?>
+				<?php alrenas_pm_select( "{$name}[{$key}]", $field['label'], $value, $field['options'] ); ?>
 			<?php else : ?>
 				<?php alrenas_pm_text( "{$name}[{$key}]", $field['label'], $value, $field['placeholder'] ?? '' ); ?>
 			<?php endif; ?>
@@ -420,6 +423,8 @@ function alrenas_render_hero_meta_box( $post ) {
 	wp_nonce_field( ALRENAS_PRODUCT_META_NONCE, ALRENAS_PRODUCT_META_NONCE );
 	?>
 	<p class="description"><?php esc_html_e( 'The product title, lead paragraph, gallery images, and clinical tags come from this product\'s Title, Short description, Product image/gallery, and Tags -- edit those in the usual WooCommerce fields above.', 'alrenas' ); ?></p>
+	<?php alrenas_pm_text( '_alrenas_best_for', __( 'Best for (one line under the lead; also the first row of the comparison table)', 'alrenas' ), alrenas_get_product_meta( $post->ID, 'best_for' ), __( 'e.g. Fall-risk screening, neuro and vestibular rehab, sports, research', 'alrenas' ) ); ?>
+	<?php alrenas_pm_text( '_alrenas_certifications', __( 'Trust chips under the buttons (comma-separated; also shown with the specifications)', 'alrenas' ), alrenas_get_product_meta( $post->ID, 'certifications' ), __( 'e.g. CE, UKCA, 2-year warranty', 'alrenas' ) ); ?>
 	<?php alrenas_pm_text( '_alrenas_hero_kicker', __( 'Eyebrow (small label above the title)', 'alrenas' ), alrenas_get_product_meta( $post->ID, 'hero_kicker' ), __( 'e.g. Dynamic balance assessment + rehabilitation', 'alrenas' ) ); ?>
 	<div class="alrenas-pm-row">
 		<?php alrenas_pm_text( '_alrenas_hero_badge_title', __( 'Photo badge title', 'alrenas' ), alrenas_get_product_meta( $post->ID, 'hero_badge_title' ), __( 'e.g. Progressive dynamic training', 'alrenas' ) ); ?>
@@ -552,31 +557,49 @@ function alrenas_render_note_meta_box( $post ) {
 	alrenas_pm_textarea( '_alrenas_note_list', __( 'List items (one per line)', 'alrenas' ), alrenas_get_product_meta( $post->ID, 'note_list' ), "Platform tilt up to 20° in all directions.\n20 dynamic levels with 1° adjustment.\n50 levels of pneumatic resistance." );
 }
 
-function alrenas_render_story_meta_box( $post ) {
-	alrenas_pm_text( '_alrenas_story_eyebrow', __( 'Eyebrow', 'alrenas' ), alrenas_get_product_meta( $post->ID, 'story_eyebrow' ), __( 'e.g. Assessment-driven personalization', 'alrenas' ) );
-	alrenas_pm_text( '_alrenas_story_heading', __( 'Heading', 'alrenas' ), alrenas_get_product_meta( $post->ID, 'story_heading' ), __( 'e.g. Use the Limits of Stability result to help tailor the next stage.', 'alrenas' ) );
-	alrenas_pm_textarea( '_alrenas_story_paragraph', __( 'Paragraph', 'alrenas' ), alrenas_get_product_meta( $post->ID, 'story_paragraph' ), __( 'e.g. The current product page states that the software can use...', 'alrenas' ) );
-	alrenas_pm_media( '_alrenas_story_image_id', __( 'Image or video clip (MP4/WebM, muted)', 'alrenas' ), alrenas_get_product_meta( $post->ID, 'story_image_id', 0 ), __( 'Select feature image or clip', 'alrenas' ) );
-	alrenas_pm_media( '_alrenas_story_poster_id', __( 'Clip poster image (only when a video clip is used)', 'alrenas' ), alrenas_get_product_meta( $post->ID, 'story_poster_id', 0 ), __( 'Select poster image', 'alrenas' ) );
-	echo '<p class="description">' . esc_html__( 'Feature checklist (4 items):', 'alrenas' ) . '</p>';
-	alrenas_pm_fixed_repeater(
-		'feature_checks',
-		ALRENAS_PRODUCT_FEATURE_COUNT,
+function alrenas_render_features_meta_box( $post ) {
+	echo '<p class="description">' . esc_html__( 'One section per selling point, shown after the clip cards. Use a plain heading that says exactly what it is. Bullets and scale steps: one per line; a scale step is "label | text".', 'alrenas' ) . '</p>';
+	alrenas_pm_dynamic_repeater(
+		'feature_blocks',
 		array(
-			'title'       => array( 'label' => __( 'Title', 'alrenas' ), 'type' => 'text', 'placeholder' => __( 'e.g. Assessment and training in one interface', 'alrenas' ) ),
-			'description' => array( 'label' => __( 'Description', 'alrenas' ), 'type' => 'textarea', 'placeholder' => __( 'e.g. Move from testing into weight-bearing, weight-shift and control exercises.', 'alrenas' ) ),
+			'heading'   => array( 'label' => __( 'Heading', 'alrenas' ), 'type' => 'text', 'placeholder' => __( 'e.g. Dynamic balance platform: 15° tilt and 50 resistance levels', 'alrenas' ) ),
+			'text'      => array( 'label' => __( 'Subtitle (one sentence)', 'alrenas' ), 'type' => 'text', 'placeholder' => __( 'e.g. The platform tilts in every direction and resists with the pneumatic level you choose.', 'alrenas' ) ),
+			'points'    => array( 'label' => __( 'Bullet facts (one per line)', 'alrenas' ), 'type' => 'textarea', 'placeholder' => '' ),
+			'scale'     => array( 'label' => __( 'Level scale, optional (one step per line: label | text)', 'alrenas' ), 'type' => 'textarea', 'placeholder' => 'Fixed | Static tests and baselines' ),
+			'media_id'  => array( 'label' => __( 'Photo or video clip (MP4/WebM, muted)', 'alrenas' ), 'type' => 'media', 'placeholder' => __( 'Select photo or clip', 'alrenas' ) ),
+			'poster_id' => array( 'label' => __( 'Clip poster image (only for a clip)', 'alrenas' ), 'type' => 'media', 'placeholder' => __( 'Select poster', 'alrenas' ) ),
 		),
-		alrenas_get_product_meta( $post->ID, 'feature_checks', array() ),
-		__( 'Feature', 'alrenas' )
+		alrenas_get_product_meta( $post->ID, 'feature_blocks', array() ),
+		__( '+ Add feature section', 'alrenas' )
 	);
 }
 
-/**
- * Software-showcase meta box: section intro + an add/remove-able list of
- * screens (title, description, 16:9 screenshot). Rendered as tabs on the
- * front end when there's more than one; a single screen just shows on its
- * own with no tab list.
- */
+function alrenas_render_benefits_meta_box( $post ) {
+	echo '<p class="description">' . esc_html__( 'Up to 6 tiles. A benefit headline plus one short line that names the feature behind it.', 'alrenas' ) . '</p>';
+	alrenas_pm_text( '_alrenas_benefits_heading', __( 'Heading (a buyer question works best)', 'alrenas' ), alrenas_get_product_meta( $post->ID, 'benefits_heading' ), __( 'e.g. Why do clinics choose the Al Balance Stabilometric?', 'alrenas' ) );
+	alrenas_pm_dynamic_repeater(
+		'benefit_items',
+		array(
+			'icon'  => array( 'label' => __( 'Icon (Solar)', 'alrenas' ), 'type' => 'select', 'options' => alrenas_icon_choices( 'solar' ) ),
+			'title' => array( 'label' => __( 'Benefit headline', 'alrenas' ), 'type' => 'text', 'placeholder' => __( 'e.g. Export every result', 'alrenas' ) ),
+			'text'  => array( 'label' => __( 'One short line', 'alrenas' ), 'type' => 'text', 'placeholder' => __( 'e.g. PDF reports for the file, Excel for research.', 'alrenas' ) ),
+		),
+		alrenas_get_product_meta( $post->ID, 'benefit_items', array() ),
+		__( '+ Add benefit', 'alrenas' )
+	);
+}
+
+function alrenas_render_compare_meta_box( $post ) {
+	echo '<p class="description">' . esc_html__( 'This product\'s column in the comparison table (product pages and /products/). Keep each cell short. "Best for" comes from the Hero box.', 'alrenas' ) . '</p>';
+	$cells = (array) alrenas_get_product_meta( $post->ID, 'compare', array() );
+	foreach ( alrenas_compare_rows() as $key => $label ) {
+		if ( 'best_for' === $key ) {
+			continue;
+		}
+		alrenas_pm_text( "_alrenas_compare[{$key}]", $label, $cells[ $key ] ?? '' );
+	}
+}
+
 function alrenas_render_software_meta_box( $post ) {
 	alrenas_pm_text( '_alrenas_software_eyebrow', __( 'Eyebrow', 'alrenas' ), alrenas_get_product_meta( $post->ID, 'software_eyebrow' ), __( 'e.g. Software', 'alrenas' ) );
 	alrenas_pm_text( '_alrenas_software_heading', __( 'Heading', 'alrenas' ), alrenas_get_product_meta( $post->ID, 'software_heading' ), __( 'e.g. See what the software can do.', 'alrenas' ) );
@@ -701,7 +724,7 @@ function alrenas_save_product_meta( $post_id ) {
 		'_alrenas_purpose_eyebrow', '_alrenas_purpose_heading',
 		'_alrenas_workflow_eyebrow', '_alrenas_workflow_heading',
 		'_alrenas_note_eyebrow', '_alrenas_note_heading',
-		'_alrenas_story_eyebrow', '_alrenas_story_heading',
+		'_alrenas_best_for', '_alrenas_benefits_heading',
 		'_alrenas_software_eyebrow', '_alrenas_software_heading',
 		'_alrenas_applications_eyebrow', '_alrenas_applications_heading',
 		'_alrenas_gallery_heading', '_alrenas_gallery_lead',
@@ -719,7 +742,7 @@ function alrenas_save_product_meta( $post_id ) {
 		}
 	}
 
-	$textarea_fields = array( '_alrenas_workflow_lead', '_alrenas_note_paragraph', '_alrenas_note_list', '_alrenas_story_paragraph', '_alrenas_software_lead', '_alrenas_procurement_lead', '_alrenas_documentation_lead' );
+	$textarea_fields = array( '_alrenas_workflow_lead', '_alrenas_note_paragraph', '_alrenas_note_list', '_alrenas_software_lead', '_alrenas_procurement_lead', '_alrenas_documentation_lead' );
 
 	foreach ( $textarea_fields as $key ) {
 		if ( isset( $_POST[ $key ] ) ) {
@@ -727,7 +750,7 @@ function alrenas_save_product_meta( $post_id ) {
 		}
 	}
 
-	$media_fields = array( '_alrenas_story_image_id', '_alrenas_story_poster_id', '_alrenas_document_id' );
+	$media_fields = array( '_alrenas_document_id' );
 
 	foreach ( $media_fields as $key ) {
 		if ( isset( $_POST[ $key ] ) ) {
@@ -737,7 +760,25 @@ function alrenas_save_product_meta( $post_id ) {
 
 	update_post_meta( $post_id, '_alrenas_proof_stats', alrenas_sanitize_pm_repeater( $_POST['_alrenas_proof_stats'] ?? null, ALRENAS_PRODUCT_PROOF_COUNT, array( 'value' => 'text', 'label' => 'text' ) ) );
 	update_post_meta( $post_id, '_alrenas_purpose_items', alrenas_sanitize_pm_repeater( $_POST['_alrenas_purpose_items'] ?? null, ALRENAS_PRODUCT_PURPOSE_COUNT, array( 'icon' => 'text', 'step' => 'text', 'title' => 'text', 'description' => 'textarea' ) ) );
-	update_post_meta( $post_id, '_alrenas_feature_checks', alrenas_sanitize_pm_repeater( $_POST['_alrenas_feature_checks'] ?? null, ALRENAS_PRODUCT_FEATURE_COUNT, array( 'title' => 'text', 'description' => 'textarea' ) ) );
+	if ( isset( $_POST['_alrenas_compare'] ) && is_array( $_POST['_alrenas_compare'] ) ) {
+		$cells = array();
+		foreach ( array_keys( alrenas_compare_rows() ) as $key ) {
+			if ( 'best_for' !== $key && isset( $_POST['_alrenas_compare'][ $key ] ) ) {
+				$cells[ $key ] = sanitize_text_field( wp_unslash( $_POST['_alrenas_compare'][ $key ] ) );
+			}
+		}
+		update_post_meta( $post_id, '_alrenas_compare', $cells );
+	}
+
+	update_post_meta( $post_id, '_alrenas_feature_blocks', alrenas_sanitize_pm_dynamic_repeater(
+		$_POST['_alrenas_feature_blocks'] ?? null,
+		array( 'heading' => 'required', 'text' => 'text', 'points' => 'textarea', 'scale' => 'textarea', 'media_id' => 'int', 'poster_id' => 'int' )
+	) );
+
+	update_post_meta( $post_id, '_alrenas_benefit_items', alrenas_sanitize_pm_dynamic_repeater(
+		$_POST['_alrenas_benefit_items'] ?? null,
+		array( 'icon' => 'text', 'title' => 'required', 'text' => 'text' )
+	) );
 	update_post_meta( $post_id, '_alrenas_applications_items', alrenas_sanitize_pm_repeater( $_POST['_alrenas_applications_items'] ?? null, ALRENAS_PRODUCT_APPLICATION_COUNT, array( 'icon' => 'text', 'title' => 'text', 'description' => 'textarea' ) ) );
 	update_post_meta( $post_id, '_alrenas_procurement_items', alrenas_sanitize_pm_repeater( $_POST['_alrenas_procurement_items'] ?? null, ALRENAS_PRODUCT_PROCUREMENT_COUNT, array( 'icon' => 'text', 'title' => 'text', 'description' => 'textarea' ) ) );
 
