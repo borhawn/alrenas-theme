@@ -82,7 +82,7 @@ $quote_modal_image = $image_id ? wp_get_attachment_image_url( $image_id, 'thumbn
 
 			<?php if ( $certs ) : ?>
 				<ul class="product-trust-chips" aria-label="<?php esc_attr_e( 'Certification and warranty', 'alrenas' ); ?>">
-					<?php foreach ( $certs as $cert ) : ?><li><?php echo alrenas_icon( 'check-circle' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?><?php echo esc_html( $cert ); ?></li><?php endforeach; ?>
+					<?php foreach ( $certs as $cert ) : ?><li><?php echo esc_html( $cert ); ?></li><?php endforeach; ?>
 				</ul>
 			<?php elseif ( $tags ) : ?>
 				<div class="product-clinical-tags" aria-label="<?php esc_attr_e( 'Clinical capabilities', 'alrenas' ); ?>">
