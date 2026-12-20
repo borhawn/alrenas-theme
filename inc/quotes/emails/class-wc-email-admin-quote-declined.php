@@ -45,7 +45,7 @@ class Alrenas_Email_Admin_Quote_Declined extends WC_Email {
 	 * @return string
 	 */
 	public function get_default_subject() {
-		return esc_html__( '[{site_title}] Quote #{order_number} declined', 'alrenas' );
+		return __( '[{site_title}] Quote #{order_number} declined', 'alrenas' );
 	}
 
 	/**
@@ -54,7 +54,7 @@ class Alrenas_Email_Admin_Quote_Declined extends WC_Email {
 	 * @return string
 	 */
 	public function get_default_heading() {
-		return esc_html__( 'A customer declined their quote', 'alrenas' );
+		return __( 'A customer declined their quote', 'alrenas' );
 	}
 
 	/**

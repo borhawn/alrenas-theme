@@ -19,12 +19,12 @@ if ( ! class_exists( 'WooCommerce' ) ) {
  * Localize the quote-request AJAX endpoint + nonce onto the modal script.
  */
 function alrenas_localize_quote_modal_script() {
-	if ( ! wp_script_is( 'alrenas-quote-modal', 'enqueued' ) ) {
+	if ( ! wp_script_is( 'alrenas-guided-form', 'enqueued' ) ) {
 		return;
 	}
 
 	wp_localize_script(
-		'alrenas-quote-modal',
+		'alrenas-guided-form',
 		'alrenasQuote',
 		array(
 			'ajaxUrl' => admin_url( 'admin-ajax.php' ),

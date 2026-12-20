@@ -45,7 +45,7 @@ class Alrenas_Email_Admin_New_Quote_Request extends WC_Email {
 	 * @return string
 	 */
 	public function get_default_subject() {
-		return esc_html__( '[{site_title}] New quote request #{order_number}', 'alrenas' );
+		return __( '[{site_title}] New quote request #{order_number}', 'alrenas' );
 	}
 
 	/**
@@ -54,7 +54,7 @@ class Alrenas_Email_Admin_New_Quote_Request extends WC_Email {
 	 * @return string
 	 */
 	public function get_default_heading() {
-		return esc_html__( 'New quote request', 'alrenas' );
+		return __( 'New quote request', 'alrenas' );
 	}
 
 	/**

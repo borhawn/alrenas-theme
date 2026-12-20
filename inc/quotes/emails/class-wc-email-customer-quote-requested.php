@@ -45,7 +45,7 @@ class Alrenas_Email_Customer_Quote_Requested extends WC_Email {
 	 * @return string
 	 */
 	public function get_default_subject() {
-		return esc_html__( 'We\'ve received your quote request', 'alrenas' );
+		return __( 'We\'ve received your quote request', 'alrenas' );
 	}
 
 	/**
@@ -54,7 +54,7 @@ class Alrenas_Email_Customer_Quote_Requested extends WC_Email {
 	 * @return string
 	 */
 	public function get_default_heading() {
-		return esc_html__( 'Your quote request is in hand', 'alrenas' );
+		return __( 'Thanks, we have your request', 'alrenas' );
 	}
 
 	/**
@@ -128,7 +128,7 @@ class Alrenas_Email_Customer_Quote_Requested extends WC_Email {
 	 * @return string
 	 */
 	public function get_default_additional_content() {
-		return esc_html__( 'If anything about your request changes in the meantime, just reply to this email.', 'alrenas' );
+		return ''; // The template already ends with a reply line.
 	}
 }
 

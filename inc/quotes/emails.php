@@ -16,7 +16,7 @@ if ( ! class_exists( 'WooCommerce' ) ) {
 }
 
 /**
- * Register the 5 quote WC_Email subclasses.
+ * Register the 6 quote WC_Email subclasses.
  *
  * @param array $email_classes Existing id => WC_Email instance map.
  * @return array
@@ -30,6 +30,7 @@ function alrenas_register_quote_email_classes( $email_classes ) {
 		'alrenas_customer_quote_ready'      => 'class-wc-email-customer-quote-ready.php',
 		'alrenas_admin_quote_accepted'      => 'class-wc-email-admin-quote-accepted.php',
 		'alrenas_admin_quote_declined'      => 'class-wc-email-admin-quote-declined.php',
+		'alrenas_customer_quote_follow_up'  => 'class-wc-email-customer-quote-follow-up.php',
 	);
 
 	foreach ( $classes as $id => $file ) {

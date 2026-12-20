@@ -145,6 +145,9 @@ function setupModal() {
 	modal.querySelectorAll('[data-quote-modal-panel]').forEach(function (panel) {
 		watcher.observe(panel, { attributes: true, attributeFilter: ['hidden'] });
 	});
+	// A #get-a-quote link opens the modal from quote-modal.js, which runs before
+	// this file, so the watcher above misses that first open: play it now.
+	playVisibleInModal();
 }
 
 /**

@@ -45,7 +45,7 @@ class Alrenas_Email_Customer_Quote_Ready extends WC_Email {
 	 * @return string
 	 */
 	public function get_default_subject() {
-		return esc_html__( 'Your quote from {site_title} is ready', 'alrenas' );
+		return __( 'Your quote from {site_title} is ready', 'alrenas' );
 	}
 
 	/**
@@ -54,7 +54,7 @@ class Alrenas_Email_Customer_Quote_Ready extends WC_Email {
 	 * @return string
 	 */
 	public function get_default_heading() {
-		return esc_html__( 'Your quote is ready', 'alrenas' );
+		return __( 'Your quote is ready', 'alrenas' );
 	}
 
 	/**
@@ -132,7 +132,7 @@ class Alrenas_Email_Customer_Quote_Ready extends WC_Email {
 	 * @return string
 	 */
 	public function get_default_additional_content() {
-		return esc_html__( 'Questions about anything in this quote? Just reply to this email and we\'ll help out.', 'alrenas' );
+		return ''; // The template already ends with a reply line.
 	}
 }
 

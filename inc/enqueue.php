@@ -106,7 +106,7 @@ function alrenas_register_assets() {
 	wp_register_style(
 		'alrenas-quote-modal',
 		get_theme_file_uri( 'assets/css/quote-modal.css' ),
-		array( 'alrenas-product-style' ),
+		array(),
 		alrenas_asset_version( 'assets/css/quote-modal.css' )
 	);
 
@@ -115,6 +115,29 @@ function alrenas_register_assets() {
 		get_theme_file_uri( 'assets/js/quote-modal.js' ),
 		array( 'alrenas-shared-script' ),
 		alrenas_asset_version( 'assets/js/quote-modal.js' ),
+		true
+	);
+
+	wp_register_style(
+		'alrenas-guided-form',
+		get_theme_file_uri( 'assets/css/guided-form.css' ),
+		array( 'alrenas-quote-modal' ),
+		alrenas_asset_version( 'assets/css/guided-form.css' )
+	);
+
+	wp_register_script(
+		'alrenas-tracking',
+		get_theme_file_uri( 'assets/js/tracking.js' ),
+		array(),
+		alrenas_asset_version( 'assets/js/tracking.js' ),
+		true
+	);
+
+	wp_register_script(
+		'alrenas-guided-form',
+		get_theme_file_uri( 'assets/js/guided-form.js' ),
+		array( 'alrenas-tracking' ),
+		alrenas_asset_version( 'assets/js/guided-form.js' ),
 		true
 	);
 
@@ -164,6 +187,27 @@ function alrenas_enqueue_assets() {
 		wp_enqueue_style( 'alrenas-inner-style' );
 		wp_enqueue_script( 'alrenas-inner-script' );
 		$integration_dependencies = array( 'alrenas-inner-style' );
+	}
+
+	// GA4 lead events (phone, email, WhatsApp, catalog clicks) on every page.
+	wp_enqueue_script( 'alrenas-tracking' );
+
+	// Guided quote form: product quote pop-up, Contact page, homepage contact section.
+	if ( $is_product || is_front_page() || ( is_page() && 'page-contact.php' === basename( (string) get_page_template() ) ) ) {
+		wp_enqueue_style( 'alrenas-guided-form' );
+		wp_enqueue_script( 'alrenas-guided-form' );
+	}
+
+	if ( $is_product && function_exists( 'alrenas_product_comparison' ) ) {
+		$compared = wc_get_product( get_queried_object_id() );
+		if ( $compared && alrenas_product_comparison( $compared ) ) {
+			wp_enqueue_style(
+				'alrenas-comparison',
+				get_theme_file_uri( 'assets/css/comparison.css' ),
+				array( 'alrenas-product-style' ),
+				alrenas_asset_version( 'assets/css/comparison.css' )
+			);
+		}
 	}
 
 	wp_enqueue_style(

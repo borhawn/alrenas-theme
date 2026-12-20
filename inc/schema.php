@@ -137,6 +137,12 @@ function alrenas_schema_graph( $data ) {
 			'mainEntityOfPage' => array( '@id' => $page_id ),
 		);
 
+		// The descriptive page heading is how buyers search for the device.
+		$alt_name = function_exists( 'alrenas_get_product_meta' ) ? alrenas_get_product_meta( $product->get_id(), 'hero_heading' ) : '';
+		if ( $alt_name && $alt_name !== $product->get_name() ) {
+			$device['alternateName'] = $alt_name;
+		}
+
 		$image_url = $product->get_image_id() ? wp_get_attachment_image_url( $product->get_image_id(), 'large' ) : '';
 		if ( $image_url ) {
 			$device['image'] = $image_url;

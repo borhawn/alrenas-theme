@@ -1,0 +1,39 @@
+/* Product page comparison table (template-parts/product/comparison.php).
+ * Design system: tone steps instead of borders, no shadows. Our column sits
+ * on blue, the competitor's on white. */
+
+.product-comparison { background: var(--canvas); }
+.product-comparison .compare-scroll { margin-top: 48px; overflow-x: auto; border-radius: var(--radius); background: var(--surface); }
+.compare-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; text-align: left; }
+.compare-table th, .compare-table td { padding: 16px 24px; vertical-align: top; font: 400 16px/1.45 'Source Sans 3', sans-serif; color: var(--ink-700); }
+.compare-table tr > :first-child { width: 24%; }
+.compare-table tbody th { font-weight: 600; color: var(--ink-900); }
+.compare-table thead th { padding-top: 24px; padding-bottom: 24px; font: 700 18px/1.3 Manrope, sans-serif; color: var(--ink-900); vertical-align: bottom; }
+.compare-table tbody tr:nth-child(odd) > * { background: var(--blue-050); }
+.compare-table .is-own { background: var(--blue-100) !important; color: var(--ink-900); }
+.compare-table tbody tr:nth-child(odd) > .is-own { background: var(--blue-200) !important; }
+.compare-photo { display: flex; align-items: center; justify-content: center; height: 220px; margin-bottom: 16px; border-radius: var(--radius-sm); }
+.compare-photo img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.compare-photo.is-empty { background: var(--canvas); }
+.compare-note { margin-top: 24px; max-width: 900px; }
+.compare-note p { font-size: 15px; }
+.compare-note a { color: var(--blue-700); text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 640px) {
+	.product-comparison .compare-scroll { margin-top: 32px; }
+	.compare-table { min-width: 520px; }
+	.compare-table th, .compare-table td { padding: 12px; font-size: 15px; }
+	.compare-table tr > :first-child { position: sticky; left: 0; z-index: 1; width: 110px; background: var(--surface); }
+	.compare-table thead th { font-size: 16px; }
+	.compare-photo { height: 140px; }
+}
+
+/* Only winning rows are listed: our value leads with the 8px teal dot and
+ * a benefit line; the competitor column stays quiet. */
+.compare-lead { margin-top: 16px; font-size: 18px; }
+.compare-win { position: relative; display: block; padding-left: 20px; font-weight: 600; color: var(--ink-900); }
+.compare-win::before { content: ""; position: absolute; left: 0; top: .55em; width: 8px; height: 8px; border-radius: 50%; background: var(--teal-600); }
+.compare-benefit { display: block; margin-top: 4px; padding-left: 20px; font-size: 15px; color: var(--ink-700); }
+.compare-table td:not(.is-own) { color: var(--ink-600); }
+.compare-table tbody th, .compare-table td { vertical-align: top; }
+@media (max-width: 640px) { .compare-lead { font-size: 16px; } }

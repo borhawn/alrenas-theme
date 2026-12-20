@@ -17,10 +17,15 @@
 			<?php get_template_part( 'template-parts/global/contact-details' ); ?>
 		</div>
 
-		<?php if ( is_active_sidebar( 'home-contact-form' ) ) : ?>
+		<?php // The guided quote form replaces the form widget; the widget area stays as a fallback. ?>
+		<?php if ( function_exists( 'alrenas_guided_questions' ) || is_active_sidebar( 'home-contact-form' ) ) : ?>
 			<div class="contact-form-card reveal">
 				<?php get_template_part( 'template-parts/global/form-card-head' ); ?>
-				<?php dynamic_sidebar( 'home-contact-form' ); ?>
+				<?php if ( function_exists( 'alrenas_guided_questions' ) ) : ?>
+					<?php get_template_part( 'template-parts/quotes/guided-form', null, array( 'mode' => 'full' ) ); ?>
+				<?php else : ?>
+					<?php dynamic_sidebar( 'home-contact-form' ); ?>
+				<?php endif; ?>
 			</div>
 		<?php endif; ?>
 	</div>

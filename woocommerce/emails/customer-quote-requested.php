@@ -1,10 +1,8 @@
 <?php
 /**
- * Customer quote-requested email.
- *
- * No pricing exists yet at this stage, so this deliberately doesn't show
- * WooCommerce's line-item/price table -- just a confirmation of what was
- * asked for, to avoid implying a price before the admin has set one.
+ * Customer quote-requested email: a progress row, the recommended device
+ * as a large photo with one line on why, and short tiles for a demo or
+ * research loan when the buyer asked for one. No prices yet.
  *
  * @package Alrenas
  */
@@ -13,15 +11,22 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$items           = $order->get_items();
-$first_item      = $items ? reset( $items ) : null;
-$customer_note   = $order->get_customer_note();
-$product_summary = '';
+$customer_note = $order->get_customer_note();
+$wants         = alrenas_email_wants( $order );
+$key           = alrenas_email_product_key( $order );
+$products      = function_exists( 'alrenas_guided_products' ) ? alrenas_guided_products() : array();
+$info          = $key && isset( $products[ $key ] ) ? $products[ $key ] : null;
+$items         = $order->get_items();
+$first_item    = $items ? reset( $items ) : null;
+$product_url   = $first_item && $first_item->get_product() ? get_permalink( $first_item->get_product()->get_id() ) : '';
+$reason        = $order->get_meta( '_alrenas_lead_reason' );
+$wants_demo    = in_array( 'demo', $wants, true );
 
-if ( $first_item ) {
-	$qty             = $first_item->get_quantity();
-	$product_summary = $qty > 1 ? $qty . ' × ' . $first_item->get_name() : $first_item->get_name();
-}
+$steps = array(
+	array( __( 'Request received', 'alrenas' ), true ),
+	array( __( 'We prepare your quote', 'alrenas' ), false ),
+	array( $wants_demo ? __( 'Quote and online demo', 'alrenas' ) : __( 'Quote in your inbox', 'alrenas' ), false ),
+);
 
 /* This action is documented in woocommerce/templates/emails/customer-processing-order.php */
 do_action( 'woocommerce_email_header', $email_heading, $email );
@@ -31,34 +36,54 @@ do_action( 'woocommerce_email_header', $email_heading, $email );
 <?php
 if ( $order->get_billing_first_name() ) {
 	/* translators: %s: Customer first name. */
-	printf( esc_html__( 'Hi %s,', 'alrenas' ), esc_html( $order->get_billing_first_name() ) );
+	printf( esc_html__( 'Hi %s, thank you. Here is what happens next.', 'alrenas' ), esc_html( $order->get_billing_first_name() ) );
 } else {
-	esc_html_e( 'Hi,', 'alrenas' );
+	esc_html_e( 'Thank you. Here is what happens next.', 'alrenas' );
 }
 ?>
 </p>
 
-<p>
+<?php echo alrenas_email_progress( $steps ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
+
 <?php
-if ( $product_summary ) {
-	/* translators: %s: Product name, optionally prefixed with a quantity. */
-	printf( esc_html__( 'Thanks for your interest in %s. We\'ve received your quote request and will follow up shortly with pricing tailored to your needs.', 'alrenas' ), esc_html( $product_summary ) );
-} else {
-	esc_html_e( 'We\'ve received your quote request and will follow up shortly with pricing tailored to your needs.', 'alrenas' );
-}
+$why = $reason ? sprintf( /* translators: %s: reason. */ __( 'Why: %s', 'alrenas' ), ucfirst( $reason ) ) : ( $info ? ucfirst( $info['what'] ) : '' );
+echo alrenas_email_product_hero( $order, $reason ? __( 'Recommended for you', 'alrenas' ) : __( 'Your request', 'alrenas' ), $why ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
 ?>
+
+<p class="email-center">
+	<?php if ( $product_url ) : ?>
+		<a class="email-button" href="<?php echo esc_url( $product_url ); ?>"><?php esc_html_e( 'See the product', 'alrenas' ); ?></a>
+	<?php endif; ?>
+	<?php if ( $info && $info['catalog'] ) : ?>
+		<a class="email-secondary-button" href="<?php echo esc_url( home_url( $info['catalog'] ) ); ?>"><?php esc_html_e( 'Download the catalog', 'alrenas' ); ?></a>
+	<?php endif; ?>
 </p>
+
+<?php if ( $wants_demo ) : ?>
+	<table class="email-chip" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td>
+		<strong><?php esc_html_e( 'Online demo:', 'alrenas' ); ?></strong> <?php esc_html_e( 'we will email you to pick a time.', 'alrenas' ); ?>
+	</td></tr></table>
+<?php endif; ?>
+
+<?php if ( in_array( 'loan', $wants, true ) ) : ?>
+	<table class="email-chip" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td>
+		<strong><?php esc_html_e( 'Research loan:', 'alrenas' ); ?></strong> <?php esc_html_e( 'reply with your study question, participants, start date and institution.', 'alrenas' ); ?>
+	</td></tr></table>
+<?php endif; ?>
 
 <?php if ( $customer_note ) : ?>
-	<div class="email-note-box">
-		<strong><?php esc_html_e( 'What you told us:', 'alrenas' ); ?></strong>
-		<p style="margin:8px 0 0;"><?php echo wp_kses_post( nl2br( esc_html( $customer_note ) ) ); ?></p>
-	</div>
+	<table class="email-chip" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td>
+		<strong><?php esc_html_e( 'Your note:', 'alrenas' ); ?></strong> <?php echo wp_kses_post( nl2br( esc_html( $customer_note ) ) ); ?>
+	</td></tr></table>
 <?php endif; ?>
 
+<p style="margin-top:24px;"><?php esc_html_e( 'Questions? Just reply to this email.', 'alrenas' ); ?></p>
+
 <?php if ( $additional_content ) : ?>
-	<p><?php echo wp_kses_post( wpautop( wptexturize( $additional_content ) ) ); ?></p>
+	<?php echo wp_kses_post( wpautop( wptexturize( $additional_content ) ) ); ?>
 <?php endif; ?>
+
+<?php alrenas_email_signoff(); ?>
 
 <?php
 /* This action is documented in woocommerce/templates/emails/customer-processing-order.php */

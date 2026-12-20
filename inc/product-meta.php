@@ -420,6 +420,7 @@ function alrenas_render_hero_meta_box( $post ) {
 	wp_nonce_field( ALRENAS_PRODUCT_META_NONCE, ALRENAS_PRODUCT_META_NONCE );
 	?>
 	<p class="description"><?php esc_html_e( 'The product title, lead paragraph, gallery images, and clinical tags come from this product\'s Title, Short description, Product image/gallery, and Tags -- edit those in the usual WooCommerce fields above.', 'alrenas' ); ?></p>
+	<?php alrenas_pm_text( '_alrenas_hero_heading', __( 'Page heading (H1), optional', 'alrenas' ), alrenas_get_product_meta( $post->ID, 'hero_heading' ), __( 'e.g. Dynamic Balance Trainer. Leave empty to use the product title.', 'alrenas' ) ); ?>
 	<?php alrenas_pm_text( '_alrenas_hero_kicker', __( 'Eyebrow (small label above the title)', 'alrenas' ), alrenas_get_product_meta( $post->ID, 'hero_kicker' ), __( 'e.g. Dynamic balance assessment + rehabilitation', 'alrenas' ) ); ?>
 	<div class="alrenas-pm-row">
 		<?php alrenas_pm_text( '_alrenas_hero_badge_title', __( 'Photo badge title', 'alrenas' ), alrenas_get_product_meta( $post->ID, 'hero_badge_title' ), __( 'e.g. Progressive dynamic training', 'alrenas' ) ); ?>
@@ -550,6 +551,10 @@ function alrenas_render_note_meta_box( $post ) {
 	alrenas_pm_text( '_alrenas_note_heading', __( 'Heading', 'alrenas' ), alrenas_get_product_meta( $post->ID, 'note_heading' ), __( 'e.g. Two independent tools for grading dynamic difficulty.', 'alrenas' ) );
 	alrenas_pm_textarea( '_alrenas_note_paragraph', __( 'Paragraph', 'alrenas' ), alrenas_get_product_meta( $post->ID, 'note_paragraph' ), __( 'e.g. Platform motion and pneumatic resistance do different jobs...', 'alrenas' ) );
 	alrenas_pm_textarea( '_alrenas_note_list', __( 'List items (one per line)', 'alrenas' ), alrenas_get_product_meta( $post->ID, 'note_list' ), "Platform tilt up to 20° in all directions.\n20 dynamic levels with 1° adjustment.\n50 levels of pneumatic resistance." );
+	?><div class="alrenas-pm-row"><?php
+	alrenas_pm_text( '_alrenas_note_link_label', __( 'Link label (optional)', 'alrenas' ), alrenas_get_product_meta( $post->ID, 'note_link_label' ), __( 'e.g. Read about the study', 'alrenas' ) );
+	alrenas_pm_text( '_alrenas_note_link_url', __( 'Link URL (optional)', 'alrenas' ), alrenas_get_product_meta( $post->ID, 'note_link_url' ), __( 'e.g. /al-balance-stabilometric-sensors-study/', 'alrenas' ) );
+	?></div><?php
 }
 
 function alrenas_render_story_meta_box( $post ) {
@@ -697,10 +702,10 @@ function alrenas_save_product_meta( $post_id ) {
 	}
 
 	$text_fields = array(
-		'_alrenas_hero_kicker', '_alrenas_hero_badge_title', '_alrenas_hero_badge_subtitle', '_alrenas_hero_stat_value', '_alrenas_hero_stat_label',
+		'_alrenas_hero_heading', '_alrenas_hero_kicker', '_alrenas_hero_badge_title', '_alrenas_hero_badge_subtitle', '_alrenas_hero_stat_value', '_alrenas_hero_stat_label',
 		'_alrenas_purpose_eyebrow', '_alrenas_purpose_heading',
 		'_alrenas_workflow_eyebrow', '_alrenas_workflow_heading',
-		'_alrenas_note_eyebrow', '_alrenas_note_heading',
+		'_alrenas_note_eyebrow', '_alrenas_note_heading', '_alrenas_note_link_label', '_alrenas_note_link_url',
 		'_alrenas_story_eyebrow', '_alrenas_story_heading',
 		'_alrenas_software_eyebrow', '_alrenas_software_heading',
 		'_alrenas_applications_eyebrow', '_alrenas_applications_heading',

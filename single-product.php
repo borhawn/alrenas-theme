@@ -36,6 +36,7 @@ get_header();
 		get_template_part( 'template-parts/product/applications' );
 		get_template_part( 'template-parts/product/note-band' );
 		get_template_part( 'template-parts/product/details' );
+		get_template_part( 'template-parts/product/comparison' );
 		get_template_part( 'template-parts/product/procurement' );
 		get_template_part( 'template-parts/product/faq' );
 		get_template_part( 'template-parts/product/documentation' );

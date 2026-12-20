@@ -17,6 +17,8 @@ $eyebrow    = alrenas_get_product_meta( $product_id, 'note_eyebrow' );
 $heading    = alrenas_get_product_meta( $product_id, 'note_heading' );
 $paragraph  = alrenas_get_product_meta( $product_id, 'note_paragraph' );
 $list_raw   = alrenas_get_product_meta( $product_id, 'note_list' );
+$link_label = alrenas_get_product_meta( $product_id, 'note_link_label' );
+$link_url   = alrenas_get_product_meta( $product_id, 'note_link_url' );
 $list_items = $list_raw ? array_filter( array_map( 'trim', explode( "\n", $list_raw ) ) ) : array();
 
 if ( ! $heading && ! $paragraph && ! $list_items ) {
@@ -35,6 +37,9 @@ if ( ! $heading && ! $paragraph && ! $list_items ) {
 				<ul>
 					<?php foreach ( $list_items as $item ) : ?><li><?php echo esc_html( $item ); ?></li><?php endforeach; ?>
 				</ul>
+			<?php endif; ?>
+			<?php if ( $link_label && $link_url ) : ?>
+				<a href="<?php echo esc_url( $link_url ); ?>" class="text-link"><?php echo esc_html( $link_label ); ?> <span aria-hidden="true">→</span></a>
 			<?php endif; ?>
 		</div>
 	</div>

@@ -30,15 +30,29 @@ if ( $order->get_billing_first_name() ) {
 	echo esc_html__( 'Hi,', 'alrenas' ) . "\n\n";
 }
 
+echo esc_html__( 'Thank you for your request. We have everything we need to prepare your quote.', 'alrenas' ) . "\n\n";
+
+$reason = $order->get_meta( '_alrenas_lead_reason' );
 if ( $product_summary ) {
-	/* translators: %s: Product name, optionally prefixed with a quantity. */
-	echo sprintf( esc_html__( 'Thanks for your interest in %s. We\'ve received your quote request and will follow up shortly with pricing tailored to your needs.', 'alrenas' ), esc_html( $product_summary ) ) . "\n\n";
-} else {
-	echo esc_html__( 'We\'ve received your quote request and will follow up shortly with pricing tailored to your needs.', 'alrenas' ) . "\n\n";
+	/* translators: %s: product name. */
+	echo esc_html( sprintf( $reason ? __( 'We recommend the %s', 'alrenas' ) : __( 'Your request: %s', 'alrenas' ), $product_summary ) ) . "\n";
+	if ( $reason ) {
+		/* translators: %s: reason. */
+		echo esc_html( sprintf( __( 'Based on your answers, we suggest it because %s', 'alrenas' ), $reason ) ) . "\n";
+	}
+	echo "\n";
 }
 
+echo esc_html__( 'What happens next', 'alrenas' ) . "\n";
+echo '1. ' . esc_html__( 'We review your answers and choose the right configuration for your patients.', 'alrenas' ) . "\n";
+echo '2. ' . esc_html__( 'We email you a quote you can view and accept online.', 'alrenas' ) . "\n";
+if ( function_exists( 'alrenas_email_wants' ) && in_array( 'demo', alrenas_email_wants( $order ), true ) ) {
+	echo '3. ' . esc_html__( 'We contact you to arrange your live online demo at a time that suits you.', 'alrenas' ) . "\n";
+}
+echo "\n" . esc_html__( 'Questions in the meantime? Reply to this email and it comes straight to our team.', 'alrenas' ) . "\n\n";
+
 if ( $customer_note ) {
-	echo esc_html__( 'What you told us:', 'alrenas' ) . "\n";
+	echo esc_html__( 'Your note to us:', 'alrenas' ) . "\n";
 	echo esc_html( $customer_note ) . "\n\n";
 }
 
@@ -46,4 +60,4 @@ if ( $additional_content ) {
 	echo esc_html( wp_strip_all_tags( wptexturize( $additional_content ) ) ) . "\n\n";
 }
 
-echo wp_kses_post( apply_filters( 'woocommerce_email_footer_text', get_option( 'woocommerce_email_footer_text' ) ) );
+echo esc_html( wp_strip_all_tags( str_replace( '<br>', "\n", apply_filters( 'woocommerce_email_footer_text', get_option( 'woocommerce_email_footer_text' ), $email ) ) ) );

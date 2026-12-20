@@ -22,7 +22,9 @@ $badge_subtitle = alrenas_get_product_meta( $product_id, 'hero_badge_subtitle' )
 $stat_value = alrenas_get_product_meta( $product_id, 'hero_stat_value' );
 $stat_label = alrenas_get_product_meta( $product_id, 'hero_stat_label' );
 
-$title       = $product->get_name();
+// The H1 can carry a descriptive, searchable name; the product title (model name) stays everywhere else.
+$title       = alrenas_get_product_meta( $product_id, 'hero_heading' );
+$title       = $title ? $title : $product->get_name();
 $title_words = explode( ' ', $title );
 $title_last  = array_pop( $title_words );
 $title_rest  = implode( ' ', $title_words );
@@ -71,7 +73,7 @@ $quote_modal_image = $image_id ? wp_get_attachment_image_url( $image_id, 'thumbn
 			<?php if ( $lead ) : ?><p class="product-hero-lead"><?php echo esc_html( wp_strip_all_tags( $lead ) ); ?></p><?php endif; ?>
 
 			<div class="product-hero-actions">
-				<a href="#inquiry" class="btn btn-primary" data-quote-trigger data-product-id="<?php echo esc_attr( $product_id ); ?>" data-product-name="<?php echo esc_attr( $title ); ?>" data-product-image="<?php echo esc_url( $quote_modal_image ); ?>"><?php echo alrenas_icon( 'tag-price' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?><span><?php echo esc_html( $primary_label ); ?></span></a>
+				<a href="#inquiry" class="btn btn-primary" data-quote-trigger data-product-id="<?php echo esc_attr( $product_id ); ?>" data-product-name="<?php echo esc_attr( $product->get_name() ); ?>" data-product-image="<?php echo esc_url( $quote_modal_image ); ?>"><?php echo alrenas_icon( 'tag-price' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?><span><?php echo esc_html( $primary_label ); ?></span></a>
 				<a href="<?php echo esc_url( $secondary_url ); ?>" class="btn btn-secondary" <?php echo $secondary_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed attribute string, not user input. ?>><?php echo alrenas_icon( $secondary_icon ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?><span><?php if ( $secondary_lead ) : ?><span class="btn-label-lead"><?php echo esc_html( $secondary_lead ); ?> </span><?php endif; ?><?php echo esc_html( $secondary_last ); ?></span></a>
 			</div>
 

@@ -33,6 +33,15 @@ if ( $order->get_billing_company() ) {
 }
 echo "\n";
 
+$lead_lines = function_exists( 'alrenas_guided_lead_lines' ) ? alrenas_guided_lead_lines( $order ) : array();
+if ( $lead_lines ) {
+	echo esc_html__( 'Their answers:', 'alrenas' ) . "\n";
+	foreach ( $lead_lines as $lead_label => $lead_value ) {
+		echo esc_html( ( '?' === substr( $lead_label, -1 ) ? $lead_label . ' ' : $lead_label . ': ' ) . $lead_value ) . "\n";
+	}
+	echo "\n";
+}
+
 if ( $customer_note ) {
 	echo esc_html__( 'Notes from the customer:', 'alrenas' ) . "\n";
 	echo esc_html( $customer_note ) . "\n\n";
@@ -44,4 +53,4 @@ if ( $additional_content ) {
 	echo esc_html( wp_strip_all_tags( wptexturize( $additional_content ) ) ) . "\n\n";
 }
 
-echo wp_kses_post( apply_filters( 'woocommerce_email_footer_text', get_option( 'woocommerce_email_footer_text' ) ) );
+echo esc_html( wp_strip_all_tags( str_replace( '<br>', "\n", apply_filters( 'woocommerce_email_footer_text', get_option( 'woocommerce_email_footer_text' ), $email ) ) ) );

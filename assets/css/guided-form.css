@@ -1,0 +1,131 @@
+/* Guided quote form. Builds on the quote pop-up's field styles
+ * (quote-modal.css) and the design system: tone steps instead of borders,
+ * no shadows, blue-200 track with a blue-700 fill for progress. */
+
+.guided-form [hidden],
+.guided-result[hidden],
+.guided-form[hidden] { display: none !important; }
+
+.guided-progress {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--blue-200);
+  overflow: hidden;
+}
+
+.guided-progress-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: var(--blue-700);
+  transition: width .25s var(--ease);
+}
+
+.guided-step-count {
+  margin: 8px 0 16px;
+  font-size: 13px;
+  color: var(--ink-600);
+}
+
+.guided-question + .guided-question,
+.guided-question + .quote-field {
+  margin-top: 24px;
+}
+
+.guided-question-label {
+  margin: 0 0 12px;
+  font-family: Manrope, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+.guided-question-label small {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink-600);
+}
+
+.guided-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.guided-choice {
+  position: relative;
+  cursor: pointer;
+}
+
+.guided-choice input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.guided-choice span {
+  display: block;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--canvas);
+  color: var(--ink-700);
+  font-size: 15px;
+  line-height: 1.35;
+  transition: background .2s ease, color .2s ease;
+}
+
+.guided-choice:hover span {
+  background: var(--blue-100);
+  color: var(--blue-700);
+}
+
+.guided-choice input:checked + span {
+  background: var(--blue-700);
+  color: #fff;
+}
+
+.guided-choice input:focus-visible + span {
+  outline: 3px solid var(--blue-600);
+  outline-offset: 3px;
+}
+
+.guided-step .quote-field:first-child { margin-top: 0; }
+
+.guided-question + .quote-field { margin-bottom: 0; }
+
+.guided-nav {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.guided-nav .btn { flex: 1 1 0; }
+
+.guided-form .quote-form-error { margin: 16px 0 0; }
+
+.guided-form .quote-form-note { margin-top: 12px; }
+
+.guided-form .quote-field input.is-invalid,
+.guided-form .quote-field textarea.is-invalid {
+  border-color: var(--danger);
+}
+
+.guided-result:focus { outline: none; }
+
+.guided-result .guided-result-title {
+  margin: 8px 0 16px;
+  font-family: Manrope, sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink-900);
+}
+
+.guided-result p { margin: 0 0 12px; color: var(--ink-700); }
+
+@media (max-width: 640px) {
+  .guided-choice { flex: 1 1 100%; }
+}
