@@ -3,7 +3,7 @@
  * Competitor comparison tables on product pages
  * (template-parts/product/comparison.php), keyed by product slug.
  *
- * Only rows where our device comes out ahead: [ label, ours, theirs,
+ * Rows chosen by the client (Dec 2026), mostly where we come out ahead: [ label, ours, theirs,
  * benefit ]. The benefit line is the selling point shown under our value.
  * Sources and dates stay here (not shown on the page). Every competitor
  * figure needs a source in the project's competitor spec
@@ -42,10 +42,15 @@ function alrenas_comparisons() {
 			'lead'       => 'Where the DYN gives your clinic more.',
 			'competitor' => 'Biodex Balance System SD',
 			'rows'       => array(
-				array( 'Difficulty settings', 'Tilt and resistance set separately', '12 dynamic levels, plus locked', 'Limit the tilt from 1° to 15° in 1° steps, then pick one of 50 resistance levels.' ),
-				array( 'Touchscreen', '24″', '15.6″', 'Larger targets and games for patients to follow.' ),
+				array( 'Dynamic platform tilt adjustment', '1° to 15° in precise 1° steps', 'Up to 20°, with 12 preset dynamic stability levels', 'Set the exact tilt each patient needs.' ),
+				array( 'Platform resistance adjustment', '50 pneumatic resistance levels, set independently', 'Spring-based, without independent resistance adjustment', 'Change the resistance without changing the tilt.' ),
+				array( 'Personalized games and exercises', 'Set automatically from each patient’s assessment', '–', 'Games and exercises adjust to each patient’s balance results and abilities.' ),
+				array( 'Interactive games and cognitive training', 'Tennis, 3D maze, plane, cognitive memory, cognitive target, therapeutic exercises and more', 'Limited', 'New games and exercises added free of charge.' ),
+				array( 'Touchscreen size', '24″', '15.6″', 'Better visibility of targets, exercises and games.' ),
+				array( 'Free remote software updates', 'Included', '–', 'Updates, new features and improvements sent remotely at no extra cost.' ),
+				array( 'Patient progress tracking', 'Pre- and post-treatment comparison', '–', 'Compare results to show each patient’s progress.' ),
+				array( 'Data export and reporting', 'Detailed PDF reports and Excel files for each patient', 'Excel, printed reports', 'Take each patient’s results into your own analysis.' ),
 				array( 'Warranty', '2 years parts and labor', '2 years parts, 1 year labor', 'Labor is covered for the second year too.' ),
-				array( 'Spare parts', 'Available for 10 years', '–', 'Plan a long service life with parts guaranteed.' ),
 			),
 			'note'       => $note,
 			'sources'    => $sd_sources,
@@ -56,10 +61,14 @@ function alrenas_comparisons() {
 			'lead'       => 'Where the Stabilometric gives your clinic more.',
 			'competitor' => 'Biodex BioSway',
 			'rows'       => array(
-				array( 'Warranty', '2 years parts and labor', '1 year parts and labor (2015 brochure)', 'Twice the warranty period.' ),
-				array( 'Touchscreen', '24″', '15.6″', 'Larger targets and games for patients to follow.' ),
-				array( 'Spare parts', 'Available for 10 years', '–', 'Plan a long service life with parts guaranteed.' ),
-				array( 'Balance tests', 'Limits of Stability, postural stability, motor control, fall risk, mCTSIB, BESS, bilateral comparison', 'Limits of stability, postural stability, fall risk, CTSIB, modified BESS', 'Motor control and left–right comparison included.' ),
+				array( 'Balance tests', 'Limits of Stability, Postural Stability, Motor Control, Fall Risk, mCTSIB, BESS and Bilateral Comparison', 'Limits of stability, postural stability, fall risk, CTSIB, modified BESS', 'Motor control and left–right comparison included.' ),
+				array( 'Interactive games and exercises', 'Tennis, 3D maze, plane, cognitive memory, cognitive target, therapeutic exercises and more', 'Limited', 'New games and exercises added free of charge.' ),
+				array( 'Personalized games and exercises', 'Set for each patient', '–', 'Games and exercises adjust to each patient’s abilities and rehabilitation needs.' ),
+				array( 'Touchscreen size', '24″', '15.6″', 'Better visibility of targets, exercises and games.' ),
+				array( 'Free remote software updates', 'Included', '–', 'Updates, new features and improvements sent remotely at no extra cost.' ),
+				array( 'Patient progress tracking', 'Pre- and post-treatment comparison', '–', 'Compare results to show each patient’s progress.' ),
+				array( 'Data export and reporting', 'Detailed PDF reports and Excel files for each patient', 'Excel, printed reports', 'Take each patient’s results into your own analysis.' ),
+				array( 'Warranty', '2 years parts and labor', '1 year parts and labor', 'Twice the warranty period.' ),
 			),
 			'note'       => $note,
 			'sources'    => $biosway_sources,
@@ -70,15 +79,17 @@ function alrenas_comparisons() {
 			'lead'       => 'Where the SBT gives your patients and staff more.',
 			'competitor' => 'THERA-Trainer balo',
 			'rows'       => array(
-				array( 'Balance table incline', '3, 6, 9 or 12°', '–', 'Make standing harder as the patient improves.' ),
-				array( 'Platform resistance', '5 or 7 levels', 'Spring resistance', 'Set how much the platform moves under the patient.' ),
-				array( 'Patient lift control', 'Remote control or the patient’s own breath sensor', '–', 'Patients with little hand function can run the lift themselves.' ),
-				array( 'Step exercises', 'Removable knee supports and a base extension', '–', 'Practice stepping while the patient is still supported.' ),
-				array( 'Screen', 'Works on your own computer monitor or TV', '49″ display on an optional media station', 'No extra screen to buy.' ),
-				array( 'Width', '75 cm', 'Up to 89 cm', 'Easier to move through doors and between rooms.' ),
-				array( 'Service life', '10 years', '10 years, balance unit replaced after 5 years', 'Built for 10 years of use.' ),
+				array( 'Motorized balance adjustment', '6° or 12° by remote control', 'Manual mechanical locking and separate software setup', 'No extra software settings needed.' ),
+				array( 'Range of motion adjustment', 'Motorized angle adjustment', 'Manual mechanical adjustment', 'Change the angle without adjusting the frame by hand.' ),
+				array( 'Personalized exercises', 'Set for each patient', '–', 'Exercises adjust to each patient’s abilities and rehabilitation needs.' ),
+				array( 'Patient lifting system', 'Optional', 'Optional', '' ),
+				array( 'Pediatric and geriatric systems', 'Available', 'Available', '' ),
+				array( 'Maximum patient weight', '150 kg', '140 kg', 'Room for heavier patients.' ),
+				array( 'Interactive games and cognitive training', 'Brick breaker, treasure hunt, submarine, target, radial exercises, cognitive training and more', 'Limited', 'A wider variety of rehabilitation games and cognitive training.' ),
+				array( 'Data export and reporting', 'Detailed PDF reports and Excel files for each patient', '–', 'Take each patient’s results into your own analysis.' ),
+				array( 'Warranty', '2 years parts and labor', '–', 'Parts and labor covered for 2 years.' ),
 			),
-			'note'       => 'SBT figures from our 2026 brochure. Competitor figures checked December 2026. A dash means the documents we checked do not say. Specifications can change, so confirm them with each manufacturer.',
+			'note'       => 'SBT figures from the client (December 2026). Competitor figures checked December 2026. A dash means the documents we checked do not say. Specifications can change, so confirm them with each manufacturer.',
 			'sources'    => array(
 				array( 'THERA-Trainer balo product page', 'https://thera-trainer.com/en-uk/products/balo/' ),
 				array( 'balo product specification', 'https://thera-trainer.com/wp-content/uploads/2023/09/THERA-Trainer_product-specification_balo_536_EN.pdf' ),

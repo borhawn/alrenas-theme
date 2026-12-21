@@ -1,4 +1,27 @@
 /**
+ * Brow labels (.eyebrow, .product-kicker): the teal dash becomes a tiny signature,
+ * 28px tall, that plays its entrance like the others and sways while the block
+ * around it is pointed at. Runs first so the signature code below picks them up.
+ */
+(function () {
+	var markup = '<svg class="sig sig-brow" viewBox="0 0 232 380" aria-hidden="true" focusable="false">'
+		+ '<rect class="b" width="112" height="300" rx="28"/>'
+		+ '<rect class="t" x="128" y="56" width="64" height="64" rx="20"/>'
+		+ '<rect class="n" x="128" y="136" width="104" height="244" rx="28"/>'
+		+ '</svg>';
+	Array.prototype.forEach.call(document.querySelectorAll('main .eyebrow, main .product-kicker, .site-cta .eyebrow'), function (brow) {
+		if (brow.querySelector('.sig-brow')) {
+			return;
+		}
+		brow.insertAdjacentHTML('afterbegin', markup);
+		brow.classList.add('has-brow-sig');
+		if (brow.parentElement) {
+			brow.parentElement.classList.add('has-brow-sway');
+		}
+	});
+})();
+
+/**
  * Plays the signature entrance once, when each signature comes into view.
  * The quote modal is laid out even while hidden, so its signatures play
  * whenever the modal opens or switches to its success panel instead.
