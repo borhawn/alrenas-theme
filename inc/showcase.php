@@ -155,12 +155,12 @@ function alrenas_showcase( $product ) {
 				'exercises' => array(
 					'heading' => __( 'Then train what the test shows', 'alrenas' ),
 					'items'   => array(
-						array( 'title' => __( 'Weight shift', 'alrenas' ), 'clip' => $dir . 'weight-shift-training.webm' ),
-						array( 'title' => __( 'Weight bearing', 'alrenas' ), 'clip' => $dir . 'weight-bearing-training.webm' ),
-						array( 'title' => __( 'Maze control', 'alrenas' ), 'clip' => $dir . 'maze-control-training.webm' ),
-						array( 'title' => __( 'Random control', 'alrenas' ), 'clip' => $dir . 'random-control-training.mp4' ),
-						array( 'title' => __( 'Postural stability', 'alrenas' ), 'clip' => $dir . 'postural-stability-training.mp4' ),
-						array( 'title' => __( 'Motor control', 'alrenas' ), 'clip' => $dir . 'motor-control-training.mp4' ),
+						array( 'title' => __( 'Weight shift', 'alrenas' ), 'icon' => 'weight-shift' ),
+						array( 'title' => __( 'Weight bearing', 'alrenas' ), 'icon' => 'weight-bearing' ),
+						array( 'title' => __( 'Maze control', 'alrenas' ), 'icon' => 'maze' ),
+						array( 'title' => __( 'Random control', 'alrenas' ), 'icon' => 'random-path' ),
+						array( 'title' => __( 'Postural stability', 'alrenas' ), 'icon' => 'rings' ),
+						array( 'title' => __( 'Motor control', 'alrenas' ), 'icon' => 'dot-ring' ),
 					),
 				),
 			),

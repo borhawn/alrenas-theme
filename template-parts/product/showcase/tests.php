@@ -36,10 +36,10 @@ if ( ! $section ) {
 			</div>
 		</div>
 		<h3 class="show-subheading reveal"><?php echo esc_html( $section['exercises']['heading'] ); ?></h3>
-		<div class="show-exercises reveal">
+		<ul class="show-exercises reveal">
 			<?php foreach ( $section['exercises']['items'] as $item ) : ?>
-				<figure class="show-exercise"><div class="show-screen"><?php echo alrenas_showcase_clip( $item['clip'] ); ?></div><figcaption><?php echo esc_html( $item['title'] ); ?></figcaption></figure>
+				<li><span class="show-icon"><?php echo alrenas_icon( $item['icon'] ); ?></span><?php echo esc_html( $item['title'] ); ?></li>
 			<?php endforeach; ?>
-		</div>
+		</ul>
 	</div>
 </section>
