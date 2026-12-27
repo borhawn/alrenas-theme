@@ -139,6 +139,8 @@ function alrenas_schema_graph( $data ) {
 
 		// The descriptive page heading is how buyers search for the device.
 		$alt_name = function_exists( 'alrenas_get_product_meta' ) ? alrenas_get_product_meta( $product->get_id(), 'hero_heading' ) : '';
+		$showcase = alrenas_showcase( $product );
+		$alt_name = $showcase['type_name'] ?? $alt_name;
 		if ( $alt_name && $alt_name !== $product->get_name() ) {
 			$device['alternateName'] = $alt_name;
 		}

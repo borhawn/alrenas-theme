@@ -89,7 +89,7 @@ p { color: var(--ink-700); font-size: 18px; line-height: 1.6; }
 /* With scripts, the dash becomes a tiny signature (brand.js). Until it arrives the dash's
    place is held, invisible and the signature's size, so nothing shifts. */
 .sig-ready :is(.eyebrow, .product-kicker)::before { width: 17px; height: 28px; background: transparent !important; }
-:is(.eyebrow, .product-kicker).has-brow-sig::before { display: none !important; }
+:is(.eyebrow, .product-kicker).has-brow-sig::before, .eyebrow--plain::before { display: none !important; }
 .sig-brow { flex: none; width: auto; height: 28px; }
 /* Same balance cue as .has-sway, about twice as far so it reads at 28px, and only for the
    brow signature, so larger signatures in the same block stay still. */

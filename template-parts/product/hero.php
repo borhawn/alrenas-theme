@@ -25,6 +25,9 @@ $stat_label = alrenas_get_product_meta( $product_id, 'hero_stat_label' );
 // The H1 can carry a descriptive, searchable name; the product title (model name) stays everywhere else.
 $title       = alrenas_get_product_meta( $product_id, 'hero_heading' );
 $title       = $title ? $title : $product->get_name();
+$showcase    = alrenas_showcase( $product );
+$page_name   = $showcase ? $product->get_name() : $title;
+$image_alt   = empty( $showcase['type_name'] ) ? $title : $product->get_name() . ' ' . $showcase['type_name'];
 $title_words = explode( ' ', $title );
 $title_last  = array_pop( $title_words );
 $title_rest  = implode( ' ', $title_words );
@@ -65,11 +68,11 @@ $quote_modal_image = $image_id ? wp_get_attachment_image_url( $image_id, 'thumbn
 	<div class="container product-hero-grid">
 		<div class="product-hero-copy">
 			<?php get_template_part( 'template-parts/global/breadcrumbs', null, array(
-				'current_label' => $title,
+				'current_label' => $page_name,
 				'parent_label'  => esc_html__( 'Products', 'alrenas' ),
 				'parent_url'    => function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : '',
 			) ); ?>
-			<?php if ( $kicker ) : ?><span class="eyebrow"><?php echo esc_html( $kicker ); ?></span><?php endif; ?>
+			<?php if ( $kicker ) : ?><span class="eyebrow<?php echo $showcase ? ' eyebrow--plain' : ''; ?>"><?php echo esc_html( $kicker ); ?></span><?php endif; ?>
 			<h1><?php echo esc_html( $title_rest ? $title_rest . ' ' : '' ); ?><span><?php echo esc_html( $title_last ); ?></span></h1>
 			<?php if ( $lead ) : ?><p class="product-hero-lead"><?php echo esc_html( wp_strip_all_tags( $lead ) ); ?></p><?php endif; ?>
 
@@ -89,9 +92,9 @@ $quote_modal_image = $image_id ? wp_get_attachment_image_url( $image_id, 'thumbn
 			<div class="product-hero-visual<?php echo $callouts ? '' : ' has-sway'; ?>">
 				<?php echo $callouts ? alrenas_product_shadow( $product->get_slug() ) : alrenas_signature( 'sig-platform' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?>
 				<?php if ( $image_id ) : ?>
-					<?php echo wp_get_attachment_image( $image_id, 'large', false, array( 'alt' => $title, 'fetchpriority' => 'high', 'loading' => 'eager', 'sizes' => '(max-width: 480px) 92vw, (max-width: 1024px) 500px, 600px' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image() is self-escaping. ?>
+					<?php echo wp_get_attachment_image( $image_id, 'large', false, array( 'alt' => $image_alt, 'fetchpriority' => 'high', 'loading' => 'eager', 'sizes' => '(max-width: 480px) 92vw, (max-width: 1024px) 500px, 600px' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image() is self-escaping. ?>
 				<?php else : ?>
-					<img src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr( $title ); ?>">
+					<img src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr( $image_alt ); ?>">
 				<?php endif; ?>
 				<?php if ( $callouts ) : ?>
 					<ul class="hero-callouts">

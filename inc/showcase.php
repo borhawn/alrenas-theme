@@ -192,6 +192,8 @@ function alrenas_showcase( $product ) {
 					array( 'title' => __( 'Electromagnetic compatibility', 'alrenas' ), 'text' => __( 'IEC 60601-1-2, passed June 2025', 'alrenas' ), 'photo' => $dir . 'emc-certificate.webp' ),
 				),
 			),
+			// What the device is, for schema and image text. The H1 sells the experience instead.
+			'type_name' => __( 'Dynamic Balance Trainer', 'alrenas' ),
 			'headings' => array(
 				'video'   => __( 'Watch it in use', 'alrenas' ),
 				'gallery' => __( 'Al Balance DYN photos', 'alrenas' ),

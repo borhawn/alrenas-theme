@@ -9,7 +9,7 @@
 		+ '<rect class="t" x="128" y="56" width="64" height="64" rx="20"/>'
 		+ '<rect class="n" x="128" y="136" width="104" height="244" rx="28"/>'
 		+ '</svg>';
-	Array.prototype.forEach.call(document.querySelectorAll('main .eyebrow, main .product-kicker, .site-cta .eyebrow'), function (brow) {
+	Array.prototype.forEach.call(document.querySelectorAll('main .eyebrow:not(.eyebrow--plain), main .product-kicker, .site-cta .eyebrow'), function (brow) {
 		if (brow.querySelector('.sig-brow')) {
 			return;
 		}
