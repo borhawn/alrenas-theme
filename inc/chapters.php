@@ -136,12 +136,9 @@ function alrenas_chapters_content() {
 			'heading' => __( 'Specifications and safety', 'alrenas' ),
 			'strong'  => __( 'What you need to approve it.', 'alrenas' ),
 			'lead'    => __( 'Certificates, technical details and answers for your purchasing team.', 'alrenas' ),
-			'more'    => array(
-				'details'     => __( 'Full specifications', 'alrenas' ),
-				'comparison'  => __( 'Compare with the Biodex Balance System SD', 'alrenas' ),
-				'procurement' => __( 'What we need to prepare your quote', 'alrenas' ),
-				'faq'         => __( 'Frequently asked questions', 'alrenas' ),
-			),
+			'details' => __( 'Full specifications', 'alrenas' ),
+			'other'   => __( 'Tests, training and safety', 'alrenas' ), // Clearer than "Other", the default name of the last group.
+			'quote'   => __( 'What we need to prepare your quote', 'alrenas' ),
 			'catalog' => __( 'Download the catalog (PDF)', 'alrenas' ),
 		),
 	);

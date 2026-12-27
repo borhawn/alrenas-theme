@@ -147,9 +147,21 @@ $document_id = (int) alrenas_get_product_meta( $product->get_id(), 'document_id'
 				<?php endforeach; ?>
 			</ul>
 		</div>
-		<?php foreach ( $chap['specs']['more'] as $part => $label ) : ?>
-			<details class="chap-more chap-more--<?php echo esc_attr( $part ); ?>" name="chap-specs"><summary><?php echo esc_html( $label ); ?><i></i></summary><?php get_template_part( 'template-parts/product/' . $part ); ?></details>
-		<?php endforeach; ?>
+		<h3 class="chap-sub reveal"><?php echo esc_html( $chap['specs']['details'] ); ?></h3>
+		<div class="chap-specs reveal">
+			<?php foreach ( alrenas_get_grouped_product_attributes( $product ) as $group ) : ?>
+				<article>
+					<h4><?php echo esc_html( 'Other' === $group['label'] ? $chap['specs']['other'] : $group['label'] ); ?></h4>
+					<dl class="spec-list">
+						<?php foreach ( $group['specs'] as $spec ) : ?><div><dt><?php echo esc_html( $spec['label'] ); ?></dt><dd><?php echo esc_html( $spec['value'] ); ?></dd></div><?php endforeach; ?>
+					</dl>
+				</article>
+			<?php endforeach; ?>
+		</div>
+		<details class="chap-more reveal"><summary><?php echo esc_html( $chap['specs']['quote'] ); ?><i></i></summary><?php get_template_part( 'template-parts/product/procurement' ); ?></details>
 		<?php if ( $document_id ) : ?><a class="btn btn-secondary chap-catalog" href="<?php echo esc_url( wp_get_attachment_url( $document_id ) ); ?>" target="_blank" rel="noopener"><?php echo alrenas_icon( 'download-minimalistic' ); ?><span><?php echo esc_html( $chap['specs']['catalog'] ); ?></span></a><?php endif; ?>
 	</div>
 </section>
+
+<?php get_template_part( 'template-parts/product/comparison' ); ?>
+<?php get_template_part( 'template-parts/product/faq' ); ?>

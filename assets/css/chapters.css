@@ -104,15 +104,18 @@
 .chap-more > .chap-picker { padding: 0 16px 20px; }
 .chap-more > .section { padding: 0 0 20px; background: transparent !important; }
 .chap-more > .section > .container { width: 100%; max-width: none; padding: 0 16px; }
-.chap-more .details-grid, .chap-more .faq-grid, .chap-more .procurement-grid { display: block; }
-.chap-more :is(.details-copy, .faq-copy, .product-comparison h2) { display: none; }
+.chap-more .procurement-grid { display: block; }
 .chap-more .procurement-copy { position: static; margin-bottom: 16px; }
 .chap-more .procurement-copy h2 { display: none; }
 .chap-more .reveal { opacity: 1; transform: none; }
-.chap-more .faq-item { background: var(--canvas); }
 .chap-gallery { margin-bottom: 48px; }
 .chap-gallery .product-gallery { margin-top: 0; }
 .chap-certificates { margin: 0 0 24px; }
+.chap-specs article { margin-bottom: 12px; padding: 20px 8px 8px; border-radius: var(--radius); background: var(--surface); break-inside: avoid; }
+.chap-specs h4 { margin: 0 0 12px; padding: 0 12px; font-size: 18px; }
+.chap-specs .spec-list > div { padding: 12px; }
+.chap-specs .spec-list :is(dt, dd) { font-size: 16px; line-height: 1.45; }
+.has-chapters .product-comparison { background: var(--surface); }
 .chap-catalog { width: 100%; margin-top: 24px; background: var(--blue-200); }
 
 /* Other systems: compact rows on phones */
@@ -170,18 +173,20 @@
 	.chap-more summary { padding: 16px 32px; min-height: 72px; }
 	.chap-more > .chap-picker, .chap-more > .section > .container { padding: 0 32px 12px; }
 	.chap-catalog { width: auto; }
+	.chap-specs { columns: 2; column-gap: 24px; }
+	.chap-specs article { margin-bottom: 24px; padding: 24px 12px 12px; }
 	.has-chapters .product-video { padding-bottom: 128px; }
 }
 @media (prefers-reduced-motion: reduce) { .chap-swipe { scroll-behavior: auto; } }
 /* Phones: both devices side by side, with each row's name on its own line above them */
 @media (max-width: 640px) {
-	.chap-more .compare-scroll { overflow: visible; }
-	.chap-more .compare-table { display: block; width: 100%; min-width: 0; }
-	.chap-more .compare-table :is(thead, tbody) { display: block; }
-	.chap-more .compare-table tr { display: grid; grid-template-columns: 1fr 1fr; }
-	.chap-more .compare-table tr > * { width: auto !important; min-width: 0 !important; }
-	.chap-more .compare-table thead td { display: none; }
-	.chap-more .compare-table tbody tr > :first-child { position: static; grid-column: 1 / -1; padding: 20px 0 8px; background: transparent; }
-	.chap-more .compare-table tbody td { padding: 12px; }
-	.chap-more .compare-benefit { display: none; }
+	.has-chapters .compare-scroll { overflow: visible; }
+	.has-chapters .compare-table { display: block; width: 100%; min-width: 0; }
+	.has-chapters .compare-table :is(thead, tbody) { display: block; }
+	.has-chapters .compare-table tr { display: grid; grid-template-columns: 1fr 1fr; }
+	.has-chapters .compare-table tr > * { width: auto !important; min-width: 0 !important; }
+	.has-chapters .compare-table thead td { display: none; }
+	.has-chapters .compare-table tbody tr > :first-child { position: static; grid-column: 1 / -1; padding: 20px 0 8px; background: transparent; }
+	.has-chapters .compare-table tbody td { padding: 12px; }
+	.has-chapters .compare-benefit { display: none; }
 }
