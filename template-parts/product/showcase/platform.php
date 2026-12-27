@@ -1,6 +1,6 @@
 <?php
 /**
- * Showcase: the moving platform up close, with its two controls to try. Content: inc/showcase.php.
+ * Showcase: the moving platform up close. The plate in the photo tilts with the visitor's controls (assets/js/platform-demo.js, tied to this exact photo). Content: inc/showcase.php.
  *
  * @package Alrenas
  */
@@ -12,6 +12,8 @@ $section  = $showcase['platform'] ?? array();
 if ( ! $section ) {
 	return;
 }
+$plate = get_theme_file_uri( 'assets/images/al-balance-plate.webp' );
+wp_enqueue_script( 'alrenas-platform-demo' );
 // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- media and icon helpers return escaped markup.
 ?>
 <section class="section show show-platform" id="platform">
@@ -20,23 +22,19 @@ if ( ! $section ) {
 			<h2><?php echo esc_html( $section['heading'] ); ?></h2>
 			<p><?php echo esc_html( $section['lead'] ); ?></p>
 		</div>
-		<div class="show-platform-grid reveal">
-			<div class="show-platform-photo"><?php echo alrenas_showcase_photo( $section['photo'], '(max-width: 860px) 100vw, 1100px' ); ?></div>
-			<div class="platform-demo" data-platform-demo>
-				<h3><?php echo esc_html( $section['try'] ); ?></h3>
-				<svg viewBox="0 0 360 190" aria-hidden="true" focusable="false">
-					<rect class="demo-base" x="24" y="150" width="312" height="26" rx="10"/>
-					<g data-demo-pistons>
-						<?php foreach ( array( 100, 260 ) as $x ) : ?>
-							<line class="demo-rod" x1="<?php echo esc_attr( $x ); ?>" x2="<?php echo esc_attr( $x ); ?>" y1="140" y2="84"/>
-							<rect class="demo-cylinder" x="<?php echo esc_attr( $x - 9 ); ?>" y="116" width="18" height="36" rx="5"/>
-						<?php endforeach; ?>
-					</g>
-					<line class="demo-post" x1="180" x2="180" y1="150" y2="84"/>
-					<g data-demo-disc><rect class="demo-disc" x="70" y="70" width="220" height="14" rx="7"/><rect class="demo-foot" x="136" y="56" width="34" height="14" rx="7"/><rect class="demo-foot" x="190" y="56" width="34" height="14" rx="7"/></g>
-				</svg>
-				<label><span><strong><?php echo esc_html( $section['tilt'][0] ); ?></strong><output data-demo-tilt-out>8°</output></span><input type="range" min="0" max="15" value="8" data-demo-tilt><small><?php echo esc_html( $section['tilt'][1] ); ?></small></label>
-				<label><span><strong><?php echo esc_html( $section['resist'][0] ); ?></strong><output data-demo-resist-out>20 / 50</output></span><input type="range" min="1" max="50" value="20" data-demo-resist><small><?php echo esc_html( $section['resist'][1] ); ?></small></label>
+		<div class="show-platform-grid reveal" data-platform-demo>
+			<div class="show-platform-photo"><div class="platform-scene">
+				<?php echo alrenas_showcase_photo( $section['photo'], '(max-width: 860px) 130vw, 1100px' ); ?>
+				<canvas data-demo-canvas data-art="<?php echo esc_url( $plate ); ?>" aria-hidden="true"></canvas>
+			</div></div>
+			<div class="platform-demo">
+				<div><h3><?php echo esc_html( $section['try'] ); ?></h3><p><?php echo esc_html( $section['hint'] ); ?></p></div>
+				<div class="platform-pad" data-demo-pad>
+					<img src="<?php echo esc_url( $plate ); ?>" alt="" width="1600" height="1600" loading="lazy" draggable="false">
+					<button type="button" data-demo-dot aria-label="<?php echo esc_attr( $section['dot'] ); ?>"></button>
+				</div>
+				<label><span><strong><?php echo esc_html( $section['tilt'][0] ); ?></strong><output data-demo-tilt-out>12°</output></span><input type="range" min="0" max="15" value="12" data-demo-tilt data-locked="<?php esc_attr_e( 'Locked', 'alrenas' ); ?>"><small><?php echo esc_html( $section['tilt'][1] ); ?></small></label>
+				<label><span><strong><?php echo esc_html( $section['resist'][0] ); ?></strong><output data-demo-resist-out>10 / 50</output></span><input type="range" min="1" max="50" value="10" data-demo-resist><small><?php echo esc_html( $section['resist'][1] ); ?></small></label>
 			</div>
 		</div>
 		<div class="show-details reveal">

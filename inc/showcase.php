@@ -127,8 +127,10 @@ function alrenas_showcase( $product ) {
 			'platform' => array(
 				'heading' => __( 'A platform that moves with the patient', 'alrenas' ),
 				'lead'    => __( 'Lock it for a steady test. Let it tilt for a challenge. You decide how far and how freely.', 'alrenas' ),
-				'photo'   => $dir . 'platform-close-up-feet.webp',
-				'try'     => __( 'Try the two controls', 'alrenas' ),
+				'photo'   => $dir . 'platform-close-up.webp', // assets/js/platform-demo.js is fitted to this photo.
+				'try'     => __( 'Try it yourself', 'alrenas' ),
+				'hint'    => __( 'Drag the dot to shift the patient’s weight.', 'alrenas' ),
+				'dot'     => __( 'Patient’s weight. Move it with the arrow keys.', 'alrenas' ),
 				'tilt'    => array( __( 'Tilt', 'alrenas' ), __( 'How far the platform can move, in any direction', 'alrenas' ) ),
 				'resist'  => array( __( 'Resistance', 'alrenas' ), __( 'How firmly the pneumatic system holds it', 'alrenas' ) ),
 				'items'   => array(
@@ -176,7 +178,7 @@ function alrenas_showcase( $product ) {
 			// Opens with a person on the device; the cutout from the hero is left out.
 			'gallery'  => array(
 				$dir . 'maze-game-session.webp',
-				$dir . 'platform-close-up.webp',
+				$dir . 'platform-close-up-feet.webp',
 				$dir . 'step-on.webp',
 				$dir . 'single-leg-stance.webp',
 				$dir . 'foam-pad.webp',

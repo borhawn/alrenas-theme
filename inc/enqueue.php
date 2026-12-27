@@ -103,6 +103,15 @@ function alrenas_register_assets() {
 		true
 	);
 
+	// Enqueued by template-parts/product/showcase/platform.php.
+	wp_register_script(
+		'alrenas-platform-demo',
+		get_theme_file_uri( 'assets/js/platform-demo.js' ),
+		array(),
+		alrenas_asset_version( 'assets/js/platform-demo.js' ),
+		true
+	);
+
 	wp_register_style(
 		'alrenas-quote-modal',
 		get_theme_file_uri( 'assets/css/quote-modal.css' ),
