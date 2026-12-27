@@ -20,6 +20,8 @@ $heading         = alrenas_get_product_meta( $product_id, 'details_heading', esc
 $lead            = alrenas_get_product_meta( $product_id, 'details_lead', esc_html__( 'Technical information stays available without dominating the rehabilitation story. Open the sections you need.', 'alrenas' ) );
 $certifications_raw = alrenas_get_product_meta( $product_id, 'certifications', alrenas_get_site_content( 'sp_certifications', esc_html__( 'CE, UKCA, 2-year warranty', 'alrenas' ) ) );
 $certifications  = array_filter( array_map( 'trim', explode( ',', $certifications_raw ) ) );
+// Certificate scan: a Media Library ID in the option alrenas_certificate_{product slug}.
+$certificate_id  = (int) get_option( 'alrenas_certificate_' . $product->get_slug(), 0 );
 $empty_note      = alrenas_get_site_content( 'sp_details_note', esc_html__( 'Detailed specifications for this system are coming soon.', 'alrenas' ) );
 ?>
 <section class="section product-details" id="details">
@@ -32,6 +34,9 @@ $empty_note      = alrenas_get_site_content( 'sp_details_note', esc_html__( 'Det
 				<div class="certification-row">
 					<?php foreach ( $certifications as $certification ) : ?><span><?php echo esc_html( $certification ); ?></span><?php endforeach; ?>
 				</div>
+			<?php endif; ?>
+			<?php if ( $certificate_id ) : ?>
+				<a class="certificate-link" href="<?php echo esc_url( wp_get_attachment_url( $certificate_id ) ); ?>" target="_blank" rel="noopener"><?php echo wp_get_attachment_image( $certificate_id, 'medium', false, array( 'alt' => esc_attr__( 'Certificate', 'alrenas' ) ) ); ?><span><?php esc_html_e( 'View the certificate', 'alrenas' ); ?></span></a>
 			<?php endif; ?>
 		</div>
 

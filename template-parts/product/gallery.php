@@ -16,6 +16,11 @@ if ( ! $product instanceof WC_Product ) {
 // The main image is often added to the gallery too; show each picture once.
 $image_ids = array_values( array_unique( array_filter( array_map( 'intval', array_merge( array( $product->get_image_id() ), $product->get_gallery_image_ids() ) ) ) ) );
 
+$showcase = alrenas_showcase( $product );
+if ( $showcase ) {
+	$image_ids = array_values( array_unique( array_filter( array_merge( array_map( 'alrenas_media_id', $showcase['gallery'] ), array_map( 'intval', $product->get_gallery_image_ids() ) ) ) ) );
+}
+
 if ( ! $image_ids ) {
 	return;
 }
@@ -39,6 +44,10 @@ if ( ! $images ) {
 $eyebrow = alrenas_get_site_content( 'sp_gallery_eyebrow', esc_html__( 'Product gallery', 'alrenas' ) );
 $heading = alrenas_get_product_meta( $product->get_id(), 'gallery_heading', esc_html__( 'See the system in detail.', 'alrenas' ) );
 $lead    = alrenas_get_product_meta( $product->get_id(), 'gallery_lead', esc_html__( 'Product, clinical use and software views from the current system.', 'alrenas' ) );
+if ( $showcase ) {
+	$heading = $showcase['headings']['gallery'];
+	$lead    = '';
+}
 ?>
 <section class="section product-gallery-section">
 	<div class="container gallery-heading reveal">

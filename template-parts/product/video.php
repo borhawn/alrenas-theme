@@ -19,6 +19,8 @@ if ( ! $embed_url ) {
 
 $eyebrow = alrenas_get_site_content( 'sp_video_eyebrow', esc_html__( 'See it in action', 'alrenas' ) );
 $heading = alrenas_get_site_content( 'sp_video_heading', esc_html__( 'Watch the system in a clinical setting.', 'alrenas' ) );
+$showcase = alrenas_showcase( $product );
+$heading  = $showcase['headings']['video'] ?? $heading;
 ?>
 <section class="section product-video">
 	<div class="container">

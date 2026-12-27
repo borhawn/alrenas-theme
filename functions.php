@@ -30,6 +30,7 @@ require_once get_template_directory() . '/inc/schema.php';
 require_once get_template_directory() . '/inc/comparisons.php';
 require_once get_template_directory() . '/inc/product-shadow.php';
 require_once get_template_directory() . '/inc/hero-callouts.php';
+require_once get_template_directory() . '/inc/showcase.php';
 require_once get_template_directory() . '/inc/social.php';
 require_once get_template_directory() . '/inc/quotes/statuses.php';
 require_once get_template_directory() . '/inc/quotes/guided.php';
