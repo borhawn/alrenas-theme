@@ -69,12 +69,12 @@ function alrenas_nav_menu_item_title( $title, $item, $args, $depth ) {
 	}
 
 	// Explicit sizes: the default "(max-width: 480px) 100vw" makes phones pick
-	// a near-full-size srcset candidate for what is a 56px icon there.
+	// a near-full-size srcset candidate for what is a 68px icon there.
 	$image = $product->get_image(
 		'woocommerce_thumbnail',
 		array(
 			'class' => 'menu-product-thumb-img',
-			'sizes' => '(max-width: 860px) 56px, 200px',
+			'sizes' => '(max-width: 860px) 68px, 240px',
 		)
 	);
 

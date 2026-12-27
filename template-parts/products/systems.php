@@ -35,7 +35,7 @@ for ( $index = 1; $index <= ALRENAS_PRODUCTS_SYSTEM_COUNT; $index++ ) {
 
 	$rows[] = array(
 		'permalink'    => get_permalink( $product_id ),
-		'thumbnail'    => get_the_post_thumbnail( $product_id, 'large' ),
+		'thumbnail'    => get_the_post_thumbnail( $product_id, 'large', array( 'sizes' => '(max-width: 480px) 80vw, 500px' ) ),
 		'title'        => get_the_title( $product_id ),
 		'badge'        => isset( $slot['badge'] ) ? $slot['badge'] : '',
 		'kicker'       => isset( $slot['kicker'] ) ? $slot['kicker'] : '',

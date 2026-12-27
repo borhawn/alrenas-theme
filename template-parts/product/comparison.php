@@ -30,11 +30,11 @@ $other_image = (int) get_option( 'alrenas_compare_image_' . $product->get_slug()
 					<tr>
 						<td></td>
 						<th scope="col" class="is-own">
-							<span class="compare-photo"><?php echo $product->get_image( 'medium_large' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WooCommerce image markup. ?></span>
+							<span class="compare-photo"><?php echo $product->get_image( 'medium_large', array( 'sizes' => '(max-width: 640px) 140px, 220px' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WooCommerce image markup. ?></span>
 							<?php echo esc_html( $product->get_name() ); ?>
 						</th>
 						<th scope="col">
-							<span class="compare-photo<?php echo $other_image ? '' : ' is-empty'; ?>"><?php echo $other_image ? wp_get_attachment_image( $other_image, 'medium_large' ) : ''; ?></span>
+							<span class="compare-photo<?php echo $other_image ? '' : ' is-empty'; ?>"><?php echo $other_image ? wp_get_attachment_image( $other_image, 'medium_large', false, array( 'sizes' => '(max-width: 640px) 140px, 220px' ) ) : ''; ?></span>
 							<?php echo esc_html( $comparison['competitor'] ); ?>
 						</th>
 					</tr>

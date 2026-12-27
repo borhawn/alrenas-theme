@@ -42,7 +42,7 @@ function alrenas_comparisons() {
 			'lead'       => 'Where the DYN gives your clinic more.',
 			'competitor' => 'Biodex Balance System SD',
 			'rows'       => array(
-				array( 'Dynamic platform tilt adjustment', '1° to 15° in precise 1° steps', 'Up to 20°, with 12 preset dynamic stability levels', 'Set the exact tilt each patient needs.' ),
+				array( 'Dynamic platform tilt adjustment', '1° to 15° in precise 1° steps', '12 preset dynamic stability levels', 'Set the exact tilt each patient needs.' ),
 				array( 'Platform resistance adjustment', '50 pneumatic resistance levels, set independently', 'Spring-based, without independent resistance adjustment', 'Change the resistance without changing the tilt.' ),
 				array( 'Personalized games and exercises', 'Set automatically from each patient’s assessment', '–', 'Games and exercises adjust to each patient’s balance results and abilities.' ),
 				array( 'Interactive games and cognitive training', 'Tennis, 3D maze, plane, cognitive memory, cognitive target, therapeutic exercises and more', 'Limited', 'New games and exercises added free of charge.' ),

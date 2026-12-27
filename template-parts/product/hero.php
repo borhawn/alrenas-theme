@@ -58,9 +58,10 @@ $secondary_lead  = implode( ' ', $secondary_words );
 
 $image_id  = $product->get_image_id();
 $image_url = $image_id ? wp_get_attachment_image_url( $image_id, 'large' ) : wc_placeholder_img_src( 'large' );
+$callouts  = $image_id ? alrenas_hero_callouts( $product ) : array();
 $quote_modal_image = $image_id ? wp_get_attachment_image_url( $image_id, 'thumbnail' ) : wc_placeholder_img_src( 'thumbnail' );
 ?>
-<section class="product-hero">
+<section class="product-hero<?php echo $callouts ? ' product-hero--callouts' : ''; ?>">
 	<div class="container product-hero-grid">
 		<div class="product-hero-copy">
 			<?php get_template_part( 'template-parts/global/breadcrumbs', null, array(
@@ -85,14 +86,20 @@ $quote_modal_image = $image_id ? wp_get_attachment_image_url( $image_id, 'thumbn
 		</div>
 
 		<div class="product-hero-media">
-			<div class="product-hero-visual has-sway">
-				<?php echo alrenas_signature( 'sig-platform' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?>
+			<div class="product-hero-visual<?php echo $callouts ? '' : ' has-sway'; ?>">
+				<?php echo $callouts ? alrenas_hero_shadow( $product ) : alrenas_signature( 'sig-platform' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?>
 				<?php if ( $image_id ) : ?>
-					<?php echo wp_get_attachment_image( $image_id, 'large', false, array( 'alt' => $title, 'fetchpriority' => 'high', 'loading' => 'eager' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image() is self-escaping. ?>
+					<?php echo wp_get_attachment_image( $image_id, 'large', false, array( 'alt' => $title, 'fetchpriority' => 'high', 'loading' => 'eager', 'sizes' => '(max-width: 480px) 92vw, (max-width: 1024px) 500px, 600px' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image() is self-escaping. ?>
 				<?php else : ?>
 					<img src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr( $title ); ?>">
 				<?php endif; ?>
-				<?php if ( $badge_title || $stat_value ) : ?>
+				<?php if ( $callouts ) : ?>
+					<ul class="hero-callouts">
+						<?php foreach ( $callouts as $i => $callout ) : ?>
+							<li style="--x:<?php echo esc_attr( $callout['x'] ); ?>;--y:<?php echo esc_attr( $callout['y'] ); ?>;--i:<?php echo esc_attr( $i ); ?>"><?php if ( isset( $callout['from'] ) ) : ?><i style="--from:<?php echo esc_attr( $callout['from'] ); ?>" aria-hidden="true"></i><?php endif; ?><span><strong><?php echo esc_html( $callout['value'] ); ?></strong> <?php echo esc_html( $callout['label'] ); ?></span></li>
+						<?php endforeach; ?>
+					</ul>
+				<?php elseif ( $badge_title || $stat_value ) : ?>
 					<?php // One glass tag at a time, like the homepage hero: brand.js turns them every four seconds. ?>
 					<div class="product-hero-tags" data-hero-tags>
 						<?php if ( $badge_title ) : ?>

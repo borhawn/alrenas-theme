@@ -32,7 +32,7 @@ foreach ( $slots as $slot ) {
 
 	$related[] = array(
 		'permalink'   => get_permalink( $slot_id ),
-		'thumbnail'   => get_the_post_thumbnail( $slot_id, 'medium' ),
+		'thumbnail'   => get_the_post_thumbnail( $slot_id, 'medium', array( 'sizes' => '210px' ) ),
 		'title'       => get_the_title( $slot_id ),
 		'kicker'      => isset( $slot['kicker'] ) ? $slot['kicker'] : '',
 		'description' => isset( $slot['description'] ) ? $slot['description'] : '',
