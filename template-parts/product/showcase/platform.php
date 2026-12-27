@@ -26,15 +26,15 @@ wp_enqueue_script( 'alrenas-platform-demo' );
 			<div class="show-platform-photo"><div class="platform-scene">
 				<?php echo alrenas_showcase_photo( $section['photo'], '(max-width: 860px) 130vw, 1100px' ); ?>
 				<canvas data-demo-canvas data-art="<?php echo esc_url( $plate ); ?>" aria-hidden="true"></canvas>
-			</div></div>
+			</div><span class="platform-lock" aria-hidden="true"><?php echo alrenas_icon( 'lock' ); ?><?php esc_html_e( 'Locked', 'alrenas' ); ?></span></div>
 			<div class="platform-demo">
 				<div><h3><?php echo esc_html( $section['try'] ); ?></h3><p><?php echo esc_html( $section['hint'] ); ?></p></div>
 				<div class="platform-pad" data-demo-pad>
 					<img src="<?php echo esc_url( $plate ); ?>" alt="" width="1600" height="1600" loading="lazy" draggable="false">
 					<button type="button" data-demo-dot aria-label="<?php echo esc_attr( $section['dot'] ); ?>"></button>
 				</div>
-				<label><span><strong><?php echo esc_html( $section['tilt'][0] ); ?></strong><output data-demo-tilt-out>12°</output></span><input type="range" min="0" max="15" value="12" data-demo-tilt data-locked="<?php esc_attr_e( 'Locked', 'alrenas' ); ?>"><small><?php echo esc_html( $section['tilt'][1] ); ?></small></label>
-				<label><span><strong><?php echo esc_html( $section['resist'][0] ); ?></strong><output data-demo-resist-out>10 / 50</output></span><input type="range" min="1" max="50" value="10" data-demo-resist><small><?php echo esc_html( $section['resist'][1] ); ?></small></label>
+				<label><span><strong><?php echo esc_html( $section['tilt'] ); ?></strong><output data-demo-tilt-out>12°</output></span><span class="platform-slider"><i><?php echo alrenas_icon( 'lock' ); ?></i><input type="range" min="0" max="15" value="12" data-demo-tilt data-locked="<?php esc_attr_e( 'Locked', 'alrenas' ); ?>"></span></label>
+				<label><span><strong><?php echo esc_html( $section['resist'] ); ?></strong><output data-demo-resist-out>10 / 50</output></span><span class="platform-slider"><i></i><input type="range" min="1" max="50" value="10" data-demo-resist></span></label>
 			</div>
 		</div>
 		<div class="show-details reveal">

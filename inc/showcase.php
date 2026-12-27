@@ -131,8 +131,8 @@ function alrenas_showcase( $product ) {
 				'try'     => __( 'Try it yourself', 'alrenas' ),
 				'hint'    => __( 'Drag the dot to shift the patient’s weight.', 'alrenas' ),
 				'dot'     => __( 'Patient’s weight. Move it with the arrow keys.', 'alrenas' ),
-				'tilt'    => array( __( 'Tilt', 'alrenas' ), __( 'How far the platform can move, in any direction', 'alrenas' ) ),
-				'resist'  => array( __( 'Resistance', 'alrenas' ), __( 'How firmly the pneumatic system holds it', 'alrenas' ) ),
+				'tilt'    => __( 'Tilt', 'alrenas' ),
+				'resist'  => __( 'Pneumatic resistance', 'alrenas' ),
 				'items'   => array(
 					array( 'title' => __( 'Side bars to hold', 'alrenas' ), 'text' => __( 'Support on both sides at every level.', 'alrenas' ), 'photo' => $dir . 'side-bars.webp', 'focus' => '56% 50%' ),
 					array( 'title' => __( 'Foam pad', 'alrenas' ), 'text' => __( 'A soft surface for harder tests and exercises.', 'alrenas' ), 'photo' => $dir . 'foam-pad.webp', 'focus' => '46% 50%' ),

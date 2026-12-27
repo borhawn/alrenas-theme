@@ -80,6 +80,10 @@
     tiltOut.textContent = text;
     resistOut.textContent = `${resist.value} / 50`;
     tilt.setAttribute('aria-valuetext', text);
+    demo.classList.toggle('is-locked', !Number(tilt.value));
+    [tilt, resist].forEach(range => {
+      range.parentElement.style.setProperty('--at', (range.value - range.min) / (range.max - range.min));
+    });
     wake();
   };
   tilt.addEventListener('input', update);
