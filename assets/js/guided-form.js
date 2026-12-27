@@ -227,6 +227,12 @@
         });
     });
 
+    // "Ask about a research loan" links here with ?request=loan: tick the matching answers.
+    if (!isProduct && new URLSearchParams(window.location.search).get('request') === 'loan') {
+      form.querySelectorAll('input[name="lead[role]"][value="research"], input[name="lead[want][]"][value="loan"]')
+        .forEach(input => { input.checked = true; });
+    }
+
     syncCompany();
     show(0);
   });
