@@ -144,13 +144,14 @@ function alrenas_showcase( $product ) {
 				'heading'   => __( 'Balance tests and what they measure', 'alrenas' ),
 				'lead'      => __( 'See exactly where balance breaks down, on a fixed or a moving platform. Set protocols keep every result comparable.', 'alrenas' ),
 				'items'     => array(
-					array( 'title' => __( 'Postural stability', 'alrenas' ), 'icon' => 'rings', 'text' => __( 'How steadily the patient stands.', 'alrenas' ), 'measure' => __( 'Stability index', 'alrenas' ), 'clip' => $dir . 'postural-stability-test.mp4' ),
+					// Best known and most used in clinics first.
+					array( 'title' => __( 'mCTSIB', 'alrenas' ), 'icon' => 'eye', 'text' => __( 'How much they rely on vision, body sense and the inner ear.', 'alrenas' ), 'measure' => __( 'Sway index per condition', 'alrenas' ), 'clip' => $dir . 'mctsib-test.mp4' ),
 					array( 'title' => __( 'Limits of Stability', 'alrenas' ), 'icon' => 'spokes', 'text' => __( 'How far they can safely lean without stepping. The result sets their games and exercises automatically.', 'alrenas' ), 'measure' => __( 'Reach in 8 directions', 'alrenas' ), 'clip' => $dir . 'limits-of-stability-patient.mp4' ),
 					array( 'title' => __( 'Fall risk', 'alrenas' ), 'icon' => 'falling', 'text' => __( 'Eyes open, then closed, compared with published normative data.', 'alrenas' ), 'measure' => __( 'Sway velocity (cm/s)', 'alrenas' ), 'clip' => $dir . 'fall-risk-test.mp4' ),
-					array( 'title' => __( 'Motor control', 'alrenas' ), 'icon' => 'dot-ring', 'text' => __( 'How fast and how accurately they react to a moving target.', 'alrenas' ), 'measure' => __( 'Reaction speed and accuracy', 'alrenas' ), 'clip' => $dir . 'motor-control-test.webm' ),
-					array( 'title' => __( 'mCTSIB', 'alrenas' ), 'icon' => 'eye', 'text' => __( 'How much they rely on vision, body sense and the inner ear.', 'alrenas' ), 'measure' => __( 'Sway index per condition', 'alrenas' ), 'clip' => $dir . 'mctsib-test.mp4' ),
 					array( 'title' => __( 'BESS', 'alrenas' ), 'icon' => 'one-leg', 'text' => __( 'Double-leg, single-leg and tandem stance, on firm ground and foam.', 'alrenas' ), 'measure' => __( 'Sway index per stance', 'alrenas' ), 'clip' => $dir . 'bess-test.mp4' ),
+					array( 'title' => __( 'Postural stability', 'alrenas' ), 'icon' => 'rings', 'text' => __( 'How steadily the patient stands.', 'alrenas' ), 'measure' => __( 'Stability index', 'alrenas' ), 'clip' => $dir . 'postural-stability-test.mp4' ),
 					array( 'title' => __( 'Bilateral comparison', 'alrenas' ), 'icon' => 'left-right', 'text' => __( 'Left leg against right leg, to reveal hidden side differences.', 'alrenas' ), 'measure' => __( 'Sway index per side', 'alrenas' ), 'clip' => $dir . 'bilateral-comparison-test.mp4' ),
+					array( 'title' => __( 'Motor control', 'alrenas' ), 'icon' => 'dot-ring', 'text' => __( 'How fast and how accurately they react to a moving target.', 'alrenas' ), 'measure' => __( 'Reaction speed and accuracy', 'alrenas' ), 'clip' => $dir . 'motor-control-test.webm' ),
 				),
 			),
 			'records'  => array(
