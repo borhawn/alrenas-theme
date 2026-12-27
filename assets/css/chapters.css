@@ -1,4 +1,4 @@
-/* Test layout of the DYN page (inc/chapters.php). Phone first; desktop widens the same order. */
+/* Product page in chapters (inc/chapters.php). Phone first; desktop widens the same order. */
 .has-chapters .site-header { position: relative; }
 .chap-bar { position: sticky; top: 0; z-index: 50; background: var(--surface); }
 .chap-bar .container { display: flex; align-items: center; gap: 12px; min-height: 56px; }
@@ -20,12 +20,21 @@
 .chap-head p strong { color: var(--ink-900); }
 .chap-sub { margin: 48px 0 16px !important; font-size: 24px !important; }
 
-/* Overview: four tiles, one per chapter */
+/* Overview: the three things a clinic does with the device, in order */
 .chap-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .chap-tile { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius); background: var(--surface); color: var(--ink-600); font-size: 16px; line-height: 1.35; }
 .chap-tile span { flex: 1; padding: 16px 16px 12px; }
 .chap-tile strong { display: block; margin-bottom: 4px; color: var(--ink-900); font: 700 22px/1.2 Manrope, sans-serif; }
 .chap .chap-tile img { height: auto; aspect-ratio: 1; }
+.chap-tile:first-child { grid-column: 1 / -1; }
+.chap .chap-tile:first-child img { aspect-ratio: 16 / 9; object-position: 50% 40%; }
+.chap-note { margin: 32px 0 0; color: var(--ink-700); font-size: 16px; line-height: 1.5; }
+.chap-note a { color: var(--blue-700); font-weight: 700; }
+@media (min-width: 641px) {
+	.chap-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.chap-tile:first-child { grid-column: auto; }
+	.chap .chap-tile img, .chap .chap-tile:first-child img { aspect-ratio: 1; }
+}
 
 /* Who it's for */
 .chap-role-tabs { display: flex; gap: 4px; margin-bottom: 16px; padding: 4px; border-radius: var(--radius); background: var(--canvas); }
@@ -124,7 +133,8 @@
 	.chap-head h2 { font-size: var(--fs-title); }
 	.chap-head p { margin: 0; }
 	.chap-head:not(:has(p)) { grid-template-columns: minmax(0, 760px); }
-	.chap-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+	.chap-tiles { gap: 24px; }
+	.chap .chap-tile img, .chap .chap-tile:first-child img { aspect-ratio: 5 / 4; }
 	.chap-tile span { padding: 24px 24px 16px; }
 	.chap-role-tabs { display: inline-flex; border-radius: var(--radius-pill); margin-bottom: 24px; }
 	.chap-role-tabs button { padding: 4px 24px; border-radius: var(--radius-pill); font-size: 16px; }

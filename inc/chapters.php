@@ -1,10 +1,11 @@
 <?php
 /**
- * Test layout for the Al Balance DYN page: a few chapters in the order buyers decide.
+ * Product pages in chapters: a few topics in the order buyers decide, with a bar that shows
+ * where you are. Used by the Al Balance DYN.
  *
- * Seen only at /product/al-balance-dyn-new/ and only on a local site. The real page is
- * untouched. To drop the test, delete this file, its require in functions.php, the branch in
- * single-product.php, template-parts/product/chapters.php, chapters.css and chapters.js.
+ * On a local site the former layout stays viewable at /product/al-balance-dyn-old/. To drop it,
+ * remove the request filter below, the showcase branch in single-product.php and the parts in
+ * template-parts/product/showcase/ that chapters.php doesn't load (all but platform.php).
  *
  * @package Alrenas
  */
@@ -13,28 +14,34 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const ALRENAS_CHAPTERS_TEST = array( 'al-balance-dyn-new' => 'al-balance-dyn' );
+const ALRENAS_CHAPTERS = array( 'al-balance-dyn' );
 
-/** Whether this request shows the test layout. */
+/** Whether this request shows the former layout. */
+function alrenas_is_old_layout() {
+	return ! empty( $GLOBALS['alrenas_old_layout'] );
+}
+
+/** Whether this request shows a product in chapters. */
 function alrenas_is_chapters() {
-	return ! empty( $GLOBALS['alrenas_chapters'] );
+	return ! alrenas_is_old_layout() && is_singular( 'product' ) && in_array( get_post_field( 'post_name', get_queried_object_id() ), ALRENAS_CHAPTERS, true );
 }
 
 add_filter(
 	'request',
 	function ( $vars ) {
 		$slug = $vars['product'] ?? '';
-		if ( 'local' === wp_get_environment_type() && isset( ALRENAS_CHAPTERS_TEST[ $slug ] ) ) {
-			$GLOBALS['alrenas_chapters'] = true;
-			$vars['product']             = ALRENAS_CHAPTERS_TEST[ $slug ];
-			$vars['name']                = ALRENAS_CHAPTERS_TEST[ $slug ];
+		$base = preg_replace( '/-old$/', '', $slug );
+		if ( $base !== $slug && 'local' === wp_get_environment_type() && in_array( $base, ALRENAS_CHAPTERS, true ) ) {
+			$GLOBALS['alrenas_old_layout'] = true;
+			$vars['product']               = $base;
+			$vars['name']                  = $base;
 		}
 		return $vars;
 	}
 );
 
-add_filter( 'redirect_canonical', fn( $url ) => alrenas_is_chapters() ? false : $url );
-add_filter( 'rank_math/frontend/robots', fn( $robots ) => alrenas_is_chapters() ? array( 'index' => 'noindex', 'follow' => 'nofollow' ) : $robots );
+add_filter( 'redirect_canonical', fn( $url ) => alrenas_is_old_layout() ? false : $url );
+add_filter( 'rank_math/frontend/robots', fn( $robots ) => alrenas_is_old_layout() ? array( 'index' => 'noindex', 'follow' => 'nofollow' ) : $robots );
 add_filter( 'body_class', fn( $classes ) => alrenas_is_chapters() ? array_merge( $classes, array( 'has-chapters' ) ) : $classes );
 
 add_action(
@@ -68,7 +75,6 @@ function alrenas_chapters_content() {
 				array( 'to' => 'test', 'title' => __( 'Test', 'alrenas' ), 'text' => __( 'Find where balance breaks down', 'alrenas' ), 'photo' => $dir . 'limits-of-stability-patient-poster.webp' ),
 				array( 'to' => 'train', 'title' => __( 'Train', 'alrenas' ), 'text' => __( 'Exercises that play like games', 'alrenas' ), 'photo' => $dir . 'plane-game-patient-poster.webp' ),
 				array( 'to' => 'track', 'title' => __( 'Track', 'alrenas' ), 'text' => __( 'Progress and reports per patient', 'alrenas' ), 'photo' => $dir . 'postural-stability-results-screen.webp' ),
-				array( 'to' => 'platform', 'title' => __( 'Platform', 'alrenas' ), 'text' => __( 'Fixed or tilting, for every level', 'alrenas' ), 'photo' => $dir . 'platform-close-up.webp' ),
 			),
 		),
 		'who'      => array(

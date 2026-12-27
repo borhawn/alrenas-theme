@@ -1,4 +1,4 @@
-/* Test layout of the DYN page: the bar shows which chapter is on screen. */
+/* Product page in chapters: the bar shows which chapter is on screen. */
 (() => {
   const bar = document.querySelector('[data-chapters]');
   if (!bar) return;

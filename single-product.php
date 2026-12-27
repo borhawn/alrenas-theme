@@ -22,7 +22,7 @@ get_header();
 		$is_showcase = (bool) alrenas_showcase( $GLOBALS['product'] );
 
 		if ( $is_showcase && alrenas_is_chapters() ) :
-			// Local test layout, see inc/chapters.php.
+			// A few topics in the order buyers decide, see inc/chapters.php.
 			get_template_part( 'template-parts/product/hero' );
 			get_template_part( 'template-parts/product/chapters' );
 		elseif ( $is_showcase ) :

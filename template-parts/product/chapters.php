@@ -1,6 +1,6 @@
 <?php
 /**
- * Test layout of the DYN page in chapters. Copy: inc/chapters.php. Facts and media: inc/showcase.php.
+ * Product page in chapters. Copy: inc/chapters.php. Facts and media: inc/showcase.php.
  *
  * @package Alrenas
  */
@@ -88,6 +88,7 @@ foreach ( $show['touch']['items'] as $item ) {
 				<article><div class="chap-photo" style="--focus:<?php echo esc_attr( $item['focus'] ); ?>"><?php echo alrenas_showcase_photo( $item['photo'], '(max-width: 860px) 110vw, 420px', $item['alt'] ); ?></div><h4><?php echo esc_html( $item['title'] ); ?></h4><p><?php echo esc_html( $item['text'] ); ?></p></article>
 			<?php endforeach; ?>
 		</div>
+		<p class="chap-note reveal"><?php echo esc_html( $show['people']['note'] ); ?> <a href="<?php echo esc_url( home_url( '/contact/?request=loan#inquiry' ) ); ?>"><?php echo esc_html( $show['people']['link'] ); ?></a></p>
 	</div>
 </section>
 
