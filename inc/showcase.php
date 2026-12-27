@@ -104,12 +104,12 @@ function alrenas_showcase( $product ) {
 				),
 			),
 			'touch'    => array(
-				'heading' => __( 'Touchscreen games for memory and focus', 'alrenas' ),
-				'lead'    => __( 'The patient plays on the 24″ touchscreen while standing on the platform. Balance is measured the whole time.', 'alrenas' ),
-				'patient' => $dir . 'touchscreen-patient.mp4',
+				'heading' => __( 'Touchscreen games for dual-task balance', 'alrenas' ),
+				'lead'    => __( 'The patient focuses on a second task on the 24″ touchscreen. The platform measures how well they keep their balance.', 'alrenas' ),
+				'patient' => $dir . 'touchscreen-second-task.mp4',
 				'items'   => array(
-					array( 'title' => __( 'Memory cards', 'alrenas' ), 'text' => __( 'Turn over the cards and find the pairs.', 'alrenas' ), 'clip' => $dir . 'cognitive-memory-game.mp4' ),
-					array( 'title' => __( 'Target tap', 'alrenas' ), 'text' => __( 'Hit each target as it appears.', 'alrenas' ), 'clip' => $dir . 'cognitive-target-game.mp4' ),
+					array( 'title' => __( 'Matching cards', 'alrenas' ), 'text' => __( 'Find the pairs while staying balanced.', 'alrenas' ), 'clip' => $dir . 'cognitive-memory-game.mp4' ),
+					array( 'title' => __( 'Target tap', 'alrenas' ), 'text' => __( 'Hit each target while staying balanced.', 'alrenas' ), 'clip' => $dir . 'cognitive-target-game.mp4' ),
 				),
 			),
 			'people'   => array(
@@ -119,7 +119,7 @@ function alrenas_showcase( $product ) {
 					array( 'title' => __( 'Athletes', 'alrenas' ), 'text' => __( 'Compare left and right leg, then train on a moving surface before returning to sport.', 'alrenas' ), 'photo' => '2024/09/lunges.webp', 'alt' => __( 'Two athletes doing lunges in a gym', 'alrenas' ), 'focus' => '40% 40%' ),
 					array( 'title' => __( 'Injury and surgery recovery', 'alrenas' ), 'text' => __( 'Start on a fixed platform and add movement as the knee, ankle or hip gets stronger.', 'alrenas' ), 'photo' => '2024/09/equipment.webp', 'alt' => __( 'Man with a taped knee using a walker in a gym', 'alrenas' ), 'focus' => '32% 50%' ),
 					array( 'title' => __( 'Older adults', 'alrenas' ), 'text' => __( 'Check fall risk, then practice balance between two side bars.', 'alrenas' ), 'photo' => '2024/11/Elderly-People-Balance-Importance.webp', 'alt' => __( 'Older man balancing with his arms out in a park', 'alrenas' ), 'focus' => '50% 30%' ),
-					array( 'title' => __( 'Neurological patients', 'alrenas' ), 'text' => __( 'Balance and memory practice together, for stroke, Parkinson’s and MS programs.', 'alrenas' ), 'photo' => '2026/12/older-patient-with-clinician.webp', 'alt' => __( 'Older patient talking with a clinician', 'alrenas' ), 'focus' => '22% 50%' ),
+					array( 'title' => __( 'Neurological patients', 'alrenas' ), 'text' => __( 'Balance during a second task, for stroke, Parkinson’s and MS programs.', 'alrenas' ), 'photo' => '2026/12/older-patient-with-clinician.webp', 'alt' => __( 'Older patient talking with a clinician', 'alrenas' ), 'focus' => '22% 50%' ),
 				),
 				'note'    => __( 'Running a balance study? We lend devices to research teams free of charge.', 'alrenas' ),
 				'link'    => __( 'Ask about a research loan', 'alrenas' ),
