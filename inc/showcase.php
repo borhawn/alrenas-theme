@@ -90,7 +90,7 @@ function alrenas_showcase( $product ) {
 		'al-balance-dyn' => array(
 			'games'    => array(
 				'heading' => __( 'Balance training that plays like a game', 'alrenas' ),
-				'lead'    => __( 'Patients steer with their body weight. They follow the game, and the platform measures their balance.', 'alrenas' ),
+				'lead'    => __( 'Patients steer with their body weight and see every move on screen instantly. The platform measures their balance as they play.', 'alrenas' ),
 				'items'   => array(
 					array( 'title' => __( 'Plane', 'alrenas' ), 'text' => __( 'Lean to fly through the rings.', 'alrenas' ), 'clip' => $dir . 'plane-game.webm', 'patient' => $dir . 'plane-game-patient.mp4' ),
 					array( 'title' => __( '3D maze', 'alrenas' ), 'text' => __( 'Shift weight to roll the ball to the exit.', 'alrenas' ), 'clip' => $dir . '3d-maze-game.webm', 'patient' => $dir . 'maze-game-patient.mp4' ),
@@ -98,8 +98,8 @@ function alrenas_showcase( $product ) {
 				),
 				'facts'   => array(
 					array( 'gamepad', __( 'Fun for the patient', 'alrenas' ), __( 'A score to beat instead of repetitions to count.', 'alrenas' ) ),
-					array( 'tuning-2', __( 'Set by the therapist', 'alrenas' ), __( 'Tilt and resistance match each patient.', 'alrenas' ) ),
-					array( 'graph-up', __( 'Measured every time', 'alrenas' ), __( 'Each game is saved to the patient’s record.', 'alrenas' ) ),
+					array( 'tuning-2', __( 'Set from test results', 'alrenas' ), __( 'Results set each patient’s games and exercises automatically.', 'alrenas' ) ),
+					array( 'graph-up', __( 'Measured every time', 'alrenas' ), __( 'Four load cells track each weight shift, and every game is saved.', 'alrenas' ) ),
 				),
 			),
 			'touch'    => array(
@@ -141,15 +141,15 @@ function alrenas_showcase( $product ) {
 			),
 			'tests'    => array(
 				'heading'   => __( 'Balance tests and what they measure', 'alrenas' ),
-				'lead'      => __( 'Run them on a fixed or a moving platform. Pick a test to see it on screen.', 'alrenas' ),
+				'lead'      => __( 'See exactly where balance breaks down, on a fixed or a moving platform. Set protocols keep every result comparable.', 'alrenas' ),
 				'items'     => array(
 					array( 'title' => __( 'Postural stability', 'alrenas' ), 'text' => __( 'How steadily the patient stands.', 'alrenas' ), 'measure' => __( 'Stability index', 'alrenas' ), 'clip' => $dir . 'postural-stability-test.mp4' ),
-					array( 'title' => __( 'Limits of Stability', 'alrenas' ), 'text' => __( 'How far they can lean without stepping. The result sets their games and exercises.', 'alrenas' ), 'measure' => __( 'Reach in 8 directions', 'alrenas' ), 'clip' => $dir . 'limits-of-stability-patient.mp4' ),
+					array( 'title' => __( 'Limits of Stability', 'alrenas' ), 'text' => __( 'How far they can safely lean without stepping. The result sets their games and exercises automatically.', 'alrenas' ), 'measure' => __( 'Reach in 8 directions', 'alrenas' ), 'clip' => $dir . 'limits-of-stability-patient.mp4' ),
 					array( 'title' => __( 'Fall risk', 'alrenas' ), 'text' => __( 'Eyes open, then closed, compared with published normative data.', 'alrenas' ), 'measure' => __( 'Sway velocity (cm/s)', 'alrenas' ), 'clip' => $dir . 'fall-risk-test.mp4' ),
-					array( 'title' => __( 'Motor control', 'alrenas' ), 'text' => __( 'How well they shift weight to a target and back.', 'alrenas' ), 'measure' => __( 'Weight shift to each target', 'alrenas' ), 'clip' => $dir . 'motor-control-test.webm' ),
+					array( 'title' => __( 'Motor control', 'alrenas' ), 'text' => __( 'How fast and how accurately they react to a moving target.', 'alrenas' ), 'measure' => __( 'Reaction speed and accuracy', 'alrenas' ), 'clip' => $dir . 'motor-control-test.webm' ),
 					array( 'title' => __( 'mCTSIB', 'alrenas' ), 'text' => __( 'How much they rely on vision, body sense and the inner ear.', 'alrenas' ), 'measure' => __( 'Sway index per condition', 'alrenas' ), 'clip' => $dir . 'mctsib-test.mp4' ),
 					array( 'title' => __( 'BESS', 'alrenas' ), 'text' => __( 'Double-leg, single-leg and tandem stance, on firm ground and foam.', 'alrenas' ), 'measure' => __( 'Sway index per stance', 'alrenas' ), 'clip' => $dir . 'bess-test.mp4' ),
-					array( 'title' => __( 'Bilateral comparison', 'alrenas' ), 'text' => __( 'Left leg against right leg.', 'alrenas' ), 'measure' => __( 'Sway index per side', 'alrenas' ), 'clip' => $dir . 'bilateral-comparison-test.mp4' ),
+					array( 'title' => __( 'Bilateral comparison', 'alrenas' ), 'text' => __( 'Left leg against right leg, to reveal hidden side differences.', 'alrenas' ), 'measure' => __( 'Sway index per side', 'alrenas' ), 'clip' => $dir . 'bilateral-comparison-test.mp4' ),
 				),
 				'exercises' => array(
 					'heading' => __( 'Then train what the test shows', 'alrenas' ),
@@ -158,6 +158,8 @@ function alrenas_showcase( $product ) {
 						array( 'title' => __( 'Weight bearing', 'alrenas' ), 'clip' => $dir . 'weight-bearing-training.webm' ),
 						array( 'title' => __( 'Maze control', 'alrenas' ), 'clip' => $dir . 'maze-control-training.webm' ),
 						array( 'title' => __( 'Random control', 'alrenas' ), 'clip' => $dir . 'random-control-training.mp4' ),
+						array( 'title' => __( 'Postural stability', 'alrenas' ), 'clip' => $dir . 'postural-stability-training.mp4' ),
+						array( 'title' => __( 'Motor control', 'alrenas' ), 'clip' => $dir . 'motor-control-training.mp4' ),
 					),
 				),
 			),
@@ -169,6 +171,7 @@ function alrenas_showcase( $product ) {
 					array( 'pulse-2', __( 'Results after each session', 'alrenas' ), __( 'Ready to go through with the patient.', 'alrenas' ) ),
 					array( 'graph-up', __( 'Comparison over time', 'alrenas' ), __( 'Put two or more results side by side.', 'alrenas' ) ),
 					array( 'download-minimalistic', __( 'PDF and Excel export', 'alrenas' ), __( 'Detailed, per patient, for the file or for research.', 'alrenas' ) ),
+					array( 'global', __( 'Your language and units', 'alrenas' ), __( 'English, German, Spanish, Malay or Turkish. Metric or imperial.', 'alrenas' ) ),
 				),
 				// The first screen is shown large.
 				'screens' => array(
