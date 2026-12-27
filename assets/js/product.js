@@ -366,7 +366,8 @@ document.querySelectorAll('[data-software-autoplay]').forEach(root => {
 // nothing until it first plays (preload="none"). Tab switches, the software autoplay and
 // slider drags all end in a click on a [data-tab] trigger, so one click listener keeps
 // up with every way of changing tabs. With prefers-reduced-motion nothing autoplays;
-// the clips show their poster with controls instead.
+// the clips show their poster with controls instead. A clip without the loop attribute
+// plays once, when it is itself on screen, and stays on its last frame.
 (() => {
   const clips = [...document.querySelectorAll('video[data-product-clip]')];
   if (!clips.length) return;
@@ -377,6 +378,7 @@ document.querySelectorAll('[data-software-autoplay]').forEach(root => {
   }
 
   const onScreen = new Set();
+  const stage = clip => (clip.loop ? clip.closest('section') : clip);
 
   const isCurrent = clip => {
     const panel = clip.closest('[data-panel]');
@@ -396,7 +398,7 @@ document.querySelectorAll('[data-software-autoplay]').forEach(root => {
 
   const sync = () => {
     clips.forEach(clip => {
-      const shouldPlay = !document.hidden && onScreen.has(clip.closest('section')) && isCurrent(clip);
+      const shouldPlay = !document.hidden && !clip.ended && onScreen.has(stage(clip)) && isCurrent(clip);
       if (shouldPlay && clip.paused) {
         const playing = clip.play();
         if (playing) playing.catch(() => {});
@@ -406,14 +408,17 @@ document.querySelectorAll('[data-software-autoplay]').forEach(root => {
     });
   };
 
-  const observer = new IntersectionObserver(entries => {
+  const watch = entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) onScreen.add(entry.target);
       else onScreen.delete(entry.target);
     });
     sync();
-  }, { threshold: 0.25 });
-  new Set(clips.map(clip => clip.closest('section')).filter(Boolean)).forEach(section => observer.observe(section));
+  };
+  const sections = new IntersectionObserver(watch, { threshold: 0.25 });
+  new Set(clips.filter(clip => clip.loop).map(stage).filter(Boolean)).forEach(section => sections.observe(section));
+  const once = new IntersectionObserver(watch, { threshold: 0.6 });
+  clips.filter(clip => !clip.loop).forEach(clip => once.observe(clip));
 
   // Runs after the tab handler has moved is-active and the hidden flags. Capture phase,
   // because the mobile accordion stops the click before it bubbles up to the document.
