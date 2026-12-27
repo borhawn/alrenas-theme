@@ -23,7 +23,7 @@ if ( ! $section ) {
 		<div class="show-tests-grid reveal" data-tabs>
 			<div class="show-test-list" role="tablist" aria-label="<?php esc_attr_e( 'Balance tests', 'alrenas' ); ?>">
 				<?php foreach ( $section['items'] as $i => $item ) : ?>
-					<button type="button" role="tab" id="test-tab-<?php echo esc_attr( $i ); ?>" aria-controls="test-panel-<?php echo esc_attr( $i ); ?>" aria-selected="<?php echo $i ? 'false' : 'true'; ?>" class="show-test-tab<?php echo $i ? '' : ' is-active'; ?>" data-tab="test-<?php echo esc_attr( $i ); ?>"><?php echo esc_html( $item['title'] ); ?></button>
+					<button type="button" role="tab" id="test-tab-<?php echo esc_attr( $i ); ?>" aria-controls="test-panel-<?php echo esc_attr( $i ); ?>" aria-selected="<?php echo $i ? 'false' : 'true'; ?>" class="show-test-tab<?php echo $i ? '' : ' is-active'; ?>" data-tab="test-<?php echo esc_attr( $i ); ?>"><span class="show-icon"><?php echo alrenas_icon( $item['icon'] ); ?></span><span><strong><?php echo esc_html( $item['title'] ); ?></strong><small><?php echo esc_html( $item['measure'] ); ?></small></span></button>
 				<?php endforeach; ?>
 			</div>
 			<div class="show-test-panels">
