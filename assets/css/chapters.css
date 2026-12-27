@@ -26,6 +26,7 @@
 .chap-tile span { flex: 1; padding: 16px 16px 12px; }
 .chap-tile strong { display: block; margin-bottom: 4px; color: var(--ink-900); font: 700 22px/1.2 Manrope, sans-serif; }
 .chap .chap-tile video { height: auto; aspect-ratio: 16 / 9; object-position: 50% 15%; }
+.chap .chap-tile:last-child video { object-position: left center; }
 .chap-note { margin: 32px 0 0; color: var(--ink-700); font-size: 16px; line-height: 1.5; }
 .chap-note a { color: var(--blue-700); font-weight: 700; }
 @media (min-width: 641px) {

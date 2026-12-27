@@ -71,11 +71,11 @@ function alrenas_chapters_content() {
 		),
 		'overview' => array(
 			'heading' => __( 'One device to test, train and track balance', 'alrenas' ),
-			// One story: the same patient and framing, only the screen changes.
+			// One story: the patient is tested, trains, then the therapist goes through the results.
 			'tiles'   => array(
 				array( 'to' => 'test', 'title' => __( 'Test', 'alrenas' ), 'text' => __( 'See where balance breaks down', 'alrenas' ), 'clip' => $dir . 'story-1-test.mp4' ),
 				array( 'to' => 'train', 'title' => __( 'Train', 'alrenas' ), 'text' => __( 'Play games set by the test results', 'alrenas' ), 'clip' => $dir . 'story-2-train.mp4' ),
-				array( 'to' => 'track', 'title' => __( 'Track progress', 'alrenas' ), 'text' => __( 'Compare results from session to session', 'alrenas' ), 'clip' => $dir . 'story-3-track.mp4' ),
+				array( 'to' => 'track', 'title' => __( 'Track progress', 'alrenas' ), 'text' => __( 'Compare results from session to session', 'alrenas' ), 'clip' => $dir . 'postural-stability-results.mp4' ),
 			),
 		),
 		'who'      => array(
