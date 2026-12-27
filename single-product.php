@@ -21,7 +21,11 @@ get_header();
 		the_post();
 		$is_showcase = (bool) alrenas_showcase( $GLOBALS['product'] );
 
-		if ( $is_showcase ) :
+		if ( $is_showcase && alrenas_is_chapters() ) :
+			// Local test layout, see inc/chapters.php.
+			get_template_part( 'template-parts/product/hero' );
+			get_template_part( 'template-parts/product/chapters' );
+		elseif ( $is_showcase ) :
 			// Shown, not described: play first, then who it suits, how the platform
 			// works, then test, results and training in the order a clinic does them. Reference material
 			// (specs, comparison, FAQ) follows for visitors who are already interested.
@@ -54,11 +58,13 @@ get_header();
 			get_template_part( 'template-parts/product/note-band' );
 		endif;
 
-		get_template_part( 'template-parts/product/details' );
-		get_template_part( 'template-parts/product/comparison' );
-		get_template_part( 'template-parts/product/procurement' );
-		get_template_part( 'template-parts/product/faq' );
-		get_template_part( 'template-parts/product/documentation' );
+		if ( ! alrenas_is_chapters() ) :
+			get_template_part( 'template-parts/product/details' );
+			get_template_part( 'template-parts/product/comparison' );
+			get_template_part( 'template-parts/product/procurement' );
+			get_template_part( 'template-parts/product/faq' );
+			get_template_part( 'template-parts/product/documentation' );
+		endif;
 		get_template_part( 'template-parts/product/related-products' );
 		get_template_part( 'template-parts/product/product-inquiry' );
 		get_template_part( 'template-parts/product/quote-modal' );

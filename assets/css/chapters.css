@@ -1,0 +1,165 @@
+/* Test layout of the DYN page (inc/chapters.php). Phone first; desktop widens the same order. */
+.has-chapters .site-header { position: relative; }
+.chap-bar { position: sticky; top: 0; z-index: 50; background: var(--surface); }
+.chap-bar .container { display: flex; align-items: center; gap: 12px; min-height: 56px; }
+.chap-bar strong { display: none; }
+.chap-bar .btn { flex: none; width: auto; min-height: 40px; padding: 0 16px; font-size: 15px; white-space: nowrap; }
+.chap-links { position: relative; display: flex; gap: 4px; flex: 1; min-width: 0; margin: 0 0 0 -20px; padding: 8px 0 8px 20px; overflow-x: auto; scrollbar-width: none; }
+.chap-links::-webkit-scrollbar { display: none; }
+.chap-links a { flex: none; display: grid; place-items: center; min-height: 40px; padding: 0 12px; border-radius: var(--radius-pill); color: var(--ink-700); font: 700 16px/1 Manrope, sans-serif; }
+.chap-links a.is-active { background: var(--blue-100); color: var(--blue-700); }
+
+.chap { padding: 72px 0; }
+.chap, #platform, #patients { scroll-margin-top: 56px; }
+#patients { scroll-margin-top: 80px; }
+.chap--tint { background: var(--canvas); }
+.has-chapters .show-platform { background: var(--surface); }
+.chap-head { margin-bottom: 32px; }
+.chap-head h2 { margin: 0; font-size: 34px; line-height: 1.12; text-wrap: balance; }
+.chap-head p { margin: 16px 0 0; color: var(--ink-600); font-size: 18px; line-height: 1.5; }
+.chap-head p strong { color: var(--ink-900); }
+.chap-sub { margin: 48px 0 16px !important; font-size: 24px !important; }
+
+/* Overview: four tiles, one per chapter */
+.chap-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.chap-tile { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius); background: var(--surface); color: var(--ink-600); font-size: 16px; line-height: 1.35; }
+.chap-tile span { flex: 1; padding: 16px 16px 12px; }
+.chap-tile strong { display: block; margin-bottom: 4px; color: var(--ink-900); font: 700 22px/1.2 Manrope, sans-serif; }
+.chap .chap-tile img { height: auto; aspect-ratio: 1; }
+
+/* Who it's for */
+.chap-role-tabs { display: flex; gap: 4px; margin-bottom: 16px; padding: 4px; border-radius: var(--radius); background: var(--canvas); }
+.chap-role-tabs button { flex: 1 1 auto; min-height: 48px; padding: 4px 8px; border: 0; border-radius: 20px; background: transparent; color: var(--ink-700); font: 700 15px/1.2 Manrope, sans-serif; cursor: pointer; }
+.chap-role-tabs button.is-active { background: var(--blue-700); color: #fff; }
+.chap [data-panel][hidden] { display: none; }
+.chap-role-photo { aspect-ratio: 16 / 10; border-radius: var(--radius); overflow: hidden; }
+.chap-role ul, .chap-list { margin: 0; padding: 0; list-style: none; }
+.chap-role li { margin: 0; }
+.chap-role li a { display: flex; align-items: center; gap: 16px; padding: 16px 0; color: var(--ink-600); font-size: 16px; line-height: 1.45; }
+.chap-role li span { flex: 1; }
+.chap-role li strong, .chap-list strong { display: block; color: var(--ink-900); font: 700 18px/1.3 Manrope, sans-serif; }
+.chap-arrow { flex: none; width: 10px; height: 10px; margin-right: 4px; border: solid var(--blue-700); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+
+/* A row to swipe on phones */
+.chap-swipe { display: grid; grid-auto-flow: column; grid-auto-columns: 72%; gap: 12px; margin: 0 -20px; padding: 0 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; scrollbar-width: none; }
+.chap-swipe::-webkit-scrollbar { display: none; }
+.chap-swipe > * { margin: 0; scroll-snap-align: start; }
+.chap-swipe--results { grid-auto-columns: 88%; }
+.chap-photo { aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; }
+.chap-photo img { object-position: var(--focus, 50% 50%); }
+.chap-swipe h4 { margin: 12px 0 4px; font-size: 18px; }
+.chap-swipe p, .chap-swipe figcaption { margin: 0; color: var(--ink-600); font-size: 16px; line-height: 1.45; }
+.chap-swipe figcaption { margin-top: 12px; color: var(--ink-900); font: 700 16px/1.3 Manrope, sans-serif; }
+
+/* One screen at a time */
+.chap-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.chap-pick { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px 12px 8px 8px; border: 0; border-radius: var(--radius-sm); background: var(--surface); color: var(--ink-900); font: 700 16px/1.2 Manrope, sans-serif; text-align: left; cursor: pointer; }
+.chap-pick .show-icon { flex: none; width: 40px; height: 40px; }
+.chap-pick.is-active { background: var(--blue-700); color: #fff; }
+.chap-pick.is-active .show-icon { background: var(--surface); }
+.chap-picker--test .chap-pick:last-child { grid-column: 1 / -1; }
+.chap-panels { margin-top: 12px; }
+.chap-caption { margin: 12px 0 0; color: var(--ink-600); font-size: 16px; line-height: 1.5; }
+.chap-caption strong { color: var(--ink-900); }
+.chap-caption span { display: block; margin-top: 4px; }
+.chap-patient { aspect-ratio: 1; margin-bottom: 16px; border-radius: var(--radius); overflow: hidden; }
+.chap-picker--game .chap-picks { display: flex; flex-wrap: wrap; }
+.chap-picker--game .chap-pick { min-height: 44px; padding: 8px 16px; border-radius: var(--radius-pill); background: var(--canvas); }
+.chap-picker--game .chap-pick.is-active { background: var(--blue-700); }
+
+/* Track */
+.chap-list { display: grid; gap: 16px; margin-top: 32px; }
+.chap-list li { color: var(--ink-600); font-size: 16px; line-height: 1.45; }
+
+/* Platform: the photo sticks under the chapter bar; details become a row to swipe */
+.has-chapters .product-video { padding: 0 0 72px; background: var(--surface); }
+.has-chapters .product-video .video-heading { margin-bottom: 24px; }
+
+.has-chapters .related-products { background: var(--surface); }
+.has-chapters .related-card { background: var(--canvas); }
+
+/* Everything a buyer opens only when needed */
+.chap-more { margin-top: 12px; border-radius: var(--radius); background: var(--surface); }
+#train .chap-more { margin-top: 24px; background: var(--canvas); }
+.chap-more summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 16px 20px; color: var(--ink-900); font: 700 18px/1.3 Manrope, sans-serif; cursor: pointer; list-style: none; }
+.chap-more summary::-webkit-details-marker { display: none; }
+.chap-more summary i { position: relative; flex: none; width: 16px; height: 16px; }
+.chap-more summary i::before, .chap-more summary i::after { content: ""; position: absolute; top: 7px; left: 0; width: 16px; height: 2px; border-radius: 2px; background: var(--blue-700); }
+.chap-more summary i::after { transform: rotate(90deg); }
+.chap-more[open] summary i::after { transform: none; }
+.chap-more > .chap-picker { padding: 0 16px 20px; }
+.chap-more > .section { padding: 0 0 20px; background: transparent !important; }
+.chap-more > .section > .container { width: 100%; max-width: none; padding: 0 16px; }
+.chap-more .details-grid, .chap-more .faq-grid, .chap-more .procurement-grid { display: block; }
+.chap-more :is(.details-copy, .faq-copy, .product-comparison h2) { display: none; }
+.chap-more .procurement-copy { position: static; margin-bottom: 16px; }
+.chap-more .procurement-copy h2 { display: none; }
+.chap-more .reveal { opacity: 1; transform: none; }
+.chap-more .faq-item { background: var(--canvas); }
+.chap-certificates { margin: 0 0 24px; }
+.chap-catalog { width: 100%; margin-top: 24px; background: var(--blue-200); }
+
+/* Other systems: compact rows on phones */
+@media (max-width: 640px) {
+	.has-chapters .show-details { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 62%; gap: 12px; margin: 32px -20px 0; padding: 0 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; scrollbar-width: none; }
+	.has-chapters .show-detail { display: block; scroll-snap-align: start; }
+	.has-chapters .show-detail-photo { margin-bottom: 12px; border-radius: var(--radius); }
+	.has-chapters .show-platform-photo { top: 56px; }
+	.has-chapters .related-card { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: center; min-height: 0; padding: 12px; }
+	.has-chapters .related-card-media { height: auto; min-height: 0; aspect-ratio: 1; padding: 0; margin: 0; }
+	.has-chapters .related-card-media img { width: 100%; height: 100%; object-fit: contain; }
+	.has-chapters .related-card p { display: none; }
+	.has-chapters .related-products { padding: 72px 0; }
+}
+
+@media (min-width: 861px) {
+	.chap-bar .container { min-height: 72px; gap: 24px; }
+	.chap-bar strong { display: block; color: var(--ink-900); font: 700 18px/1 Manrope, sans-serif; }
+	.chap-bar .btn { min-height: 44px; padding: 0 24px; font-size: 16px; }
+	.chap-links { justify-content: center; margin: 0; padding: 0; }
+	.chap-links a { padding: 0 16px; }
+	.chap { padding: 128px 0; }
+	.chap, #platform { scroll-margin-top: 72px; }
+	.chap-head { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; margin-bottom: 48px; }
+	.chap-head h2 { font-size: var(--fs-title); }
+	.chap-head p { margin: 0; }
+	.chap-head:not(:has(p)) { grid-template-columns: minmax(0, 760px); }
+	.chap-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+	.chap-tile span { padding: 24px 24px 16px; }
+	.chap-role-tabs { display: inline-flex; border-radius: var(--radius-pill); margin-bottom: 24px; }
+	.chap-role-tabs button { padding: 4px 24px; border-radius: var(--radius-pill); font-size: 16px; }
+	.chap-role { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+	.chap-sub { margin: 72px 0 24px !important; }
+	.chap-swipe { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; overflow: visible; }
+	.chap-picker--test, .chap-picker--exercise { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px; align-items: start; }
+	.chap-picker--test .chap-picks, .chap-picker--exercise .chap-picks { grid-template-columns: 1fr; }
+	.chap-picker--exercise .chap-pick { background: transparent; }
+	.chap-picker--exercise .chap-pick.is-active { background: var(--blue-700); }
+	.chap-panels { margin: 0; }
+	.chap-train { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px; align-items: stretch; }
+	.chap-patient { margin: 0; aspect-ratio: auto; position: relative; }
+	.chap-patient .product-clip { position: absolute; inset: 0; }
+	.chap-picker--game .chap-panels { margin-top: 16px; }
+	.chap-track { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: center; }
+	.chap-swipe--results { grid-template-columns: 1fr 1fr; }
+	.chap-swipe--results figure:first-child { grid-column: 1 / -1; }
+	.chap-list { margin: 0; gap: 24px; }
+	.chap-certificates ul { grid-template-columns: 1fr 1fr; }
+	.chap-more summary { padding: 16px 32px; min-height: 72px; }
+	.chap-more > .chap-picker, .chap-more > .section > .container { padding: 0 32px 12px; }
+	.chap-catalog { width: auto; }
+	.has-chapters .product-video { padding-bottom: 128px; }
+}
+@media (prefers-reduced-motion: reduce) { .chap-swipe { scroll-behavior: auto; } }
+/* Phones: both devices side by side, with each row's name on its own line above them */
+@media (max-width: 640px) {
+	.chap-more .compare-scroll { overflow: visible; }
+	.chap-more .compare-table { display: block; width: 100%; min-width: 0; }
+	.chap-more .compare-table :is(thead, tbody) { display: block; }
+	.chap-more .compare-table tr { display: grid; grid-template-columns: 1fr 1fr; }
+	.chap-more .compare-table tr > * { width: auto !important; min-width: 0 !important; }
+	.chap-more .compare-table thead td { display: none; }
+	.chap-more .compare-table tbody tr > :first-child { position: static; grid-column: 1 / -1; padding: 20px 0 8px; background: transparent; }
+	.chap-more .compare-table tbody td { padding: 12px; }
+	.chap-more .compare-benefit { display: none; }
+}

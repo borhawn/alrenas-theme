@@ -18,10 +18,14 @@ wp_enqueue_script( 'alrenas-platform-demo' );
 ?>
 <section class="section show show-platform" id="platform">
 	<div class="container">
+		<?php if ( ! empty( $args['chapter'] ) ) : ?>
+			<?php echo $args['chapter']; ?>
+		<?php else : ?>
 		<div class="show-heading reveal">
 			<h2><?php echo esc_html( $section['heading'] ); ?></h2>
 			<p><?php echo esc_html( $section['lead'] ); ?></p>
 		</div>
+		<?php endif; ?>
 		<div class="show-platform-grid reveal" data-platform-demo>
 			<div class="show-platform-photo"><div class="platform-scene">
 				<?php echo alrenas_showcase_photo( $section['photo'], '(max-width: 860px) 130vw, 1100px' ); ?>
