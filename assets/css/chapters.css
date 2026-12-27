@@ -21,19 +21,17 @@
 .chap-sub { margin: 48px 0 16px !important; font-size: 24px !important; }
 
 /* Overview: the three things a clinic does with the device, in order */
-.chap-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.chap-tiles { display: grid; gap: 12px; }
 .chap-tile { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius); background: var(--surface); color: var(--ink-600); font-size: 16px; line-height: 1.35; }
 .chap-tile span { flex: 1; padding: 16px 16px 12px; }
 .chap-tile strong { display: block; margin-bottom: 4px; color: var(--ink-900); font: 700 22px/1.2 Manrope, sans-serif; }
-.chap .chap-tile video { height: auto; aspect-ratio: 1; }
-.chap-tile:first-child { grid-column: 1 / -1; }
-.chap .chap-tile:first-child video { aspect-ratio: 16 / 9; object-position: 50% 40%; }
+/* The device screen sits on the left of each clip, so narrower boxes crop the right side only */
+.chap .chap-tile video { height: auto; aspect-ratio: 16 / 9; object-position: left center; }
 .chap-note { margin: 32px 0 0; color: var(--ink-700); font-size: 16px; line-height: 1.5; }
 .chap-note a { color: var(--blue-700); font-weight: 700; }
 @media (min-width: 641px) {
 	.chap-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-	.chap-tile:first-child { grid-column: auto; }
-	.chap .chap-tile video, .chap .chap-tile:first-child video { aspect-ratio: 1; }
+	.chap .chap-tile video { aspect-ratio: 4 / 3; }
 }
 
 /* Who it's for */
@@ -134,7 +132,6 @@
 	.chap-head p { margin: 0; }
 	.chap-head:not(:has(p)) { grid-template-columns: minmax(0, 760px); }
 	.chap-tiles { gap: 24px; }
-	.chap .chap-tile video, .chap .chap-tile:first-child video { aspect-ratio: 5 / 4; }
 	.chap-tile span { padding: 24px 24px 16px; }
 	.chap-role-tabs { display: inline-flex; border-radius: var(--radius-pill); margin-bottom: 24px; }
 	.chap-role-tabs button { padding: 4px 24px; border-radius: var(--radius-pill); font-size: 16px; }
