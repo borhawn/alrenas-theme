@@ -21,7 +21,7 @@ if ( ! $section ) {
 			<p><?php echo esc_html( $section['lead'] ); ?></p>
 		</div>
 		<div class="show-touch-grid reveal">
-			<div class="show-touch-photo"><?php echo alrenas_showcase_photo( $section['photo'], '(max-width: 860px) 160vw, 1000px', $section['alt'] ); ?></div>
+			<div class="show-touch-photo"><?php echo alrenas_showcase_clip( $section['patient'] ); ?></div>
 			<?php foreach ( $section['items'] as $item ) : ?>
 				<figure class="show-clip"><div class="show-screen"><?php echo alrenas_showcase_clip( $item['clip'] ); ?></div><figcaption><strong><?php echo esc_html( $item['title'] ); ?></strong><span><?php echo esc_html( $item['text'] ); ?></span></figcaption></figure>
 			<?php endforeach; ?>

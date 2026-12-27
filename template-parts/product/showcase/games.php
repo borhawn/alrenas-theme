@@ -24,7 +24,7 @@ if ( ! $section ) {
 			<?php foreach ( $section['items'] as $i => $item ) : ?>
 				<div class="show-pair" id="game-panel-<?php echo esc_attr( $i ); ?>" role="tabpanel" aria-labelledby="game-tab-<?php echo esc_attr( $i ); ?>" data-panel="game-<?php echo esc_attr( $i ); ?>"<?php echo $i ? ' hidden' : ''; ?>>
 					<div class="show-screen"><?php echo alrenas_showcase_clip( $item['clip'] ); ?></div>
-					<div class="show-pair-photo"><?php echo alrenas_showcase_photo( $item['photo'], '(max-width: 860px) 100vw, 800px' ); ?></div>
+					<div class="show-pair-photo"><?php echo alrenas_showcase_clip( $item['patient'] ); ?></div>
 				</div>
 			<?php endforeach; ?>
 		</div>

@@ -39,7 +39,7 @@ wp_enqueue_script( 'alrenas-platform-demo' );
 		</div>
 		<div class="show-details reveal">
 			<?php foreach ( $section['items'] as $item ) : ?>
-				<article class="show-detail"><div class="show-detail-photo" style="--focus:<?php echo esc_attr( $item['focus'] ); ?>"><?php echo alrenas_showcase_photo( $item['photo'], '(max-width: 640px) 100vw, 480px' ); ?></div><h3><?php echo esc_html( $item['title'] ); ?></h3><p><?php echo esc_html( $item['text'] ); ?></p></article>
+				<article class="show-detail"><div class="show-detail-photo" style="--focus:<?php echo esc_attr( $item['focus'] ?? '50% 50%' ); ?>"><?php echo isset( $item['clip'] ) ? alrenas_showcase_clip( $item['clip'] ) : alrenas_showcase_photo( $item['photo'], '(max-width: 640px) 60vw, (max-width: 1100px) 70vw, 480px' ); ?></div><h3><?php echo esc_html( $item['title'] ); ?></h3><p><?php echo esc_html( $item['text'] ); ?></p></article>
 			<?php endforeach; ?>
 		</div>
 	</div>

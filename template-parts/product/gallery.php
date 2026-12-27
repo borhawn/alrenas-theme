@@ -16,9 +16,10 @@ if ( ! $product instanceof WC_Product ) {
 // The main image is often added to the gallery too; show each picture once.
 $image_ids = array_values( array_unique( array_filter( array_map( 'intval', array_merge( array( $product->get_image_id() ), $product->get_gallery_image_ids() ) ) ) ) );
 
+// Showcase pages open with the cutout in the hero, so the gallery starts with the photos.
 $showcase = alrenas_showcase( $product );
-if ( $showcase ) {
-	$image_ids = array_values( array_unique( array_filter( array_merge( array_map( 'alrenas_media_id', $showcase['gallery'] ), array_map( 'intval', $product->get_gallery_image_ids() ) ) ) ) );
+if ( $showcase && count( $image_ids ) > 1 ) {
+	$image_ids = array_values( array_diff( $image_ids, array( (int) $product->get_image_id() ) ) );
 }
 
 if ( ! $image_ids ) {

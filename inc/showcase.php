@@ -92,9 +92,9 @@ function alrenas_showcase( $product ) {
 				'heading' => __( 'Balance training that plays like a game', 'alrenas' ),
 				'lead'    => __( 'Patients steer with their body weight. They follow the game, and the platform measures their balance.', 'alrenas' ),
 				'items'   => array(
-					array( 'title' => __( 'Plane', 'alrenas' ), 'text' => __( 'Lean to fly through the rings.', 'alrenas' ), 'clip' => $dir . 'plane-game.webm', 'photo' => $dir . 'plane-game-session.webp' ),
-					array( 'title' => __( '3D maze', 'alrenas' ), 'text' => __( 'Shift weight to roll the ball to the exit.', 'alrenas' ), 'clip' => $dir . '3d-maze-game.webm', 'photo' => $dir . 'maze-game-session.webp' ),
-					array( 'title' => __( 'Tennis', 'alrenas' ), 'text' => __( 'Move side to side to return the ball.', 'alrenas' ), 'clip' => $dir . 'tennis-game.webm', 'photo' => $dir . 'tennis-game-session.webp' ),
+					array( 'title' => __( 'Plane', 'alrenas' ), 'text' => __( 'Lean to fly through the rings.', 'alrenas' ), 'clip' => $dir . 'plane-game.webm', 'patient' => $dir . 'plane-game-patient.mp4' ),
+					array( 'title' => __( '3D maze', 'alrenas' ), 'text' => __( 'Shift weight to roll the ball to the exit.', 'alrenas' ), 'clip' => $dir . '3d-maze-game.webm', 'patient' => $dir . 'maze-game-patient.mp4' ),
+					array( 'title' => __( 'Tennis', 'alrenas' ), 'text' => __( 'Move side to side to return the ball.', 'alrenas' ), 'clip' => $dir . 'tennis-game.webm', 'patient' => $dir . 'tennis-game-patient.mp4' ),
 				),
 				'facts'   => array(
 					array( 'gamepad', __( 'Fun for the patient', 'alrenas' ), __( 'A score to beat instead of repetitions to count.', 'alrenas' ) ),
@@ -105,8 +105,7 @@ function alrenas_showcase( $product ) {
 			'touch'    => array(
 				'heading' => __( 'Touchscreen games for memory and focus', 'alrenas' ),
 				'lead'    => __( 'The patient plays on the 24″ touchscreen while standing on the platform. Balance is measured the whole time.', 'alrenas' ),
-				'photo'   => '2024/09/Yandan-2.webp',
-				'alt'     => __( 'Woman using the Al Balance touchscreen', 'alrenas' ),
+				'patient' => $dir . 'touchscreen-patient.mp4',
 				'items'   => array(
 					array( 'title' => __( 'Memory cards', 'alrenas' ), 'text' => __( 'Turn over the cards and find the pairs.', 'alrenas' ), 'clip' => $dir . 'cognitive-memory-game.mp4' ),
 					array( 'title' => __( 'Target tap', 'alrenas' ), 'text' => __( 'Hit each target as it appears.', 'alrenas' ), 'clip' => $dir . 'cognitive-target-game.mp4' ),
@@ -134,9 +133,10 @@ function alrenas_showcase( $product ) {
 				'tilt'    => __( 'Tilt', 'alrenas' ),
 				'resist'  => __( 'Pneumatic resistance', 'alrenas' ),
 				'items'   => array(
-					array( 'title' => __( 'Side bars to hold', 'alrenas' ), 'text' => __( 'Support on both sides at every level.', 'alrenas' ), 'photo' => $dir . 'side-bars.webp', 'focus' => '56% 50%' ),
-					array( 'title' => __( 'Foam pad', 'alrenas' ), 'text' => __( 'A soft surface for harder tests and exercises.', 'alrenas' ), 'photo' => $dir . 'foam-pad.webp', 'focus' => '46% 50%' ),
-					array( 'title' => __( 'One leg or two', 'alrenas' ), 'text' => __( 'Test each side on its own and compare.', 'alrenas' ), 'photo' => $dir . 'single-leg-stance.webp', 'focus' => '45% 50%' ),
+					array( 'title' => __( 'Tilts under the feet', 'alrenas' ), 'text' => __( 'Up to 15° in every direction.', 'alrenas' ), 'clip' => $dir . 'platform-tilting.mp4' ),
+					array( 'title' => __( 'One leg or two', 'alrenas' ), 'text' => __( 'Test each side on its own and compare.', 'alrenas' ), 'clip' => $dir . 'single-leg-balance.mp4' ),
+					array( 'title' => __( 'Foam pad', 'alrenas' ), 'text' => __( 'A soft surface for harder tests and exercises.', 'alrenas' ), 'clip' => $dir . 'foam-pad-stance.mp4' ),
+					array( 'title' => __( 'Side bars to hold', 'alrenas' ), 'text' => __( 'Support on both sides at every level.', 'alrenas' ), 'photo' => '2024/09/DSC_0118.webp', 'focus' => '58% 50%' ),
 				),
 			),
 			'tests'    => array(
@@ -144,7 +144,7 @@ function alrenas_showcase( $product ) {
 				'lead'      => __( 'Run them on a fixed or a moving platform. Pick a test to see it on screen.', 'alrenas' ),
 				'items'     => array(
 					array( 'title' => __( 'Postural stability', 'alrenas' ), 'text' => __( 'How steadily the patient stands.', 'alrenas' ), 'measure' => __( 'Stability index', 'alrenas' ), 'clip' => $dir . 'postural-stability-test.mp4' ),
-					array( 'title' => __( 'Limits of Stability', 'alrenas' ), 'text' => __( 'How far they can lean without stepping. The result sets their games and exercises.', 'alrenas' ), 'measure' => __( 'Reach in 8 directions', 'alrenas' ), 'clip' => '2026/12/al-balance-stabilometric-limits-of-stability-test.webm' ),
+					array( 'title' => __( 'Limits of Stability', 'alrenas' ), 'text' => __( 'How far they can lean without stepping. The result sets their games and exercises.', 'alrenas' ), 'measure' => __( 'Reach in 8 directions', 'alrenas' ), 'clip' => $dir . 'limits-of-stability-patient.mp4' ),
 					array( 'title' => __( 'Fall risk', 'alrenas' ), 'text' => __( 'Eyes open, then closed, compared with published normative data.', 'alrenas' ), 'measure' => __( 'Sway velocity (cm/s)', 'alrenas' ), 'clip' => $dir . 'fall-risk-test.mp4' ),
 					array( 'title' => __( 'Motor control', 'alrenas' ), 'text' => __( 'How well they shift weight to a target and back.', 'alrenas' ), 'measure' => __( 'Weight shift to each target', 'alrenas' ), 'clip' => $dir . 'motor-control-test.webm' ),
 					array( 'title' => __( 'mCTSIB', 'alrenas' ), 'text' => __( 'How much they rely on vision, body sense and the inner ear.', 'alrenas' ), 'measure' => __( 'Sway index per condition', 'alrenas' ), 'clip' => $dir . 'mctsib-test.mp4' ),
@@ -170,22 +170,24 @@ function alrenas_showcase( $product ) {
 					array( 'graph-up', __( 'Comparison over time', 'alrenas' ), __( 'Put two or more results side by side.', 'alrenas' ) ),
 					array( 'download-minimalistic', __( 'PDF and Excel export', 'alrenas' ), __( 'Detailed, per patient, for the file or for research.', 'alrenas' ) ),
 				),
+				// The first screen is shown large.
+				'screens' => array(
+					array( 'title' => __( 'Postural stability results', 'alrenas' ), 'clip' => $dir . 'postural-stability-results.mp4' ),
+					array( 'title' => __( 'Limits of Stability results', 'alrenas' ), 'clip' => $dir . 'limits-of-stability-results.mp4' ),
+					array( 'title' => __( 'mCTSIB results', 'alrenas' ), 'clip' => $dir . 'mctsib-results.mp4' ),
+				),
+			),
+			// Shown with the specifications. Both certificates are dated June 20, 2025.
+			'certificates' => array(
+				'heading' => __( 'Tested by an independent accredited lab', 'alrenas' ),
+				'items'   => array(
+					array( 'title' => __( 'Electrical safety', 'alrenas' ), 'text' => __( 'IEC 60601-1, passed June 2025', 'alrenas' ), 'photo' => $dir . 'electrical-safety-certificate.webp' ),
+					array( 'title' => __( 'Electromagnetic compatibility', 'alrenas' ), 'text' => __( 'IEC 60601-1-2, passed June 2025', 'alrenas' ), 'photo' => $dir . 'emc-certificate.webp' ),
+				),
 			),
 			'headings' => array(
 				'video'   => __( 'Watch it in use', 'alrenas' ),
 				'gallery' => __( 'Al Balance DYN photos', 'alrenas' ),
-			),
-			// Opens with a person on the device; the cutout from the hero is left out.
-			'gallery'  => array(
-				$dir . 'maze-game-session.webp',
-				$dir . 'platform-close-up-feet.webp',
-				$dir . 'step-on.webp',
-				$dir . 'single-leg-stance.webp',
-				$dir . 'foam-pad.webp',
-				$dir . 'side-bars.webp',
-				$dir . 'weight-bearing-session.webp',
-				$dir . 'plane-game-session.webp',
-				$dir . 'tennis-game-session.webp',
 			),
 		),
 	);

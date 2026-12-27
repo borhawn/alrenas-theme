@@ -1,6 +1,6 @@
 <?php
 /**
- * Showcase: patient profiles, session comparison and exports. The card is a drawn example, labeled as sample data. Content: inc/showcase.php.
+ * Showcase: patient profiles, session comparison and exports, with result screens filmed on the device. Content: inc/showcase.php.
  *
  * @package Alrenas
  */
@@ -25,17 +25,10 @@ if ( ! $section ) {
 				<?php endforeach; ?>
 			</ul>
 		</div>
-		<div class="record-card reveal" role="img" aria-label="<?php esc_attr_e( 'Example of a patient record: a stability index compared over six sessions, with PDF and Excel export. Sample data.', 'alrenas' ); ?>">
-			<div aria-hidden="true">
-				<div class="record-head"><span class="show-icon"><?php echo alrenas_icon( 'user-heart' ); ?></span><div><strong><?php esc_html_e( 'Patient A', 'alrenas' ); ?></strong><small><?php esc_html_e( 'Postural stability', 'alrenas' ); ?></small></div><em><?php esc_html_e( 'Sample data', 'alrenas' ); ?></em></div>
-				<div class="record-chart">
-					<?php foreach ( array( 2.4, 2.1, 2.2, 1.7, 1.5, 1.2 ) as $i => $value ) : ?>
-						<div class="record-bar<?php echo 0 === $i || 5 === $i ? ' is-compared' : ''; ?>"><b><?php echo esc_html( number_format( $value, 1 ) ); ?></b><i style="height:<?php echo esc_attr( round( $value / 2.4 * 170 ) ); ?>px;--i:<?php echo esc_attr( $i ); ?>"></i><small><?php echo esc_html( $i + 1 ); ?></small></div>
-					<?php endforeach; ?>
-				</div>
-				<p class="record-axis"><?php esc_html_e( 'Stability index by session. Lower is steadier.', 'alrenas' ); ?></p>
-				<div class="record-files"><span><?php echo alrenas_icon( 'document-text' ); ?>PDF</span><span><?php echo alrenas_icon( 'clipboard-list' ); ?>Excel</span></div>
-			</div>
+		<div class="show-results reveal">
+			<?php foreach ( $section['screens'] as $item ) : ?>
+				<figure class="show-exercise"><div class="show-screen"><?php echo alrenas_showcase_clip( $item['clip'] ); ?></div><figcaption><?php echo esc_html( $item['title'] ); ?></figcaption></figure>
+			<?php endforeach; ?>
 		</div>
 	</div>
 </section>
