@@ -82,8 +82,8 @@
 .chap-train--touch .chap-patient .product-clip { object-position: 40% 45%; }
 
 /* Track */
-.chap-list { display: grid; gap: 16px; margin-top: 32px; }
-.chap-list li { color: var(--ink-600); font-size: 16px; line-height: 1.45; }
+.chap-list { display: grid; gap: 24px; margin-top: 32px; }
+.chap-list li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 16px; color: var(--ink-600); font-size: 16px; line-height: 1.45; }
 
 /* Platform: the photo sticks under the chapter bar; details become a row to swipe */
 .has-chapters .product-video { padding: 0 0 72px; background: var(--surface); }

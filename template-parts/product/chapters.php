@@ -97,7 +97,7 @@ $document_id = (int) alrenas_get_product_meta( $product->get_id(), 'document_id'
 				<?php endforeach; ?>
 			</div>
 			<ul class="chap-list reveal">
-				<?php foreach ( $show['records']['items'] as $fact ) : ?><li><strong><?php echo esc_html( $fact[1] ); ?></strong><?php echo esc_html( $fact[2] ); ?></li><?php endforeach; ?>
+				<?php foreach ( $show['records']['items'] as $fact ) : ?><li><span class="show-icon"><?php echo alrenas_icon( $fact[0] ); ?></span><div><strong><?php echo esc_html( $fact[1] ); ?></strong><?php echo esc_html( $fact[2] ); ?></div></li><?php endforeach; ?>
 			</ul>
 		</div>
 	</div>
