@@ -28,11 +28,11 @@ if ( ! $image_ids ) {
 
 $images = array();
 foreach ( $image_ids as $image_id ) {
-	$url = wp_get_attachment_image_url( $image_id, 'large' );
-	if ( $url ) {
+	$full = wp_get_attachment_image_src( $image_id, 'full' );
+	if ( $full ) {
 		$images[] = array(
 			'id'  => $image_id,
-			'url' => $url,
+			'full' => $full, // Address, width, height: the lightbox shows the original file.
 			'alt' => get_post_meta( $image_id, '_wp_attachment_image_alt', true ),
 		);
 	}
@@ -49,13 +49,17 @@ if ( $showcase ) {
 	$heading = $showcase['headings']['gallery'];
 	$lead    = '';
 }
+// Inside another section (the chapters page) only the slider is needed.
+$embed = ! empty( $args['embed'] );
 ?>
+<?php if ( ! $embed ) : ?>
 <section class="section product-gallery-section">
 	<div class="container gallery-heading reveal">
 		<div><span class="eyebrow"><?php echo esc_html( $eyebrow ); ?></span><h2><?php echo esc_html( $heading ); ?></h2></div>
 		<?php if ( $lead ) : ?><p><?php echo esc_html( $lead ); ?></p><?php endif; ?>
 	</div>
-	<div class="container product-gallery slider-gallery reveal" data-product-gallery>
+<?php endif; ?>
+	<div class="<?php echo $embed ? '' : 'container '; ?>product-gallery slider-gallery reveal" data-product-gallery role="group" aria-label="<?php echo esc_attr( $heading ); ?>">
 		<div class="gallery-stage" data-slider>
 			<div class="gallery-track">
 				<?php foreach ( $images as $i => $image ) : ?>
@@ -63,7 +67,7 @@ if ( $showcase ) {
 					$slide_alt = $image['alt'] ? $image['alt'] : $product->get_name();
 					$slide_fit = alrenas_slide_fit( $image['id'] );
 					?>
-					<button class="gallery-slide <?php echo esc_attr( $slide_fit['class'] ); ?>" type="button" data-gallery-open aria-label="<?php echo esc_attr( sprintf( /* translators: %d: image number */ __( 'Open image %d', 'alrenas' ), $i + 1 ) ); ?>">
+					<button class="gallery-slide <?php echo esc_attr( $slide_fit['class'] ); ?>" type="button" data-gallery-open data-full="<?php echo esc_url( $image['full'][0] ); ?>" data-width="<?php echo esc_attr( $image['full'][1] ); ?>" data-height="<?php echo esc_attr( $image['full'][2] ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %d: image number */ __( 'Open image %d', 'alrenas' ), $i + 1 ) ); ?>">
 						<?php
 						echo $slide_fit['backdrop']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in alrenas_slide_fit().
 						// Only the first slide loads up front; product.js loads each neighbour as it comes close.
@@ -92,7 +96,7 @@ if ( $showcase ) {
 			<div class="gallery-thumbs">
 				<?php foreach ( $images as $i => $image ) : ?>
 					<?php $thumb_alt = $image['alt'] ? $image['alt'] : $product->get_name(); ?>
-					<button class="gallery-thumb<?php echo 0 === $i ? ' is-active' : ''; ?>" type="button" aria-label="<?php echo esc_attr( sprintf( /* translators: 1: image number, 2: image description */ __( 'Show image %1$d: %2$s', 'alrenas' ), $i + 1, $thumb_alt ) ); ?>" data-gallery-src="<?php echo esc_url( $image['url'] ); ?>" data-gallery-alt="<?php echo esc_attr( $thumb_alt ); ?>"><?php
+					<button class="gallery-thumb<?php echo 0 === $i ? ' is-active' : ''; ?>" type="button" aria-label="<?php echo esc_attr( sprintf( /* translators: 1: image number, 2: image description */ __( 'Show image %1$d: %2$s', 'alrenas' ), $i + 1, $thumb_alt ) ); ?>" data-gallery-thumb><?php
 						echo wp_get_attachment_image(
 							$image['id'],
 							'thumbnail',
@@ -108,15 +112,21 @@ if ( $showcase ) {
 			</div>
 		<?php endif; ?>
 	</div>
+<?php if ( ! $embed ) : ?>
 </section>
+<?php endif; ?>
 
-<div class="gallery-lightbox" data-lightbox hidden role="dialog" aria-modal="true" aria-label="<?php esc_attr_e( 'Product image', 'alrenas' ); ?>">
-	<button class="lightbox-close" type="button" data-lightbox-close aria-label="<?php esc_attr_e( 'Close image', 'alrenas' ); ?>">&times;</button>
+<dialog class="lightbox" data-lightbox aria-label="<?php echo esc_attr( $heading ); ?>">
+	<div class="lightbox-stage" data-lightbox-stage><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" draggable="false" data-lightbox-image></div>
+	<div class="lightbox-tools">
+		<button type="button" data-lightbox-zoom aria-pressed="false" aria-label="<?php esc_attr_e( 'Zoom in', 'alrenas' ); ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path class="lightbox-plus" d="M12 5v14"/></svg></button>
+		<button type="button" data-lightbox-close aria-label="<?php esc_attr_e( 'Close photo', 'alrenas' ); ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+	</div>
 	<?php if ( count( $images ) > 1 ) : ?>
-		<button class="lightbox-nav lightbox-prev" type="button" data-lightbox-prev aria-label="<?php esc_attr_e( 'Previous image', 'alrenas' ); ?>">&lsaquo;</button>
+		<div class="lightbox-nav">
+			<button type="button" data-lightbox-prev aria-label="<?php esc_attr_e( 'Previous image', 'alrenas' ); ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+			<span data-lightbox-count aria-live="polite"></span>
+			<button type="button" data-lightbox-next aria-label="<?php esc_attr_e( 'Next image', 'alrenas' ); ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+		</div>
 	<?php endif; ?>
-	<img src="" alt="" data-lightbox-image>
-	<?php if ( count( $images ) > 1 ) : ?>
-		<button class="lightbox-nav lightbox-next" type="button" data-lightbox-next aria-label="<?php esc_attr_e( 'Next image', 'alrenas' ); ?>">&rsaquo;</button>
-	<?php endif; ?>
-</div>
+</dialog>

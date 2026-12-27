@@ -110,6 +110,8 @@
 .chap-more .procurement-copy h2 { display: none; }
 .chap-more .reveal { opacity: 1; transform: none; }
 .chap-more .faq-item { background: var(--canvas); }
+.chap-gallery { margin-bottom: 48px; }
+.chap-gallery .product-gallery { margin-top: 0; }
 .chap-certificates { margin: 0 0 24px; }
 .chap-catalog { width: 100%; margin-top: 24px; background: var(--blue-200); }
 

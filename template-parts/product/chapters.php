@@ -138,6 +138,7 @@ $document_id = (int) alrenas_get_product_meta( $product->get_id(), 'document_id'
 <section class="show chap chap--tint" id="specs">
 	<div class="container">
 		<?php echo $head( $chap['specs'] ); ?>
+		<div class="chap-gallery"><?php get_template_part( 'template-parts/product/gallery', null, array( 'embed' => true ) ); ?></div>
 		<div class="certificates chap-certificates reveal">
 			<h3><?php echo esc_html( $show['certificates']['heading'] ); ?></h3>
 			<ul>

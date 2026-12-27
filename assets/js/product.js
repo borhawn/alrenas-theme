@@ -155,86 +155,117 @@ const makeSlider = (stage, onMove) => {
 
 const productGallery = document.querySelector('[data-product-gallery]');
 if (productGallery) {
-  const thumbs = [...productGallery.querySelectorAll('[data-gallery-src]')];
+  const thumbs = [...productGallery.querySelectorAll('[data-gallery-thumb]')];
+  const slides = [...productGallery.querySelectorAll('[data-gallery-open]')];
   const lightbox = document.querySelector('[data-lightbox]');
-  const lightboxImage = document.querySelector('[data-lightbox-image]');
-  const closeLightbox = document.querySelector('[data-lightbox-close]');
-  const prevButton = document.querySelector('[data-lightbox-prev]');
-  const nextButton = document.querySelector('[data-lightbox-next]');
   const stripEl = productGallery.querySelector('.gallery-thumbs');
   const strip = stripEl ? thumbStrip(stripEl) : null;
-
-  // Quick fade-out/fade-in for the lightbox image when stepping through it.
-  const FADE_MS = 130;
-  let lightboxFadeTimer = null;
-  const fadeLightboxImage = (src, alt) => {
-    if (!lightboxImage) return null;
-    lightboxImage.style.opacity = '0';
-    return window.setTimeout(() => {
-      lightboxImage.src = src;
-      lightboxImage.alt = alt;
-      lightboxImage.style.opacity = '1';
-    }, FADE_MS);
-  };
+  let showPhoto = null;
 
   const setActive = index => {
-    if (!thumbs.length) return;
     slider.go(index);
     const thumb = thumbs[slider.index];
+    if (!thumb) return;
     thumbs.forEach(item => item.classList.toggle('is-active', item === thumb));
-    if (lightbox && !lightbox.hidden) {
-      window.clearTimeout(lightboxFadeTimer);
-      lightboxFadeTimer = fadeLightboxImage(thumb.dataset.gallerySrc, thumb.dataset.galleryAlt || '');
-    }
+    if (lightbox?.open) showPhoto?.();
     strip?.centre(thumb, true);
   };
   const slider = makeSlider(productGallery.querySelector('[data-slider]'), setActive);
+  thumbs.forEach((thumb, index) => thumb.addEventListener('click', () => setActive(index)));
 
-  thumbs.forEach((thumb, index) => {
-    thumb.addEventListener('click', () => setActive(index));
-  });
+  // Lightbox: the photo fills the whole screen, and a click or tap zooms in on that spot.
+  // A wide photo on an upright phone would be no bigger than on the page, so there it opens zoomed.
+  if (lightbox) {
+    const stage = lightbox.querySelector('[data-lightbox-stage]');
+    const image = lightbox.querySelector('[data-lightbox-image]');
+    const zoomButton = lightbox.querySelector('[data-lightbox-zoom]');
+    const count = lightbox.querySelector('[data-lightbox-count]');
+    const ZOOM = 2.2;
+    let zoomed = false;
+    let dragged = false;
 
-  const openLightbox = () => {
-    const thumb = thumbs[slider.index];
-    const img = productGallery.querySelectorAll('.gallery-slide img')[slider.index];
-    if (!lightbox || !lightboxImage || !img) return;
-    lightboxImage.src = thumb ? thumb.dataset.gallerySrc : img.currentSrc;
-    lightboxImage.alt = img.alt;
-    lightbox.hidden = false;
-    document.body.style.overflow = 'hidden';
-  };
+    // x and y: the point of the photo (0 to 1) to keep at screen position atX, atY.
+    const layout = (x = 0.5, y = 0.5, atX = stage.clientWidth / 2, atY = stage.clientHeight / 2) => {
+      const { width, height } = slides[slider.index].dataset;
+      const scale = Math.min(stage.clientWidth / width, stage.clientHeight / height) * (zoomed ? ZOOM : 1);
+      image.style.width = `${width * scale}px`;
+      image.style.height = `${height * scale}px`;
+      stage.scrollLeft = image.offsetLeft + x * width * scale - atX;
+      stage.scrollTop = image.offsetTop + y * height * scale - atY;
+      stage.classList.toggle('is-zoomed', zoomed);
+      zoomButton.setAttribute('aria-pressed', String(zoomed));
+    };
 
-  const close = () => {
-    if (!lightbox) return;
-    lightbox.hidden = true;
-    document.body.style.overflow = '';
-  };
+    showPhoto = () => {
+      const slide = slides[slider.index];
+      const small = slide.querySelector('img:not([aria-hidden])');
+      const { full, width, height } = slide.dataset;
+      zoomed = stage.clientHeight > stage.clientWidth && Number(width) > Number(height);
+      // The copy already on the page shows at once; the full-size file replaces it when it is ready.
+      image.src = small?.currentSrc || full;
+      image.alt = small?.alt || '';
+      const loader = new Image();
+      loader.src = full;
+      loader.decode().then(() => { if (slides[slider.index] === slide) image.src = full; }).catch(() => {});
+      if (count) count.textContent = `${slider.index + 1} / ${slides.length}`;
+      layout();
+    };
 
-  productGallery.querySelectorAll('[data-gallery-open]').forEach(slide => slide.addEventListener('click', openLightbox));
-  closeLightbox?.addEventListener('click', close);
-  lightbox?.addEventListener('click', event => {
-    if (event.target === lightbox) close();
-  });
-  prevButton?.addEventListener('click', () => setActive(slider.index - 1));
-  nextButton?.addEventListener('click', () => setActive(slider.index + 1));
+    const toggleZoom = (clientX, clientY) => {
+      const box = image.getBoundingClientRect();
+      const clamp = value => Math.min(1, Math.max(0, value));
+      const x = clientX === undefined ? 0.5 : clamp((clientX - box.left) / box.width);
+      const y = clientY === undefined ? 0.5 : clamp((clientY - box.top) / box.height);
+      zoomed = !zoomed;
+      layout(x, y, clientX, clientY);
+    };
+
+    slides.forEach(slide => slide.addEventListener('click', () => {
+      lightbox.showModal();
+      showPhoto();
+    }));
+    lightbox.querySelector('[data-lightbox-close]').addEventListener('click', () => lightbox.close());
+    zoomButton.addEventListener('click', () => toggleZoom());
+    lightbox.querySelector('[data-lightbox-prev]')?.addEventListener('click', () => setActive(slider.index - 1));
+    lightbox.querySelector('[data-lightbox-next]')?.addEventListener('click', () => setActive(slider.index + 1));
+    window.addEventListener('resize', () => { if (lightbox.open) layout(); });
+
+    // Mouse: drag to move a zoomed photo. Touch scrolls by itself; unzoomed, a swipe changes the photo.
+    let from = null;
+    stage.addEventListener('pointerdown', event => {
+      from = { x: event.clientX, y: event.clientY, left: stage.scrollLeft, top: stage.scrollTop };
+      dragged = false;
+    });
+    stage.addEventListener('pointermove', event => {
+      if (!from) return;
+      const x = event.clientX - from.x;
+      const y = event.clientY - from.y;
+      if (Math.abs(x) + Math.abs(y) > 8) dragged = true;
+      if (event.pointerType !== 'mouse' || !zoomed || !dragged) return;
+      stage.scrollLeft = from.left - x;
+      stage.scrollTop = from.top - y;
+    });
+    window.addEventListener('pointerup', event => {
+      if (from && !zoomed && lightbox.open && Math.abs(event.clientX - from.x) > 48) {
+        setActive(slider.index + (event.clientX < from.x ? 1 : -1));
+      }
+      from = null;
+    });
+    window.addEventListener('pointercancel', () => { from = null; });
+    stage.addEventListener('click', event => {
+      if (dragged) return;
+      if (event.target === image) toggleZoom(event.clientX, event.clientY);
+      else lightbox.close();
+    });
+  }
 
   // Left/right arrow keys step through the gallery whether or not the
-  // lightbox is open, as long as the visitor isn't typing somewhere else.
+  // lightbox is open, as long as the visitor isn't typing or using another control.
   document.addEventListener('keydown', event => {
-    const active = document.activeElement;
-    const isTyping = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.isContentEditable);
-
-    if (event.key === 'Escape' && lightbox && !lightbox.hidden) {
-      close();
-      return;
-    }
-    if (isTyping) return;
-
-    if (event.key === 'ArrowLeft') {
-      setActive(slider.index - 1);
-    } else if (event.key === 'ArrowRight') {
-      setActive(slider.index + 1);
-    }
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    if (!lightbox?.open && document.activeElement?.closest('input, textarea, select, [contenteditable], [role="tablist"], [role="region"], [role="slider"]')) return;
+    if (lightbox?.open) event.preventDefault();
+    setActive(slider.index + (event.key === 'ArrowRight' ? 1 : -1));
   });
 }
 
