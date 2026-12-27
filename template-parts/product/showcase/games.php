@@ -20,6 +20,11 @@ if ( ! $section ) {
 			<h2><?php echo esc_html( $section['heading'] ); ?></h2>
 			<p><?php echo esc_html( $section['lead'] ); ?></p>
 		</div>
+		<ul class="show-facts reveal">
+			<?php foreach ( $section['facts'] as $fact ) : ?>
+				<li><span class="show-icon"><?php echo alrenas_icon( $fact[0] ); ?></span><div><h3><?php echo esc_html( $fact[1] ); ?></h3><p><?php echo esc_html( $fact[2] ); ?></p></div></li>
+			<?php endforeach; ?>
+		</ul>
 		<div class="show-stage reveal">
 			<?php foreach ( $section['items'] as $i => $item ) : ?>
 				<div class="show-pair" id="game-panel-<?php echo esc_attr( $i ); ?>" role="tabpanel" aria-labelledby="game-tab-<?php echo esc_attr( $i ); ?>" data-panel="game-<?php echo esc_attr( $i ); ?>"<?php echo $i ? ' hidden' : ''; ?>>
@@ -33,10 +38,5 @@ if ( ! $section ) {
 				<button type="button" role="tab" id="game-tab-<?php echo esc_attr( $i ); ?>" aria-controls="game-panel-<?php echo esc_attr( $i ); ?>" aria-selected="<?php echo $i ? 'false' : 'true'; ?>" class="show-tab<?php echo $i ? '' : ' is-active'; ?>" data-tab="game-<?php echo esc_attr( $i ); ?>"><strong><?php echo esc_html( $item['title'] ); ?></strong><span><?php echo esc_html( $item['text'] ); ?></span></button>
 			<?php endforeach; ?>
 		</div>
-		<ul class="show-facts reveal">
-			<?php foreach ( $section['facts'] as $fact ) : ?>
-				<li><span class="show-icon"><?php echo alrenas_icon( $fact[0] ); ?></span><div><h3><?php echo esc_html( $fact[1] ); ?></h3><p><?php echo esc_html( $fact[2] ); ?></p></div></li>
-			<?php endforeach; ?>
-		</ul>
 	</div>
 </section>
