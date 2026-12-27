@@ -72,9 +72,9 @@ function alrenas_chapters_content() {
 		'overview' => array(
 			'heading' => __( 'One device to test, train and track balance', 'alrenas' ),
 			'tiles'   => array(
-				array( 'to' => 'test', 'title' => __( 'Test', 'alrenas' ), 'text' => __( 'Find where balance breaks down', 'alrenas' ), 'clip' => $dir . 'limits-of-stability-patient.mp4' ),
-				array( 'to' => 'train', 'title' => __( 'Train', 'alrenas' ), 'text' => __( 'Exercises that play like games', 'alrenas' ), 'clip' => $dir . 'plane-game-screen.mp4' ),
-				array( 'to' => 'track', 'title' => __( 'Track', 'alrenas' ), 'text' => __( 'Progress and reports per patient', 'alrenas' ), 'clip' => $dir . 'postural-stability-results.mp4' ),
+				array( 'to' => 'test', 'title' => __( 'Test', 'alrenas' ), 'text' => __( 'Find where balance breaks down', 'alrenas' ), 'clip' => $dir . 'limits-of-stability-test-tall.mp4' ),
+				array( 'to' => 'train', 'title' => __( 'Train', 'alrenas' ), 'text' => __( 'Exercises that play like games', 'alrenas' ), 'clip' => $dir . 'plane-game-training-tall.mp4' ),
+				array( 'to' => 'track', 'title' => __( 'Track', 'alrenas' ), 'text' => __( 'Progress and reports per patient', 'alrenas' ), 'clip' => $dir . 'limits-of-stability-report-tall.mp4' ),
 			),
 		),
 		'who'      => array(

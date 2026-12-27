@@ -54,7 +54,7 @@ foreach ( $show['touch']['items'] as $item ) {
 <section class="show chap chap--tint" id="overview">
 	<div class="container">
 		<?php echo $head( $chap['overview'] ); ?>
-		<div class="chap-tiles reveal">
+		<div class="chap-tiles reveal" tabindex="0" role="region" aria-label="<?php esc_attr_e( 'Test, train and track', 'alrenas' ); ?>">
 			<?php foreach ( $chap['overview']['tiles'] as $tile ) : ?>
 				<a class="chap-tile" href="#<?php echo esc_attr( $tile['to'] ); ?>"><span><strong><?php echo esc_html( $tile['title'] ); ?></strong><?php echo esc_html( $tile['text'] ); ?></span><?php echo alrenas_showcase_clip( $tile['clip'] ); ?></a>
 			<?php endforeach; ?>
