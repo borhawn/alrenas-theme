@@ -71,9 +71,15 @@
 .chap-caption strong { color: var(--ink-900); }
 .chap-caption span { display: block; margin-top: 4px; }
 .chap-patient { aspect-ratio: 1; margin-bottom: 16px; border-radius: var(--radius); overflow: hidden; }
-.chap-picker--game .chap-picks { display: flex; flex-wrap: wrap; }
-.chap-picker--game .chap-pick { min-height: 44px; padding: 8px 16px; border-radius: var(--radius-pill); background: var(--canvas); }
-.chap-picker--game .chap-pick.is-active { background: var(--blue-700); }
+.chap-picker:is(.chap-picker--game, .chap-picker--touch) .chap-picks { display: flex; flex-wrap: wrap; }
+.chap-picker:is(.chap-picker--game, .chap-picker--touch) .chap-pick { min-height: 44px; padding: 8px 16px; border-radius: var(--radius-pill); background: var(--canvas); }
+.chap-picker:is(.chap-picker--game, .chap-picker--touch) .chap-pick.is-active { background: var(--blue-700); }
+
+.chap-facts { margin: 32px 0 0; }
+.chap .chap-head--sub { margin-top: 72px; }
+.chap .chap-head--sub h3 { margin: 0; font-size: 28px !important; line-height: 1.15; text-wrap: balance; }
+.chap-train--touch .chap-patient { aspect-ratio: 4 / 3; }
+.chap-train--touch .chap-patient .product-clip { object-position: 40% 45%; }
 
 /* Track */
 .chap-list { display: grid; gap: 16px; margin-top: 32px; }
@@ -145,9 +151,15 @@
 	.chap-picker--exercise .chap-pick.is-active { background: var(--blue-700); }
 	.chap-panels { margin: 0; }
 	.chap-train { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px; align-items: stretch; }
-	.chap-patient { margin: 0; aspect-ratio: auto; position: relative; }
+	.chap .chap-patient { margin: 0; aspect-ratio: auto; position: relative; }
+	.chap-train--touch { grid-template-columns: 1.25fr 1fr; }
+	.chap-train--touch .chap-patient { order: 1; }
+	.chap-facts { gap: 24px; margin-top: 48px; }
+	.chap-facts li { padding: 0; }
+	.chap .chap-head--sub { margin-top: 128px; margin-bottom: 32px; }
+	.chap .chap-head--sub h3 { font-size: 36px !important; }
 	.chap-patient .product-clip { position: absolute; inset: 0; }
-	.chap-picker--game .chap-panels { margin-top: 16px; }
+	.chap-picker:is(.chap-picker--game, .chap-picker--touch) .chap-panels { margin-top: 16px; }
 	.chap-track { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: center; }
 	.chap-swipe--results { grid-template-columns: 1fr 1fr; }
 	.chap-swipe--results figure:first-child { grid-column: 1 / -1; }

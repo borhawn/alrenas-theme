@@ -118,9 +118,8 @@ function alrenas_chapters_content() {
 		),
 		'train'    => array(
 			'heading'   => __( 'Balance training that plays like a game', 'alrenas' ),
-			'strong'    => __( 'A score to beat instead of repetitions to count.', 'alrenas' ),
-			'lead'      => __( 'Patients steer with their body weight, and the platform measures their balance as they play. Test results set the games for each patient.', 'alrenas' ),
-			'dual'      => __( 'Dual-task:', 'alrenas' ),
+			'strong'    => __( 'Patients steer with their body weight.', 'alrenas' ),
+			'lead'      => __( 'They see every move on screen instantly, and the platform measures their balance as they play.', 'alrenas' ),
 			'exercises' => __( 'See the guided exercises', 'alrenas' ),
 		),
 		'track'    => array(

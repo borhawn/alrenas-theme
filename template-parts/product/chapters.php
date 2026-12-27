@@ -28,18 +28,13 @@ $picker = function ( $id, $items, $label ) {
 			. ( empty( $item['icon'] ) ? '' : '<span class="show-icon">' . alrenas_icon( $item['icon'] ) . '</span>' ) . '<span>' . esc_html( $item['title'] ) . '</span></button>';
 		$panels .= '<div id="' . $id . '-panel-' . $i . '" role="tabpanel" aria-labelledby="' . $id . '-tab-' . $i . '" data-panel="' . $id . '-' . $i . '"' . ( $i ? ' hidden' : '' ) . '>'
 			. '<div class="show-screen">' . alrenas_showcase_clip( $item['clip'] ) . '</div>'
-			. ( empty( $item['text'] ) ? '' : '<p class="chap-caption">' . ( empty( $item['tag'] ) ? '' : '<strong>' . esc_html( $item['tag'] ) . '</strong> ' ) . esc_html( $item['text'] )
+			. ( empty( $item['text'] ) ? '' : '<p class="chap-caption">' . esc_html( $item['text'] )
 				. ( empty( $item['measure'] ) ? '' : '<span>' . esc_html__( 'Measures', 'alrenas' ) . ' <strong>' . esc_html( $item['measure'] ) . '</strong></span>' ) . '</p>' ) . '</div>';
 	}
 	return '<div class="chap-picker chap-picker--' . $id . ' reveal" data-tabs><div class="chap-picks" role="tablist" aria-label="' . esc_attr( $label ) . '">' . $tabs . '</div><div class="chap-panels">' . $panels . '</div></div>';
 };
 
 $document_id = (int) alrenas_get_product_meta( $product->get_id(), 'document_id', 0 );
-$games       = $show['games']['items'];
-foreach ( $show['touch']['items'] as $item ) {
-	$item['tag'] = $chap['train']['dual'];
-	$games[]     = $item;
-}
 ?>
 <nav class="chap-bar" aria-label="<?php esc_attr_e( 'On this page', 'alrenas' ); ?>" data-chapters>
 	<div class="container">
@@ -76,7 +71,17 @@ foreach ( $show['touch']['items'] as $item ) {
 		<?php echo $head( $chap['train'] ); ?>
 		<div class="chap-train">
 			<div class="chap-patient reveal"><?php echo alrenas_showcase_clip( $show['games']['patient'] ); ?></div>
-			<?php echo $picker( 'game', $games, __( 'Games', 'alrenas' ) ); ?>
+			<?php echo $picker( 'game', $show['games']['items'], __( 'Games', 'alrenas' ) ); ?>
+		</div>
+		<ul class="show-facts chap-facts reveal">
+			<?php foreach ( $show['games']['facts'] as $fact ) : ?>
+				<li><span class="show-icon"><?php echo alrenas_icon( $fact[0] ); ?></span><div><h3><?php echo esc_html( $fact[1] ); ?></h3><p><?php echo esc_html( $fact[2] ); ?></p></div></li>
+			<?php endforeach; ?>
+		</ul>
+		<div class="chap-head chap-head--sub reveal" id="touchscreen"><h3><?php echo esc_html( $show['touch']['heading'] ); ?></h3><p><?php echo esc_html( $show['touch']['lead'] ); ?></p></div>
+		<div class="chap-train chap-train--touch">
+			<div class="chap-patient reveal"><?php echo alrenas_showcase_clip( $show['touch']['patient'] ); ?></div>
+			<?php echo $picker( 'touch', $show['touch']['items'], __( 'Touchscreen games', 'alrenas' ) ); ?>
 		</div>
 		<details class="chap-more reveal"><summary><?php echo esc_html( $chap['train']['exercises'] ); ?><i></i></summary><?php echo $picker( 'exercise', $show['training']['items'], __( 'Exercises', 'alrenas' ) ); ?></details>
 	</div>
