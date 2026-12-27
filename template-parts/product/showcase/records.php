@@ -21,7 +21,7 @@ if ( ! $section ) {
 			<p class="show-records-lead"><?php echo esc_html( $section['lead'] ); ?></p>
 			<ul class="show-facts show-facts--list">
 				<?php foreach ( $section['items'] as $fact ) : ?>
-					<li><div><h3><?php echo esc_html( $fact[1] ); ?></h3><p><?php echo esc_html( $fact[2] ); ?></p></div></li>
+					<li><span class="show-icon"><?php echo alrenas_icon( $fact[0] ); ?></span><div><h3><?php echo esc_html( $fact[1] ); ?></h3><p><?php echo esc_html( $fact[2] ); ?></p></div></li>
 				<?php endforeach; ?>
 			</ul>
 		</div>
