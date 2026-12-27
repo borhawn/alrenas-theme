@@ -100,12 +100,12 @@ function alrenas_chapters_content() {
 					),
 				),
 				array(
-					'title'  => __( 'Sports clubs', 'alrenas' ),
-					'photo'  => '2024/09/lunges.webp',
+					'title'  => __( 'Clubs and athletes', 'alrenas' ),
+					'photo'  => $dir . 'single-leg-stance.webp',
 					'points' => array(
-						array( __( 'Left leg against right leg', 'alrenas' ), __( 'Reveal side differences before returning to sport.', 'alrenas' ), 'test' ),
-						array( __( 'Harder as the athlete improves', 'alrenas' ), __( 'Up to 15° tilt and 50 resistance levels.', 'alrenas' ), 'platform' ),
-						array( __( 'A profile for every athlete', 'alrenas' ), __( 'Tests, exercises and games in one record.', 'alrenas' ), 'track' ),
+						array( __( 'Make balance as hard as you need', 'alrenas' ), __( 'Up to 15° tilt and 50 resistance levels, enough to challenge a trained athlete.', 'alrenas' ), 'platform' ),
+						array( __( 'Train the moment before a fall', 'alrenas' ), __( 'Athletes practice regaining control on a moving platform, before they need it in a game.', 'alrenas' ), 'train' ),
+						array( __( 'Find the weaker leg', 'alrenas' ), __( 'Compare left and right, train the difference, then test again.', 'alrenas' ), 'test' ),
 					),
 				),
 			),
