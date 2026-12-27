@@ -56,7 +56,7 @@ foreach ( $show['touch']['items'] as $item ) {
 		<?php echo $head( $chap['overview'] ); ?>
 		<div class="chap-tiles reveal">
 			<?php foreach ( $chap['overview']['tiles'] as $tile ) : ?>
-				<a class="chap-tile" href="#<?php echo esc_attr( $tile['to'] ); ?>"><span><strong><?php echo esc_html( $tile['title'] ); ?></strong><?php echo esc_html( $tile['text'] ); ?></span><?php echo alrenas_showcase_photo( $tile['photo'], '(max-width: 860px) 60vw, 480px', $tile['text'] ); ?></a>
+				<a class="chap-tile" href="#<?php echo esc_attr( $tile['to'] ); ?>"><span><strong><?php echo esc_html( $tile['title'] ); ?></strong><?php echo esc_html( $tile['text'] ); ?></span><?php echo alrenas_showcase_clip( $tile['clip'] ); ?></a>
 			<?php endforeach; ?>
 		</div>
 	</div>
