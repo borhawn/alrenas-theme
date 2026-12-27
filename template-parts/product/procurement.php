@@ -16,6 +16,7 @@ $product_id = $product->get_id();
 $eyebrow    = alrenas_get_site_content( 'sp_procurement_eyebrow', esc_html__( 'Before requesting a quote', 'alrenas' ) );
 $heading    = alrenas_get_product_meta( $product_id, 'procurement_heading' );
 $lead       = alrenas_get_product_meta( $product_id, 'procurement_lead' );
+$show_icons = ! alrenas_showcase( $product ); // Showcase pages keep icons for things you can pick.
 $items_raw  = alrenas_get_product_meta( $product_id, 'procurement_items', array() );
 
 $items = array();
@@ -39,7 +40,7 @@ if ( ! $heading && ! $items ) {
 		<?php if ( $items ) : ?>
 			<div class="procurement-list reveal">
 				<?php foreach ( $items as $i => $item ) : ?>
-					<article class="procurement-item"><?php echo alrenas_section_icon( 'solar', $item['icon'] ?? '', $item['title'], $i ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?><strong><?php echo esc_html( $item['title'] ); ?></strong><p><?php echo esc_html( $item['description'] ?? '' ); ?></p></article>
+					<article class="procurement-item<?php echo $show_icons ? '' : ' procurement-item--plain'; ?>"><?php echo $show_icons ? alrenas_section_icon( 'solar', $item['icon'] ?? '', $item['title'], $i ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?><strong><?php echo esc_html( $item['title'] ); ?></strong><p><?php echo esc_html( $item['description'] ?? '' ); ?></p></article>
 				<?php endforeach; ?>
 			</div>
 		<?php endif; ?>
