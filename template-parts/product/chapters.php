@@ -62,35 +62,7 @@ foreach ( $show['touch']['items'] as $item ) {
 	</div>
 </section>
 
-<section class="show chap" id="who">
-	<div class="container">
-		<?php echo $head( $chap['who'] ); ?>
-		<div class="chap-roles reveal" data-tabs>
-			<div class="chap-role-tabs" role="tablist" aria-label="<?php esc_attr_e( 'Your role', 'alrenas' ); ?>">
-				<?php foreach ( $chap['who']['roles'] as $i => $chap_role ) : ?>
-					<button type="button" role="tab" id="role-tab-<?php echo esc_attr( $i ); ?>" aria-controls="role-panel-<?php echo esc_attr( $i ); ?>" aria-selected="<?php echo $i ? 'false' : 'true'; ?>" class="<?php echo $i ? '' : 'is-active'; ?>" data-tab="role-<?php echo esc_attr( $i ); ?>"><?php echo esc_html( $chap_role['title'] ); ?></button>
-				<?php endforeach; ?>
-			</div>
-			<?php foreach ( $chap['who']['roles'] as $i => $chap_role ) : ?>
-				<div class="chap-role" id="role-panel-<?php echo esc_attr( $i ); ?>" role="tabpanel" aria-labelledby="role-tab-<?php echo esc_attr( $i ); ?>" data-panel="role-<?php echo esc_attr( $i ); ?>"<?php echo $i ? ' hidden' : ''; ?>>
-					<div class="chap-role-photo"><?php echo alrenas_showcase_photo( $chap_role['photo'], '(max-width: 860px) 100vw, 600px' ); ?></div>
-					<ul>
-						<?php foreach ( $chap_role['points'] as $point ) : ?>
-							<li><a href="#<?php echo esc_attr( $point[2] ); ?>"><span><strong><?php echo esc_html( $point[0] ); ?></strong><?php echo esc_html( $point[1] ); ?></span><?php echo $arrow; ?></a></li>
-						<?php endforeach; ?>
-					</ul>
-				</div>
-			<?php endforeach; ?>
-		</div>
-		<h3 class="chap-sub reveal" id="patients"><?php echo esc_html( $chap['who']['patients'] ); ?></h3>
-		<div class="chap-swipe reveal" tabindex="0" role="region" aria-labelledby="patients">
-			<?php foreach ( $show['people']['items'] as $item ) : ?>
-				<article><div class="chap-photo" style="--focus:<?php echo esc_attr( $item['focus'] ); ?>"><?php echo alrenas_showcase_photo( $item['photo'], '(max-width: 860px) 110vw, 420px', $item['alt'] ); ?></div><h4><?php echo esc_html( $item['title'] ); ?></h4><p><?php echo esc_html( $item['text'] ); ?></p></article>
-			<?php endforeach; ?>
-		</div>
-		<p class="chap-note reveal"><?php echo esc_html( $show['people']['note'] ); ?> <a href="<?php echo esc_url( home_url( '/contact/?request=loan#inquiry' ) ); ?>"><?php echo esc_html( $show['people']['link'] ); ?></a></p>
-	</div>
-</section>
+<?php get_template_part( 'template-parts/product/showcase/platform', null, array( 'chapter' => $head( $chap['platform'] ) ) ); ?>
 
 <section class="show chap chap--tint" id="test">
 	<div class="container">
@@ -126,7 +98,36 @@ foreach ( $show['touch']['items'] as $item ) {
 	</div>
 </section>
 
-<?php get_template_part( 'template-parts/product/showcase/platform', null, array( 'chapter' => $head( $chap['platform'] ) ) ); ?>
+<section class="show chap" id="who">
+	<div class="container">
+		<?php echo $head( $chap['who'] ); ?>
+		<div class="chap-roles reveal" data-tabs>
+			<div class="chap-role-tabs" role="tablist" aria-label="<?php esc_attr_e( 'Your role', 'alrenas' ); ?>">
+				<?php foreach ( $chap['who']['roles'] as $i => $chap_role ) : ?>
+					<button type="button" role="tab" id="role-tab-<?php echo esc_attr( $i ); ?>" aria-controls="role-panel-<?php echo esc_attr( $i ); ?>" aria-selected="<?php echo $i ? 'false' : 'true'; ?>" class="<?php echo $i ? '' : 'is-active'; ?>" data-tab="role-<?php echo esc_attr( $i ); ?>"><?php echo esc_html( $chap_role['title'] ); ?></button>
+				<?php endforeach; ?>
+			</div>
+			<?php foreach ( $chap['who']['roles'] as $i => $chap_role ) : ?>
+				<div class="chap-role" id="role-panel-<?php echo esc_attr( $i ); ?>" role="tabpanel" aria-labelledby="role-tab-<?php echo esc_attr( $i ); ?>" data-panel="role-<?php echo esc_attr( $i ); ?>"<?php echo $i ? ' hidden' : ''; ?>>
+					<div class="chap-role-photo"><?php echo alrenas_showcase_photo( $chap_role['photo'], '(max-width: 860px) 100vw, 600px' ); ?></div>
+					<ul>
+						<?php foreach ( $chap_role['points'] as $point ) : ?>
+							<li><a href="#<?php echo esc_attr( $point[2] ); ?>"><span><strong><?php echo esc_html( $point[0] ); ?></strong><?php echo esc_html( $point[1] ); ?></span><?php echo $arrow; ?></a></li>
+						<?php endforeach; ?>
+					</ul>
+				</div>
+			<?php endforeach; ?>
+		</div>
+		<h3 class="chap-sub reveal" id="patients"><?php echo esc_html( $chap['who']['patients'] ); ?></h3>
+		<div class="chap-swipe reveal" tabindex="0" role="region" aria-labelledby="patients">
+			<?php foreach ( $show['people']['items'] as $item ) : ?>
+				<article><div class="chap-photo" style="--focus:<?php echo esc_attr( $item['focus'] ); ?>"><?php echo alrenas_showcase_photo( $item['photo'], '(max-width: 860px) 110vw, 420px', $item['alt'] ); ?></div><h4><?php echo esc_html( $item['title'] ); ?></h4><p><?php echo esc_html( $item['text'] ); ?></p></article>
+			<?php endforeach; ?>
+		</div>
+		<p class="chap-note reveal"><?php echo esc_html( $show['people']['note'] ); ?> <a href="<?php echo esc_url( home_url( '/contact/?request=loan#inquiry' ) ); ?>"><?php echo esc_html( $show['people']['link'] ); ?></a></p>
+	</div>
+</section>
+
 <?php get_template_part( 'template-parts/product/video' ); ?>
 
 <section class="show chap chap--tint" id="specs">

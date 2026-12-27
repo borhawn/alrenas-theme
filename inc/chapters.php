@@ -62,11 +62,11 @@ function alrenas_chapters_content() {
 	return array(
 		'nav'      => array(
 			'overview' => __( 'Overview', 'alrenas' ),
-			'who'      => __( 'Who it’s for', 'alrenas' ),
+			'platform' => __( 'Platform', 'alrenas' ),
 			'test'     => __( 'Assess', 'alrenas' ),
 			'train'    => __( 'Train', 'alrenas' ),
 			'track'    => __( 'Track', 'alrenas' ),
-			'platform' => __( 'Platform', 'alrenas' ),
+			'who'      => __( 'Who it’s for', 'alrenas' ),
 			'specs'    => __( 'Specs', 'alrenas' ),
 		),
 		'overview' => array(
