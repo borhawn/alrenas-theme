@@ -87,7 +87,7 @@ $quote_modal_image = $image_id ? wp_get_attachment_image_url( $image_id, 'thumbn
 
 		<div class="product-hero-media">
 			<div class="product-hero-visual<?php echo $callouts ? '' : ' has-sway'; ?>">
-				<?php echo $callouts ? alrenas_hero_shadow( $product ) : alrenas_signature( 'sig-platform' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?>
+				<?php echo $callouts ? alrenas_product_shadow( $product->get_slug() ) : alrenas_signature( 'sig-platform' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?>
 				<?php if ( $image_id ) : ?>
 					<?php echo wp_get_attachment_image( $image_id, 'large', false, array( 'alt' => $title, 'fetchpriority' => 'high', 'loading' => 'eager', 'sizes' => '(max-width: 480px) 92vw, (max-width: 1024px) 500px, 600px' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image() is self-escaping. ?>
 				<?php else : ?>

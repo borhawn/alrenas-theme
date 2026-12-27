@@ -1,7 +1,7 @@
 <?php
 /**
  * Products-page "systems" list — reuses the same 3 product slots configured
- * under Site Content > Home — Products (product, badge, kicker,
+ * under Site Content > Home — Products (product, kicker,
  * description, tags), plus page-specific capabilities configured under
  * Site Content > Products Page.
  *
@@ -35,9 +35,8 @@ for ( $index = 1; $index <= ALRENAS_PRODUCTS_SYSTEM_COUNT; $index++ ) {
 
 	$rows[] = array(
 		'permalink'    => get_permalink( $product_id ),
-		'thumbnail'    => get_the_post_thumbnail( $product_id, 'large', array( 'sizes' => '(max-width: 480px) 80vw, 500px' ) ),
+		'device'       => alrenas_product_device( $product_id, '(max-width: 640px) 84vw, 500px' ),
 		'title'        => get_the_title( $product_id ),
-		'badge'        => isset( $slot['badge'] ) ? $slot['badge'] : '',
 		'kicker'       => isset( $slot['kicker'] ) ? $slot['kicker'] : '',
 		'description'  => isset( $slot['description'] ) ? $slot['description'] : '',
 		'tags'         => isset( $slot['tags'] ) ? array_filter( array_map( 'trim', explode( ',', $slot['tags'] ) ) ) : array(),
@@ -51,6 +50,6 @@ if ( ! $rows ) {
 ?>
 <section class="section solutions" id="systems"><div class="container"><div class="solutions-head reveal"><div><span class="eyebrow"><?php echo esc_html( $eyebrow ); ?></span><h2><?php echo esc_html( $heading ); ?></h2></div><p><?php echo esc_html( $lead ); ?></p></div><div class="solution-list">
 	<?php foreach ( $rows as $row ) : ?>
-		<article class="solution-card has-sway reveal"><div class="solution-media"><?php echo alrenas_signature( 'sig-corner' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?><?php if ( $row['badge'] ) : ?><span class="solution-label"><?php echo esc_html( $row['badge'] ); ?></span><?php endif; ?><?php echo $row['thumbnail']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- from get_the_post_thumbnail(). ?></div><div class="solution-copy"><?php if ( $row['kicker'] ) : ?><span class="kicker"><?php echo esc_html( $row['kicker'] ); ?></span><?php endif; ?><h3><?php echo esc_html( $row['title'] ); ?></h3><?php if ( $row['description'] ) : ?><p><?php echo esc_html( $row['description'] ); ?></p><?php endif; ?><?php if ( $row['capabilities'] ) : ?><div class="solution-capabilities"><?php foreach ( $row['capabilities'] as $capability ) : ?><span><?php echo esc_html( $capability ); ?></span><?php endforeach; ?></div><?php endif; ?><?php if ( $row['tags'] ) : ?><div class="chips" style="margin-top:18px"><?php foreach ( $row['tags'] as $tag ) : ?><span class="chip"><?php echo esc_html( $tag ); ?></span><?php endforeach; ?></div><?php endif; ?><div class="solution-actions"><a href="<?php echo esc_url( $row['permalink'] ); ?>" class="btn btn-primary stretched-link"><?php esc_html_e( 'View System', 'alrenas' ); ?></a><a href="<?php echo esc_url( $row['permalink'] . '#get-a-quote' ); ?>" class="text-link solution-quote-link"><?php esc_html_e( 'Request a quote', 'alrenas' ); ?> <span aria-hidden="true">→</span></a></div></div></article>
+		<article class="solution-card reveal"><div class="solution-media"><?php echo $row['device']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- thumbnail and fixed SVG markup. ?></div><div class="solution-copy"><?php if ( $row['kicker'] ) : ?><span class="kicker"><?php echo esc_html( $row['kicker'] ); ?></span><?php endif; ?><h3><?php echo esc_html( $row['title'] ); ?></h3><?php if ( $row['description'] ) : ?><p><?php echo esc_html( $row['description'] ); ?></p><?php endif; ?><?php if ( $row['capabilities'] ) : ?><div class="solution-capabilities"><?php foreach ( $row['capabilities'] as $capability ) : ?><span><?php echo esc_html( $capability ); ?></span><?php endforeach; ?></div><?php endif; ?><?php if ( $row['tags'] ) : ?><div class="chips" style="margin-top:18px"><?php foreach ( $row['tags'] as $tag ) : ?><span class="chip"><?php echo esc_html( $tag ); ?></span><?php endforeach; ?></div><?php endif; ?><div class="solution-actions"><a href="<?php echo esc_url( $row['permalink'] ); ?>" class="btn btn-primary stretched-link"><?php esc_html_e( 'View System', 'alrenas' ); ?></a><a href="<?php echo esc_url( $row['permalink'] . '#get-a-quote' ); ?>" class="text-link solution-quote-link"><?php esc_html_e( 'Request a quote', 'alrenas' ); ?> <span aria-hidden="true">→</span></a></div></div></article>
 	<?php endforeach; ?>
 </div></div></section>

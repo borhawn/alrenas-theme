@@ -1133,7 +1133,7 @@ function alrenas_field_care_step( $args ) {
  * Intro text for the Home Products settings section.
  */
 function alrenas_section_home_products_intro() {
-	echo '<p>' . esc_html__( 'These three items appear as the "Rehabilitation systems" section on the homepage. Pick the product each one links to — its permalink and thumbnail are pulled from that product automatically — then edit the badge, kicker, description, and tags shown on the card.', 'alrenas' ) . '</p>';
+	echo '<p>' . esc_html__( 'These three items appear as the "Rehabilitation systems" section on the homepage. Pick the product each one links to — its permalink and thumbnail are pulled from that product automatically — then edit its text. The homepage cards show the short line; the Products page shows the kicker, description and tags.', 'alrenas' ) . '</p>';
 
 	if ( ! function_exists( 'wc_get_products' ) ) {
 		echo '<p><strong>' . esc_html__( 'WooCommerce is not active, so products cannot be selected yet.', 'alrenas' ) . '</strong></p>';
@@ -1141,7 +1141,7 @@ function alrenas_section_home_products_intro() {
 }
 
 /**
- * Render one product-slot fieldset (product picker + badge/kicker/description/tags).
+ * Render one product-slot fieldset (product picker + short line/kicker/description/tags).
  *
  * @param array $args Contains 'index' (1-3).
  */
@@ -1151,7 +1151,7 @@ function alrenas_field_home_product( $args ) {
 	$slot     = isset( $products[ $index ] ) ? $products[ $index ] : array();
 
 	$product_id  = isset( $slot['product_id'] ) ? (int) $slot['product_id'] : 0;
-	$badge       = isset( $slot['badge'] ) ? $slot['badge'] : '';
+	$summary     = isset( $slot['summary'] ) ? $slot['summary'] : '';
 	$kicker      = isset( $slot['kicker'] ) ? $slot['kicker'] : '';
 	$description = isset( $slot['description'] ) ? $slot['description'] : '';
 	$tags        = isset( $slot['tags'] ) ? $slot['tags'] : '';
@@ -1165,8 +1165,8 @@ function alrenas_field_home_product( $args ) {
 			<p class="description"><?php esc_html_e( 'Determines the link and thumbnail image used on the card.', 'alrenas' ); ?></p>
 		</p>
 		<p>
-			<label class="alrenas-field-label"><?php esc_html_e( 'Badge (on the image)', 'alrenas' ); ?></label>
-			<input type="text" name="<?php echo esc_attr( $name ); ?>[badge]" value="<?php echo esc_attr( $badge ); ?>" class="regular-text" placeholder="<?php esc_attr_e( 'e.g. Static balance', 'alrenas' ); ?>">
+			<label class="alrenas-field-label"><?php esc_html_e( 'Short line (homepage card)', 'alrenas' ); ?></label>
+			<input type="text" name="<?php echo esc_attr( $name ); ?>[summary]" value="<?php echo esc_attr( $summary ); ?>" class="large-text" placeholder="<?php esc_attr_e( 'One short sentence', 'alrenas' ); ?>">
 		</p>
 		<p>
 			<label class="alrenas-field-label"><?php esc_html_e( 'Kicker (above title)', 'alrenas' ); ?></label>
@@ -1510,7 +1510,7 @@ function alrenas_sanitize_site_content( $input ) {
 
 			$output['home_products'][ $index ] = array(
 				'product_id'  => isset( $slot['product_id'] ) ? absint( $slot['product_id'] ) : 0,
-				'badge'       => isset( $slot['badge'] ) ? sanitize_text_field( wp_unslash( $slot['badge'] ) ) : '',
+				'summary'     => isset( $slot['summary'] ) ? sanitize_text_field( wp_unslash( $slot['summary'] ) ) : '',
 				'kicker'      => isset( $slot['kicker'] ) ? sanitize_text_field( wp_unslash( $slot['kicker'] ) ) : '',
 				'description' => isset( $slot['description'] ) ? sanitize_textarea_field( wp_unslash( $slot['description'] ) ) : '',
 				'tags'        => isset( $slot['tags'] ) ? sanitize_text_field( wp_unslash( $slot['tags'] ) ) : '',

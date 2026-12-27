@@ -993,13 +993,6 @@ main :is(.eyebrow, .product-kicker, .kicker) + h1 { margin-top: 22px !important;
 main :is(.eyebrow, .product-kicker, .kicker) + h2 { margin-top: 18px !important; }
 main :is(.eyebrow, .product-kicker, .kicker) + h3 { margin-top: 12px !important; }
 
-/* ---------- Product cards: a larger, quieter mark ----------
-   On the system cards (Products page and homepage) the mark stands larger behind the device at
-   45% strength, so it reads as a backdrop rather than a stamp. */
-:is(.solution-card, .product-row) .sig-corner { opacity: .45; height: 320px; top: -36px; }
-@media (max-width: 860px) { :is(.solution-card, .product-row) .sig-corner { height: 260px; top: -30px; } }
-@media (max-width: 640px) { :is(.solution-card, .product-row) .sig-corner { height: 220px; top: -24px; } }
-
 /* ---------- Product pages: icons on the purpose, applications and "before you quote" cards ----------
    Each card leads with the same tile as the rest of the site (.icon-lead). Clinical applications use
    Health Icons, the other two use Solar; inc/health-icons.php picks the icon. */
@@ -1193,15 +1186,12 @@ main :is(.eyebrow, .product-kicker, .kicker) + h3 { margin-top: 12px !important;
 .social-links .icon { width: 20px; height: 20px; color: inherit; }
 .contact-detail-list--social { margin-top: 10px; }
 
-/* ---------- Product photos: larger in the menu and on the product cards ---------- */
+/* ---------- Product photos: larger in the menu ---------- */
 @media (min-width: 861px) {
 	.site-nav .sub-menu:has(.menu-item-product) { min-width: 760px; }
 	.menu-product-thumb { aspect-ratio: 1; background: var(--blue-100); }
 	.menu-product-thumb img { padding: 10px; }
-	:is(.product-image, .solution-media) img { max-width: 90%; max-height: 520px; }
 }
-/* The label sits at the bottom, clear of the platforms' screens. */
-:is(.product-badge, .solution-label) { top: auto; bottom: 20px; left: 20px; }
 @media (max-width: 860px) { .product-hero-media { margin-bottom: 44px; } }
 
 /* ---------- Product hero with callouts (inc/hero-callouts.php) ----------
@@ -1211,11 +1201,11 @@ main :is(.eyebrow, .product-kicker, .kicker) + h3 { margin-top: 12px !important;
 .product-hero--callouts .product-hero-visual { --size: 604px; --shift: -56px; }
 .product-hero--callouts .product-hero-visual::before, .product-hero--callouts .product-hero-visual::after { display: none; }
 .product-hero--callouts .product-hero-visual > img { top: 0; right: auto; bottom: auto; left: var(--shift); width: var(--size); height: var(--size); animation: sig-content-in .8s cubic-bezier(.22, .75, .25, 1) backwards; }
-.hero-shadow { position: absolute; z-index: 1; top: 0; left: var(--shift); width: var(--size); height: var(--size); overflow: visible; pointer-events: none; animation: sig-content-in .8s cubic-bezier(.22, .75, .25, 1) backwards; }
-.hero-shadow path { fill: var(--navy-900); }
-.hero-shadow .cast { opacity: .12; filter: blur(30px); }
-.hero-shadow .near { opacity: .17; filter: blur(16px); }
-.hero-shadow .contact { opacity: .34; filter: blur(7px); }
+.product-hero--callouts .floor-shadow { position: absolute; z-index: 1; top: 0; left: var(--shift); width: var(--size); height: var(--size); overflow: visible; pointer-events: none; animation: sig-content-in .8s cubic-bezier(.22, .75, .25, 1) backwards; }
+.floor-shadow path { fill: var(--navy-900); }
+.floor-shadow .cast { opacity: .12; filter: blur(30px); }
+.floor-shadow .near { opacity: .17; filter: blur(16px); }
+.floor-shadow .contact { opacity: .34; filter: blur(7px); }
 .hero-callouts { position: absolute; z-index: 3; inset: 0; margin: 0; padding: 0; list-style: none; }
 .hero-callouts li { position: absolute; left: calc(var(--shift) + var(--size) * var(--x) / 100); right: 0; top: calc(var(--size) * var(--y) / 100); height: 0; text-align: right; }
 .hero-callouts li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--ink-900); opacity: .35; transform-origin: left; animation: callout-line .7s cubic-bezier(.22, .75, .25, 1) calc(.75s + var(--i) * .18s) backwards; }
@@ -1235,7 +1225,7 @@ main :is(.eyebrow, .product-kicker, .kicker) + h3 { margin-top: 12px !important;
 	.product-hero--callouts .product-hero-media { min-height: 0; margin-bottom: 32px; }
 	.product-hero--callouts .product-hero-visual { position: relative; inset: auto; display: block; min-height: 0; }
 	.product-hero--callouts .product-hero-visual > img { position: relative; left: 0; display: block; width: 100%; height: auto; }
-	.hero-shadow { left: 0; width: 100%; height: auto; }
+	.product-hero--callouts .floor-shadow { left: 0; width: 100%; height: auto; }
 	.hero-callouts { position: static; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
 	.hero-callouts li { position: static; height: auto; text-align: left; }
 	.hero-callouts li::before, .hero-callouts li::after, .hero-callouts i { display: none; }
@@ -1243,5 +1233,40 @@ main :is(.eyebrow, .product-kicker, .kicker) + h3 { margin-top: 12px !important;
 	.hero-callouts strong { display: block; margin-bottom: 2px; font-size: 20px; line-height: 1.2; letter-spacing: -.02em; }
 }
 @media (prefers-reduced-motion: reduce) {
-	.product-hero--callouts .product-hero-visual > img, .hero-shadow, .hero-callouts li::before, .hero-callouts li::after, .hero-callouts i, .hero-callouts span { animation: none; }
+	.product-hero--callouts .product-hero-visual > img, .product-hero--callouts .floor-shadow, .hero-callouts li::before, .hero-callouts li::after, .hero-callouts i, .hero-callouts span { animation: none; }
+}
+
+/* ---------- Product cards: the device on white, on its floor shadow (inc/product-shadow.php) ---------- */
+.product-device { position: relative; width: 100%; aspect-ratio: 1; }
+.product-device .floor-shadow, .product-device img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.product-device .floor-shadow { overflow: visible; }
+.product-device img { max-width: none; max-height: none; object-fit: contain; filter: none; }
+
+/* Homepage: three side by side. Subgrid keeps names, lines and links level across the row. */
+.product-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.product-tile { position: relative; display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; padding: 32px; border-radius: var(--radius); background: var(--surface); }
+.product-tile .product-device { max-width: 330px; margin: 0 auto 28px; }
+.product-tile h3 { font-size: 26px; }
+.product-tile p { margin: 10px 0 22px; font-size: 16px; }
+.product-tile .text-link { justify-self: start; align-self: end; }
+.product-tile:hover h3 { color: var(--blue-700); }
+
+/* Products page: one wide card per system, photo and text on the same white. */
+.solution-card:nth-child(n) .solution-media { background: transparent !important; overflow: visible; }
+.solution-media::after { display: none; }
+.solution-media .product-device { max-width: 480px; }
+
+@media (max-width: 860px) {
+	.product-tiles { grid-template-columns: 1fr; }
+	.product-tile { grid-row: auto; grid-template: auto auto 1fr / 260px minmax(0, 1fr); column-gap: 36px; align-items: start; }
+	.product-tile .product-device { grid-row: 1 / 4; margin: 0; }
+	.product-tile h3 { align-self: end; padding-top: 48px; }
+	.product-tile .text-link { align-self: start; }
+	.solution-media { padding: 32px 24px 0; }
+}
+@media (max-width: 640px) {
+	.product-tile { grid-template: none / 1fr; padding: 24px; }
+	.product-tile .product-device { grid-row: auto; max-width: 300px; margin: 0 auto 20px; }
+	.product-tile h3 { padding-top: 0; }
+	.solution-media { min-height: 0; }
 }
