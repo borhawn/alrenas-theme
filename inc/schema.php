@@ -289,3 +289,28 @@ function alrenas_schema_product_breadcrumbs( $crumbs ) {
 	return $out;
 }
 add_filter( 'rank_math/frontend/breadcrumb/items', 'alrenas_schema_product_breadcrumbs' );
+
+/**
+ * Leave price and stock out of link previews. Products are quoted, so Rank Math would send
+ * "Price 0,00$" and "In stock" with every shared product link. An empty value drops the tag.
+ *
+ * @param string $content Tag content.
+ * @return string
+ */
+function alrenas_social_drop_price_tag( $content ) {
+	return is_singular( 'product' ) ? '' : $content;
+}
+add_filter( 'rank_math/opengraph/facebook/product_price_amount', 'alrenas_social_drop_price_tag' );
+add_filter( 'rank_math/opengraph/facebook/product_price_currency', 'alrenas_social_drop_price_tag' );
+add_filter( 'rank_math/opengraph/facebook/product_availability', 'alrenas_social_drop_price_tag' );
+
+/**
+ * The same for the label and value pairs that Slack shows under a link.
+ *
+ * @param array $data Label => value.
+ * @return array
+ */
+function alrenas_social_drop_price_labels( $data ) {
+	return is_singular( 'product' ) ? array() : $data;
+}
+add_filter( 'rank_math/opengraph/slack_enhanced_data', 'alrenas_social_drop_price_labels' );
