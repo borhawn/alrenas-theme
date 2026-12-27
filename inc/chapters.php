@@ -71,10 +71,11 @@ function alrenas_chapters_content() {
 		),
 		'overview' => array(
 			'heading' => __( 'One device to test, train and track balance', 'alrenas' ),
+			// One story: the same patient and framing, only the screen changes.
 			'tiles'   => array(
-				array( 'to' => 'test', 'title' => __( 'Test', 'alrenas' ), 'text' => __( 'Find where balance breaks down', 'alrenas' ), 'clip' => $dir . 'limits-of-stability-test-tall.mp4' ),
-				array( 'to' => 'train', 'title' => __( 'Train', 'alrenas' ), 'text' => __( 'Exercises that play like games', 'alrenas' ), 'clip' => $dir . 'plane-game-training-tall.mp4' ),
-				array( 'to' => 'track', 'title' => __( 'Track', 'alrenas' ), 'text' => __( 'Progress and reports per patient', 'alrenas' ), 'clip' => $dir . 'limits-of-stability-report-tall.mp4' ),
+				array( 'to' => 'test', 'title' => __( 'Test', 'alrenas' ), 'text' => __( 'See where balance breaks down', 'alrenas' ), 'clip' => $dir . 'story-1-test.mp4' ),
+				array( 'to' => 'train', 'title' => __( 'Train', 'alrenas' ), 'text' => __( 'Play games set by the test results', 'alrenas' ), 'clip' => $dir . 'story-2-train.mp4' ),
+				array( 'to' => 'track', 'title' => __( 'Track progress', 'alrenas' ), 'text' => __( 'Compare results from session to session', 'alrenas' ), 'clip' => $dir . 'story-3-track.mp4' ),
 			),
 		),
 		'who'      => array(
