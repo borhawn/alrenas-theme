@@ -176,9 +176,9 @@ function alrenas_showcase( $product ) {
 				),
 				// The first screen is shown large.
 				'screens' => array(
-					array( 'title' => __( 'Postural stability results', 'alrenas' ), 'clip' => $dir . 'postural-stability-results.mp4' ),
-					array( 'title' => __( 'Limits of Stability results', 'alrenas' ), 'clip' => $dir . 'limits-of-stability-results.mp4' ),
-					array( 'title' => __( 'mCTSIB results', 'alrenas' ), 'clip' => $dir . 'mctsib-results.mp4' ),
+					array( 'title' => __( 'Postural stability results', 'alrenas' ), 'photo' => $dir . 'postural-stability-results-screen.webp' ),
+					array( 'title' => __( 'Limits of Stability results', 'alrenas' ), 'photo' => $dir . 'limits-of-stability-results-screen.webp' ),
+					array( 'title' => __( 'mCTSIB results', 'alrenas' ), 'photo' => $dir . 'mctsib-results-screen.webp' ),
 				),
 			),
 			// Shown with the specifications. Both certificates are dated June 20, 2025.

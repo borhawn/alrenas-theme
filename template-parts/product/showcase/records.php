@@ -26,8 +26,8 @@ if ( ! $section ) {
 			</ul>
 		</div>
 		<div class="show-results reveal">
-			<?php foreach ( $section['screens'] as $item ) : ?>
-				<figure class="show-exercise"><div class="show-screen"><?php echo alrenas_showcase_clip( $item['clip'] ); ?></div><figcaption><?php echo esc_html( $item['title'] ); ?></figcaption></figure>
+			<?php foreach ( $section['screens'] as $i => $item ) : ?>
+				<figure class="show-exercise"><div class="show-screen"><?php echo alrenas_showcase_photo( $item['photo'], $i ? '(max-width: 860px) 50vw, 300px' : '(max-width: 860px) 100vw, 620px' ); ?></div><figcaption><?php echo esc_html( $item['title'] ); ?></figcaption></figure>
 			<?php endforeach; ?>
 		</div>
 	</div>
