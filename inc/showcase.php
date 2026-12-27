@@ -152,17 +152,6 @@ function alrenas_showcase( $product ) {
 					array( 'title' => __( 'BESS', 'alrenas' ), 'text' => __( 'Double-leg, single-leg and tandem stance, on firm ground and foam.', 'alrenas' ), 'measure' => __( 'Sway index per stance', 'alrenas' ), 'clip' => $dir . 'bess-test.mp4' ),
 					array( 'title' => __( 'Bilateral comparison', 'alrenas' ), 'text' => __( 'Left leg against right leg, to reveal hidden side differences.', 'alrenas' ), 'measure' => __( 'Sway index per side', 'alrenas' ), 'clip' => $dir . 'bilateral-comparison-test.mp4' ),
 				),
-				'exercises' => array(
-					'heading' => __( 'Then train what the test shows', 'alrenas' ),
-					'items'   => array(
-						array( 'title' => __( 'Weight shift', 'alrenas' ), 'icon' => 'weight-shift', 'clip' => $dir . 'weight-shift-training.webm' ),
-						array( 'title' => __( 'Weight bearing', 'alrenas' ), 'icon' => 'weight-bearing', 'clip' => $dir . 'weight-bearing-training.webm' ),
-						array( 'title' => __( 'Maze control', 'alrenas' ), 'icon' => 'maze', 'clip' => $dir . 'maze-control-training.webm' ),
-						array( 'title' => __( 'Random control', 'alrenas' ), 'icon' => 'random-path', 'clip' => $dir . 'random-control-training.mp4' ),
-						array( 'title' => __( 'Postural stability', 'alrenas' ), 'icon' => 'rings', 'clip' => $dir . 'postural-stability-training.mp4' ),
-						array( 'title' => __( 'Motor control', 'alrenas' ), 'icon' => 'dot-ring', 'clip' => $dir . 'motor-control-training.mp4' ),
-					),
-				),
 			),
 			'records'  => array(
 				'heading' => __( 'Patient profiles, progress and reports', 'alrenas' ),
@@ -179,6 +168,19 @@ function alrenas_showcase( $product ) {
 					array( 'title' => __( 'Postural stability results', 'alrenas' ), 'photo' => $dir . 'postural-stability-results-screen.webp' ),
 					array( 'title' => __( 'Limits of Stability results', 'alrenas' ), 'photo' => $dir . 'limits-of-stability-results-screen.webp' ),
 					array( 'title' => __( 'mCTSIB results', 'alrenas' ), 'photo' => $dir . 'mctsib-results-screen.webp' ),
+				),
+			),
+			// After the reports, because the results set the training.
+			'training' => array(
+				'heading' => __( 'Then train what the test shows', 'alrenas' ),
+				'lead'    => __( 'The results set each patient’s exercises automatically. Pick one to see it on screen.', 'alrenas' ),
+				'items'   => array(
+					array( 'title' => __( 'Weight shift', 'alrenas' ), 'icon' => 'weight-shift', 'clip' => $dir . 'weight-shift-training.webm' ),
+					array( 'title' => __( 'Weight bearing', 'alrenas' ), 'icon' => 'weight-bearing', 'clip' => $dir . 'weight-bearing-training.webm' ),
+					array( 'title' => __( 'Maze control', 'alrenas' ), 'icon' => 'maze', 'clip' => $dir . 'maze-control-training.webm' ),
+					array( 'title' => __( 'Random control', 'alrenas' ), 'icon' => 'random-path', 'clip' => $dir . 'random-control-training.mp4' ),
+					array( 'title' => __( 'Postural stability', 'alrenas' ), 'icon' => 'rings', 'clip' => $dir . 'postural-stability-training.mp4' ),
+					array( 'title' => __( 'Motor control', 'alrenas' ), 'icon' => 'dot-ring', 'clip' => $dir . 'motor-control-training.mp4' ),
 				),
 			),
 			// Shown with the specifications. Both certificates are dated June 20, 2025.

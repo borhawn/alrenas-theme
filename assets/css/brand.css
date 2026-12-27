@@ -1277,8 +1277,9 @@ main :is(.eyebrow, .product-kicker, .kicker) + h3 { margin-top: 12px !important;
 .product-page--showcase section:not(.product-hero) h2 { margin-top: 0 !important; }
 .show { padding: 128px 0; background: var(--surface); }
 .show--tint { background: var(--canvas); }
+.product-page--showcase .product-video { background: var(--surface); }
 .show-heading { max-width: 760px; margin: 0 auto 48px; text-align: center; }
-.show-heading h2, .show-records-copy h2 { margin: 0; font-size: var(--fs-title); line-height: 1.12; text-wrap: balance; }
+.show-heading h2, .show-records-copy h2, .show-exercise-copy h2 { margin: 0; font-size: var(--fs-title); line-height: 1.12; text-wrap: balance; }
 .show-heading p, .show-records-lead { margin: 16px 0 0; color: var(--ink-600); font-size: 18px; line-height: 1.5; text-wrap: balance; }
 .show h3 { margin: 0; font-size: var(--fs-card); line-height: 1.25; }
 .show img, .show video { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
@@ -1368,9 +1369,9 @@ main :is(.eyebrow, .product-kicker, .kicker) + h3 { margin-top: 12px !important;
 .show-test-copy p { margin: 4px 0 0; color: var(--ink-600); font-size: 16px; line-height: 1.5; }
 .show-test-copy .show-measure { flex: none; display: grid; margin: 0; text-align: right; }
 .show-measure strong { color: var(--ink-900); font-family: Manrope, sans-serif; font-size: 18px; }
-.show-subheading { margin: 0 0 24px !important; font-size: var(--fs-feature) !important; }
-.show-exercises { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; margin-top: 72px; }
-.show-exercise-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.show-exercises { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.show-exercise-copy { order: 1; }
+.show-exercise-list { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .show-exercise-tab { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px; border: 0; border-radius: var(--radius); background: transparent; color: var(--ink-900); font: 700 16px/1.25 Manrope, sans-serif; text-align: left; cursor: pointer; transition: background-color .2s ease; }
 .show-exercise-tab:hover { background: var(--blue-100); }
 .show-exercise-tab.is-active { background: var(--surface); color: var(--blue-700); }
@@ -1436,7 +1437,8 @@ main :is(.eyebrow, .product-kicker, .kicker) + h3 { margin-top: 12px !important;
 	.show-test-list { display: flex; gap: 8px; margin: 0 -20px; padding: 0 20px; overflow-x: auto; scrollbar-width: none; }
 	.show-test-list::-webkit-scrollbar { display: none; }
 	.show-test-tab { flex: none; min-height: 48px; padding: 8px 20px; background: var(--surface); white-space: nowrap; }
-	.show-exercises { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 48px; }
+	.show-exercises { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+	.show-exercise-copy { order: 0; }
 	.show-exercise-tab { padding: 8px; }
 }
 @media (max-width: 640px) {

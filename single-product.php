@@ -23,7 +23,7 @@ get_header();
 
 		if ( $is_showcase ) :
 			// Shown, not described: play first, then who it suits, how the platform
-			// works, what it measures and what the clinic keeps. Reference material
+			// works, then test, results and training in the order a clinic does them. Reference material
 			// (specs, comparison, FAQ) follows for visitors who are already interested.
 			get_template_part( 'template-parts/product/hero' );
 			get_template_part( 'template-parts/product/showcase/games' );
@@ -32,6 +32,7 @@ get_header();
 			get_template_part( 'template-parts/product/showcase/platform' );
 			get_template_part( 'template-parts/product/showcase/tests' );
 			get_template_part( 'template-parts/product/showcase/records' );
+			get_template_part( 'template-parts/product/showcase/training' );
 			get_template_part( 'template-parts/product/video' );
 			get_template_part( 'template-parts/product/gallery' );
 		else :
