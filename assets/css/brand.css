@@ -1285,17 +1285,14 @@ main :is(.eyebrow, .product-kicker, .kicker) + h3 { margin-top: 12px !important;
 .show-screen { aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #ebefef; }
 .show [data-panel][hidden] { display: none; }
 
-/* Games: the recording beside the patient playing it */
-.show-pair { display: grid; grid-template-columns: minmax(0, 2.28fr) minmax(0, 1fr); gap: 16px; }
-.show-pair-photo { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--surface); }
-.show-pair-photo .product-clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; }
-.show-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
-.show-tab { display: grid; gap: 4px; padding: 20px 24px; border: 0; border-radius: var(--radius); background: transparent; color: var(--ink-700); font: inherit; text-align: left; cursor: pointer; transition: background-color .2s ease; }
-.show-tab strong { color: var(--ink-900); font-family: Manrope, sans-serif; font-size: var(--fs-card); }
-.show-tab span { font-size: 16px; line-height: 1.4; }
-.show-tab:hover { background: var(--blue-100); }
-.show-tab.is-active { background: var(--surface); }
-.show-tab.is-active strong { color: var(--blue-700); }
+/* Games: the patient playing, beside the three recordings */
+.show-games-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 24px; }
+.show-games-patient { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+.show-games-patient .product-clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.show-games-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.show-games-list article:first-child { grid-column: 1 / -1; }
+.show-games-list h3 { margin: 12px 0 0; }
+.show-games-list p { margin: 4px 0 0; color: var(--ink-600); font-size: 16px; line-height: 1.45; }
 .show-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 48px 0 0; padding: 0; list-style: none; }
 .show-facts li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 16px; padding: 0 24px; }
 .show-games .show-facts { margin: 0 0 48px; }
@@ -1426,6 +1423,8 @@ main :is(.eyebrow, .product-kicker, .kicker) + h3 { margin-top: 12px !important;
 	.show-facts { grid-template-columns: 1fr; gap: 24px; margin-top: 32px; }
 	.show-facts li { grid-template-columns: 48px minmax(0, 1fr); gap: 16px; padding: 0; }
 	.show-games .show-facts { margin-bottom: 32px; }
+	.show-games-grid { grid-template-columns: minmax(0, 1fr); }
+	.show-games-patient { aspect-ratio: 4 / 5; }
 	/* The test names become a row to swipe through above the recording */
 	.show-test-list { display: flex; gap: 8px; margin: 0 -20px; padding: 0 20px; overflow-x: auto; scrollbar-width: none; }
 	.show-test-list::-webkit-scrollbar { display: none; }
@@ -1434,13 +1433,8 @@ main :is(.eyebrow, .product-kicker, .kicker) + h3 { margin-top: 12px !important;
 	.show-subheading { margin-top: 48px !important; }
 }
 @media (max-width: 640px) {
-	.show-screen, .show-pair-photo, .show-person-photo, .show-detail-photo { border-radius: var(--radius-sm); }
-	.show-pair { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-	.show-pair-photo { aspect-ratio: 4 / 3; }
-	.show-tabs { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-	.show-tab { padding: 12px; text-align: center; border-radius: var(--radius-sm); }
-	.show-tab strong { font-size: 16px; }
-	.show-tab span { display: none; }
+	.show-screen, .show-games-patient, .show-person-photo, .show-detail-photo { border-radius: var(--radius-sm); }
+	.show-games-list { gap: 24px 16px; }
 	.show-people-grid { gap: 32px 16px; }
 	.show-person-photo { aspect-ratio: 1; margin-bottom: 12px; }
 	.show-person h3 { font-size: 18px; }

@@ -91,10 +91,11 @@ function alrenas_showcase( $product ) {
 			'games'    => array(
 				'heading' => __( 'Balance training that plays like a game', 'alrenas' ),
 				'lead'    => __( 'Patients steer with their body weight and see every move on screen instantly. The platform measures their balance as they play.', 'alrenas' ),
+				'patient' => $dir . 'plane-game-patient.mp4', // Playing the plane game, so that game comes first.
 				'items'   => array(
-					array( 'title' => __( 'Plane', 'alrenas' ), 'text' => __( 'Lean to fly through the rings.', 'alrenas' ), 'clip' => $dir . 'plane-game.webm', 'patient' => $dir . 'plane-game-patient.mp4' ),
-					array( 'title' => __( '3D maze', 'alrenas' ), 'text' => __( 'Shift weight to roll the ball to the exit.', 'alrenas' ), 'clip' => $dir . '3d-maze-game.webm', 'patient' => $dir . 'maze-game-patient.mp4' ),
-					array( 'title' => __( 'Tennis', 'alrenas' ), 'text' => __( 'Move side to side to return the ball.', 'alrenas' ), 'clip' => $dir . 'tennis-game.webm', 'patient' => $dir . 'tennis-game-patient.mp4' ),
+					array( 'title' => __( 'Plane', 'alrenas' ), 'text' => __( 'Lean to fly through the rings.', 'alrenas' ), 'clip' => $dir . 'plane-game.webm' ),
+					array( 'title' => __( '3D maze', 'alrenas' ), 'text' => __( 'Shift weight to roll the ball to the exit.', 'alrenas' ), 'clip' => $dir . '3d-maze-game.webm' ),
+					array( 'title' => __( 'Tennis', 'alrenas' ), 'text' => __( 'Move side to side to return the ball.', 'alrenas' ), 'clip' => $dir . 'tennis-game.webm' ),
 				),
 				'facts'   => array(
 					array( 'gamepad', __( 'Fun for the patient', 'alrenas' ), __( 'A score to beat instead of repetitions to count.', 'alrenas' ) ),

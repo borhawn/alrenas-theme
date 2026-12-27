@@ -1,6 +1,6 @@
 <?php
 /**
- * Showcase: balance games, each as a screen recording beside a patient playing it. Content: inc/showcase.php.
+ * Showcase: a patient playing, beside screen recordings of the games (the first one is the game they play). Content: inc/showcase.php.
  *
  * @package Alrenas
  */
@@ -14,7 +14,7 @@ if ( ! $section ) {
 }
 // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- media and icon helpers return escaped markup.
 ?>
-<section class="section show show--tint show-games" id="games" data-tabs>
+<section class="section show show--tint show-games" id="games">
 	<div class="container">
 		<div class="show-heading reveal">
 			<h2><?php echo esc_html( $section['heading'] ); ?></h2>
@@ -25,18 +25,13 @@ if ( ! $section ) {
 				<li><span class="show-icon"><?php echo alrenas_icon( $fact[0] ); ?></span><div><h3><?php echo esc_html( $fact[1] ); ?></h3><p><?php echo esc_html( $fact[2] ); ?></p></div></li>
 			<?php endforeach; ?>
 		</ul>
-		<div class="show-stage reveal">
-			<?php foreach ( $section['items'] as $i => $item ) : ?>
-				<div class="show-pair" id="game-panel-<?php echo esc_attr( $i ); ?>" role="tabpanel" aria-labelledby="game-tab-<?php echo esc_attr( $i ); ?>" data-panel="game-<?php echo esc_attr( $i ); ?>"<?php echo $i ? ' hidden' : ''; ?>>
-					<div class="show-screen"><?php echo alrenas_showcase_clip( $item['clip'] ); ?></div>
-					<div class="show-pair-photo"><?php echo alrenas_showcase_clip( $item['patient'] ); ?></div>
-				</div>
-			<?php endforeach; ?>
-		</div>
-		<div class="show-tabs reveal" role="tablist" aria-label="<?php esc_attr_e( 'Balance games', 'alrenas' ); ?>">
-			<?php foreach ( $section['items'] as $i => $item ) : ?>
-				<button type="button" role="tab" id="game-tab-<?php echo esc_attr( $i ); ?>" aria-controls="game-panel-<?php echo esc_attr( $i ); ?>" aria-selected="<?php echo $i ? 'false' : 'true'; ?>" class="show-tab<?php echo $i ? '' : ' is-active'; ?>" data-tab="game-<?php echo esc_attr( $i ); ?>"><strong><?php echo esc_html( $item['title'] ); ?></strong><span><?php echo esc_html( $item['text'] ); ?></span></button>
-			<?php endforeach; ?>
+		<div class="show-games-grid reveal">
+			<div class="show-games-patient"><?php echo alrenas_showcase_clip( $section['patient'] ); ?></div>
+			<div class="show-games-list">
+				<?php foreach ( $section['items'] as $item ) : ?>
+					<article><div class="show-screen"><?php echo alrenas_showcase_clip( $item['clip'] ); ?></div><h3><?php echo esc_html( $item['title'] ); ?></h3><p><?php echo esc_html( $item['text'] ); ?></p></article>
+				<?php endforeach; ?>
+			</div>
 		</div>
 	</div>
 </section>
