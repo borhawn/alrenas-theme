@@ -63,19 +63,19 @@ function alrenas_chapters_content() {
 		'nav'      => array(
 			'overview' => __( 'Overview', 'alrenas' ),
 			'who'      => __( 'Who it’s for', 'alrenas' ),
-			'test'     => __( 'Test', 'alrenas' ),
+			'test'     => __( 'Assess', 'alrenas' ),
 			'train'    => __( 'Train', 'alrenas' ),
 			'track'    => __( 'Track', 'alrenas' ),
 			'platform' => __( 'Platform', 'alrenas' ),
 			'specs'    => __( 'Specs', 'alrenas' ),
 		),
 		'overview' => array(
-			'heading' => __( 'One device to test, train and track balance', 'alrenas' ),
+			'heading' => __( 'One device to assess, train and track balance', 'alrenas' ),
 			// One story: the patient is tested, trains on the moving platform, then the therapist goes through the results.
 			'tiles'   => array(
-				array( 'to' => 'test', 'title' => __( 'Test', 'alrenas' ), 'text' => __( 'See where balance breaks down', 'alrenas' ), 'clip' => $dir . 'clip-test.mp4' ),
+				array( 'to' => 'test', 'title' => __( 'Assess', 'alrenas' ), 'text' => __( 'See where balance breaks down', 'alrenas' ), 'clip' => $dir . 'clip-test.mp4' ),
 				array( 'to' => 'train', 'title' => __( 'Train', 'alrenas' ), 'text' => __( 'Play games on a platform that tilts', 'alrenas' ), 'clip' => $dir . 'clip-train.mp4' ),
-				array( 'to' => 'track', 'title' => __( 'Track progress', 'alrenas' ), 'text' => __( 'Compare results between sessions', 'alrenas' ), 'clip' => $dir . 'clip-track.mp4' ),
+				array( 'to' => 'track', 'title' => __( 'Track', 'alrenas' ), 'text' => __( 'Compare results between sessions', 'alrenas' ), 'clip' => $dir . 'clip-track.mp4' ),
 			),
 		),
 		'who'      => array(
