@@ -265,7 +265,12 @@
     if (visible && !loaded) {
       loaded = true;
       const art = new Image();
-      art.onload = () => setUp(art);
+      // The plate waits for the photo it sits in, or it would float on an empty frame.
+      const photo = demo.querySelector('.platform-scene img');
+      art.onload = () => {
+        if (!photo || (photo.complete && photo.naturalWidth)) setUp(art);
+        else photo.addEventListener('load', () => setUp(art), { once: true });
+      };
       art.src = canvas.dataset.art;
     }
     wake();

@@ -2,7 +2,7 @@
 /**
  * Customer quote-requested email: a progress row, the recommended device
  * as a large photo with one line on why, and short tiles for a demo or
- * research loan when the buyer asked for one. No prices yet.
+ * research support when the buyer asked for one. No prices yet.
  *
  * @package Alrenas
  */
@@ -67,7 +67,7 @@ echo alrenas_email_product_hero( $order, $reason ? __( 'Recommended for you', 'a
 
 <?php if ( in_array( 'loan', $wants, true ) ) : ?>
 	<table class="email-chip" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td>
-		<strong><?php esc_html_e( 'Research loan:', 'alrenas' ); ?></strong> <?php esc_html_e( 'reply with your study question, participants, start date and institution.', 'alrenas' ); ?>
+		<strong><?php esc_html_e( 'Research support:', 'alrenas' ); ?></strong> <?php esc_html_e( 'reply with your study question, participants, start date and institution.', 'alrenas' ); ?>
 	</td></tr></table>
 <?php endif; ?>
 

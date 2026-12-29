@@ -27,18 +27,22 @@ function alrenas_handle_quote_request() {
 		wp_send_json_success( array( 'message' => esc_html__( 'Thanks -- we will be in touch shortly.', 'alrenas' ) ) );
 	}
 
-	$name       = isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '';
-	$email      = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+	$first_name = isset( $_POST['first_name'] ) ? sanitize_text_field( wp_unslash( $_POST['first_name'] ) ) : '';
+	$last_name  = isset( $_POST['last_name'] ) ? sanitize_text_field( wp_unslash( $_POST['last_name'] ) ) : '';
+	$raw_email  = isset( $_POST['email'] ) ? trim( wp_unslash( $_POST['email'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized on the next line.
+	$email      = sanitize_email( $raw_email );
 	$phone      = isset( $_POST['phone'] ) ? sanitize_text_field( wp_unslash( $_POST['phone'] ) ) : '';
 	$company    = isset( $_POST['company'] ) ? sanitize_text_field( wp_unslash( $_POST['company'] ) ) : '';
 	$notes      = isset( $_POST['notes'] ) ? sanitize_textarea_field( wp_unslash( $_POST['notes'] ) ) : '';
 	$product_id = isset( $_POST['product_id'] ) ? absint( $_POST['product_id'] ) : 0;
 	$quantity   = isset( $_POST['quantity'] ) ? min( 999, max( 1, absint( $_POST['quantity'] ) ) ) : 1;
 
-	$home_user = isset( $_POST['lead']['role'] ) && 'home' === sanitize_key( wp_unslash( $_POST['lead']['role'] ) );
-
-	if ( '' === $name || ! is_email( $email ) || ( '' === $company && ! $home_user ) ) {
-		wp_send_json_error( array( 'message' => esc_html__( 'Please fill in your name, a valid email address and your company or clinic name.', 'alrenas' ) ) );
+	if ( '' === $first_name || '' === $last_name || '' === $phone ) {
+		wp_send_json_error( array( 'message' => esc_html__( 'Please fill in your first name, last name and phone number.', 'alrenas' ) ) );
+	}
+	// Email is optional, but a mistyped one is worth fixing now.
+	if ( '' !== $raw_email && ! is_email( $email ) ) {
+		wp_send_json_error( array( 'message' => esc_html__( 'Please enter a valid email address, or leave it empty.', 'alrenas' ) ) );
 	}
 
 	// Guided form answers (optional: the plain form sends none).
@@ -60,6 +64,7 @@ function alrenas_handle_quote_request() {
 
 	// With a product chosen, recommend that product.
 	if ( $recommendation && ! empty( $_POST['product_id'] ) ) {
+		$recommendation['matched'] = true;
 		foreach ( alrenas_guided_products() as $key => $info ) {
 			if ( $info['slug'] === $product->get_slug() ) {
 				$recommendation['key']    = $key;
@@ -68,10 +73,6 @@ function alrenas_handle_quote_request() {
 			}
 		}
 	}
-
-	$name_parts = explode( ' ', $name, 2 );
-	$first_name = $name_parts[0];
-	$last_name  = isset( $name_parts[1] ) ? $name_parts[1] : '';
 
 	$order = wc_create_order();
 
@@ -93,14 +94,10 @@ function alrenas_handle_quote_request() {
 
 	if ( $answers ) {
 		$order->update_meta_data( '_alrenas_lead_answers', $answers );
-		$order->update_meta_data( '_alrenas_lead_recommendation', $product->get_name() );
+		$order->update_meta_data( '_alrenas_lead_recommendation', $recommendation['matched'] ? $product->get_name() : __( 'No clear match, ask the customer', 'alrenas' ) );
 		if ( ! empty( $recommendation['reason'] ) ) {
 			$order->update_meta_data( '_alrenas_lead_reason', $recommendation['reason'] );
 		}
-	}
-	$country = isset( $_POST['country'] ) ? sanitize_text_field( wp_unslash( $_POST['country'] ) ) : '';
-	if ( $country ) {
-		$order->update_meta_data( '_alrenas_lead_country', $country );
 	}
 	// Where the request came from, for lead reporting.
 	$source   = isset( $_POST['source_page'] ) ? esc_url_raw( wp_unslash( $_POST['source_page'] ) ) : '';
@@ -124,10 +121,10 @@ function alrenas_handle_quote_request() {
 	$order->update_status( 'quote-requested', esc_html__( 'Quote request submitted by customer.', 'alrenas' ) );
 
 	$response = array(
-		'message' => esc_html__( 'Thanks, your request is in. We will reply by email with pricing and next steps.', 'alrenas' ),
+		'message' => esc_html__( 'Thanks, your request is in. We will get back to you with pricing and next steps.', 'alrenas' ),
 	);
 
-	if ( $recommendation ) {
+	if ( $recommendation && $recommendation['matched'] ) {
 		$info   = alrenas_guided_products()[ $recommendation['key'] ];
 		$reason = $recommendation['reason'] ? $recommendation['reason'] : '';
 		$response['recommendation'] = array(

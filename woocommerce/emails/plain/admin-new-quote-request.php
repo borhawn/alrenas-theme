@@ -24,7 +24,7 @@ if ( $first_item ) {
 	echo esc_html__( 'Product:', 'alrenas' ) . ' ' . esc_html( $first_item->get_name() ) . "\n";
 	echo esc_html__( 'Quantity:', 'alrenas' ) . ' ' . esc_html( $first_item->get_quantity() ) . "\n";
 }
-echo esc_html__( 'Email:', 'alrenas' ) . ' ' . esc_html( $order->get_billing_email() ) . "\n";
+echo esc_html__( 'Email:', 'alrenas' ) . ' ' . esc_html( $order->get_billing_email() ? $order->get_billing_email() : __( 'not given, please call', 'alrenas' ) ) . "\n";
 if ( $order->get_billing_phone() ) {
 	echo esc_html__( 'Phone:', 'alrenas' ) . ' ' . esc_html( $order->get_billing_phone() ) . "\n";
 }

@@ -75,6 +75,12 @@ function alrenas_render_quote_meta_box( $post_or_order_object ) {
 
 	printf( '<p><strong>%s</strong></p>', esc_html( $statuses[ $status ] ) );
 
+	if ( ! $order->get_billing_email() ) {
+		/* translators: %s: customer phone number. */
+		echo '<p class="description">' . esc_html( sprintf( __( 'This customer left no email address, so the quote cannot be emailed. Call them on %s, or add an email address to the order and save it.', 'alrenas' ), $order->get_billing_phone() ) ) . '</p>';
+		return;
+	}
+
 	$action = 'quote-requested' === $status ? 'alrenas_send_quote' : 'alrenas_resend_quote';
 	$url    = wp_nonce_url(
 		add_query_arg(

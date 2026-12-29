@@ -59,6 +59,8 @@ $document_id = (int) alrenas_get_product_meta( $product->get_id(), 'document_id'
 
 <?php get_template_part( 'template-parts/product/showcase/platform', null, array( 'chapter' => $head( $chap['platform'] ) ) ); ?>
 
+<?php get_template_part( 'template-parts/product/video' ); ?>
+
 <section class="show chap chap--tint" id="test">
 	<div class="container">
 		<?php echo $head( $chap['test'] ); ?>
@@ -83,7 +85,8 @@ $document_id = (int) alrenas_get_product_meta( $product->get_id(), 'document_id'
 			<div class="chap-patient reveal"><?php echo alrenas_showcase_clip( $show['touch']['patient'] ); ?></div>
 			<?php echo $picker( 'touch', $show['touch']['items'], __( 'Touchscreen games', 'alrenas' ) ); ?>
 		</div>
-		<details class="chap-more reveal"><summary><?php echo esc_html( $chap['train']['exercises'] ); ?><i></i></summary><?php echo $picker( 'exercise', $show['training']['items'], __( 'Exercises', 'alrenas' ) ); ?></details>
+		<div class="chap-head chap-head--sub reveal" id="exercises"><h3><?php echo esc_html( $chap['train']['exercises'] ); ?></h3></div>
+		<?php echo $picker( 'exercise', $show['training']['items'], __( 'Exercises', 'alrenas' ) ); ?>
 	</div>
 </section>
 
@@ -132,8 +135,6 @@ $document_id = (int) alrenas_get_product_meta( $product->get_id(), 'document_id'
 		<p class="chap-note reveal"><?php echo esc_html( $show['people']['note'] ); ?> <a href="<?php echo esc_url( home_url( '/contact/?request=loan#inquiry' ) ); ?>"><?php echo esc_html( $show['people']['link'] ); ?></a></p>
 	</div>
 </section>
-
-<?php get_template_part( 'template-parts/product/video' ); ?>
 
 <section class="show chap chap--tint" id="specs">
 	<div class="container">

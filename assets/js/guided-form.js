@@ -35,8 +35,6 @@
     const current = form.querySelector('[data-guided-current]');
     const fill = form.querySelector('[data-guided-progress]');
     const error = form.querySelector('[data-quote-form-error]');
-    const company = form.querySelector('[data-guided-company]');
-    const companyStar = form.querySelector('[data-guided-company-star]');
     const result = form.parentElement.querySelector('[data-guided-result]');
     const isProduct = form.dataset.guidedMode === 'product';
     const formName = isProduct ? 'product_quote' : 'guided_form';
@@ -73,13 +71,6 @@
       }
     };
 
-    // Home users have no organization to name.
-    const syncCompany = () => {
-      const home = form.querySelector('input[name="lead[role]"]:checked')?.value === 'home';
-      if (company) company.required = !home;
-      if (companyStar) companyStar.hidden = home;
-    };
-
     const validate = step => {
       const unanswered = [...step.querySelectorAll('[data-guided-question]')]
         .filter(group => !group.querySelector('input:checked'));
@@ -88,16 +79,16 @@
         unanswered[0].querySelector('input')?.focus();
         return false;
       }
-      const fields = [...step.querySelectorAll('[data-guided-required]')];
-      const missing = fields.filter(field => field.required && (!field.value.trim() || !field.checkValidity()));
+      const fields = [...step.querySelectorAll('[data-guided-field]')];
+      const missing = fields.filter(field => (field.required && !field.value.trim()) || !field.checkValidity());
       fields.forEach(field => {
         const bad = missing.includes(field);
         field.classList.toggle('is-invalid', bad);
         if (bad) field.setAttribute('aria-invalid', 'true'); else field.removeAttribute('aria-invalid');
       });
       if (missing.length) {
-        showError(missing.some(field => field.type === 'email' && field.value.trim())
-          ? 'Please enter a valid email address.'
+        showError(missing.every(field => field.type === 'email')
+          ? 'Please enter a valid email address, or leave it empty.'
           : 'Please fill in the fields marked with *.');
         missing[0].focus();
         return false;
@@ -119,7 +110,6 @@
         started = true;
         track('quote_form_start');
       }
-      if (event.target.name === 'lead[role]') syncCompany();
       if (event.target.matches?.('[data-guided-question] input')) clearError();
       // A screen with a single one-answer question moves on by itself.
       const step = steps[index];
@@ -137,7 +127,6 @@
     const reset = () => {
       form.reset();
       started = false;
-      syncCompany();
       form.hidden = false;
       if (result) result.hidden = true;
       if (submit) submit.disabled = false;
@@ -227,13 +216,12 @@
         });
     });
 
-    // "Ask about a research loan" links here with ?request=loan: tick the matching answers.
+    // The research links on product pages point here with ?request=loan: tick the matching answers.
     if (!isProduct && new URLSearchParams(window.location.search).get('request') === 'loan') {
       form.querySelectorAll('input[name="lead[role]"][value="research"], input[name="lead[want][]"][value="loan"]')
         .forEach(input => { input.checked = true; });
     }
 
-    syncCompany();
     show(0);
   });
 })();

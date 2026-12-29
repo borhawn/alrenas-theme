@@ -125,7 +125,7 @@ function alrenas_chapters_content() {
 			'heading'   => __( 'Balance training that plays like a game', 'alrenas' ),
 			'strong'    => __( 'Patients steer with their body weight.', 'alrenas' ),
 			'lead'      => __( 'They see every move on screen instantly, and the platform measures their balance as they play.', 'alrenas' ),
-			'exercises' => __( 'See the guided exercises', 'alrenas' ),
+			'exercises' => __( 'Guided exercises', 'alrenas' ),
 		),
 		'track'    => array(
 			'heading' => __( 'Patient progress and reports', 'alrenas' ),

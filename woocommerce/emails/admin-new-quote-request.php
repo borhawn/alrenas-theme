@@ -29,7 +29,7 @@ printf( esc_html__( '%s just submitted a quote request.', 'alrenas' ), esc_html(
 		<p style="margin:0 0 8px;"><strong><?php esc_html_e( 'Product:', 'alrenas' ); ?></strong> <?php echo esc_html( $first_item->get_name() ); ?></p>
 		<p style="margin:0 0 8px;"><strong><?php esc_html_e( 'Quantity:', 'alrenas' ); ?></strong> <?php echo esc_html( $first_item->get_quantity() ); ?></p>
 	<?php endif; ?>
-	<p style="margin:0 0 8px;"><strong><?php esc_html_e( 'Email:', 'alrenas' ); ?></strong> <?php echo esc_html( $order->get_billing_email() ); ?></p>
+	<p style="margin:0 0 8px;"><strong><?php esc_html_e( 'Email:', 'alrenas' ); ?></strong> <?php echo esc_html( $order->get_billing_email() ? $order->get_billing_email() : __( 'not given, please call', 'alrenas' ) ); ?></p>
 	<?php if ( $order->get_billing_phone() ) : ?>
 		<p style="margin:0 0 8px;"><strong><?php esc_html_e( 'Phone:', 'alrenas' ); ?></strong> <?php echo esc_html( $order->get_billing_phone() ); ?></p>
 	<?php endif; ?>
@@ -55,12 +55,14 @@ printf( esc_html__( '%s just submitted a quote request.', 'alrenas' ), esc_html(
 
 <p>
 	<a class="email-button" href="<?php echo esc_url( $order->get_edit_order_url() ); ?>"><?php esc_html_e( 'View & Price This Quote', 'alrenas' ); ?></a>
+	<?php if ( $order->get_billing_email() ) : ?>
 	<a class="email-secondary-button" href="<?php echo esc_url( 'mailto:' . $order->get_billing_email() . '?subject=' . rawurlencode( __( 'Your Alrenas quote request', 'alrenas' ) ) ); ?>">
 		<?php
 		/* translators: %s: customer first name. */
 		printf( esc_html__( 'Reply to %s', 'alrenas' ), esc_html( $order->get_billing_first_name() ? $order->get_billing_first_name() : __( 'the customer', 'alrenas' ) ) );
 		?>
 	</a>
+	<?php endif; ?>
 </p>
 
 <?php if ( $additional_content ) : ?>

@@ -43,7 +43,8 @@ function alrenas_guided_products() {
 }
 
 /**
- * The questions. Each option's 'points' feed the recommendation.
+ * The questions. Each option's 'points' feed the recommendation. 'retired'
+ * questions and options are no longer asked, only shown on older requests.
  *
  * @return array
  */
@@ -61,50 +62,28 @@ function alrenas_guided_questions() {
 				'home'        => array( 'label' => __( 'Home or private use', 'alrenas' ), 'points' => array( 'sbt' => 1 ) ),
 			),
 		),
+		// No longer asked. Kept so requests that already have these answers still show them.
 		'challenge' => array(
 			'label'   => __( 'What do you need help with?', 'alrenas' ),
-			'hint'    => __( 'Choose all that apply.', 'alrenas' ),
 			'type'    => 'multi',
+			'retired' => true,
 			'options' => array(
-				'standing' => array(
-					'label'  => __( 'Patients can’t stand on their own after a stroke or injury', 'alrenas' ),
-					'points' => array( 'sbt' => 3 ),
-					'reason' => __( 'it supports patients from foot to hip so they can stand safely and train balance while standing.', 'alrenas' ),
-				),
-				'scores'   => array(
-					'label'  => __( 'We need objective fall-risk and balance scores, not stopwatch tests', 'alrenas' ),
-					'points' => array( 'stabilometric' => 3, 'dyn' => 1 ),
-					'reason' => __( 'it runs standard balance tests such as mCTSIB and Limits of Stability on a force platform and reports the scores.', 'alrenas' ),
-				),
-				'bored'    => array(
-					'label'  => __( 'Patients get bored and skip their balance exercises', 'alrenas' ),
-					'points' => array( 'stabilometric' => 1, 'dyn' => 1, 'sbt' => 1 ),
-					'reason' => __( 'its balance games turn exercises into play, so patients keep going.', 'alrenas' ),
-				),
-				'hard'     => array(
-					'label'  => __( 'Athletes or advanced patients need harder balance work', 'alrenas' ),
-					'points' => array( 'dyn' => 3 ),
-					'reason' => __( 'the platform tilts up to 15° with 50 resistance levels, so training can get harder as patients improve.', 'alrenas' ),
-				),
-				'data'     => array(
-					'label'  => __( 'We need data and reports for doctors, insurers or research', 'alrenas' ),
-					'points' => array( 'stabilometric' => 2, 'dyn' => 2 ),
-					'reason' => __( 'it saves every test per patient and exports PDF and Excel reports.', 'alrenas' ),
-				),
-				'replace'  => array(
-					'label'  => __( 'Our current system is too expensive, outdated or unsupported', 'alrenas' ),
-					'points' => array( 'stabilometric' => 1, 'dyn' => 1 ),
-					'reason' => __( 'it covers balance assessment and training in one system, with remote software updates under warranty.', 'alrenas' ),
-				),
+				'standing' => array( 'label' => __( 'Patients can’t stand on their own after a stroke or injury', 'alrenas' ) ),
+				'scores' => array( 'label' => __( 'We need objective fall-risk and balance scores, not stopwatch tests', 'alrenas' ) ),
+				'bored' => array( 'label' => __( 'Patients get bored and skip their balance exercises', 'alrenas' ) ),
+				'hard' => array( 'label' => __( 'Athletes or advanced patients need harder balance work', 'alrenas' ) ),
+				'data' => array( 'label' => __( 'We need data and reports for doctors, insurers or research', 'alrenas' ) ),
+				'replace' => array( 'label' => __( 'Our current system is too expensive, outdated or unsupported', 'alrenas' ) ),
 			),
 		),
 		'volume'    => array(
 			'label'   => __( 'How many patients or athletes a week?', 'alrenas' ),
 			'type'    => 'single',
+			'retired' => true,
 			'options' => array(
-				'lt10'  => array( 'label' => __( 'Fewer than 10', 'alrenas' ) ),
+				'lt10' => array( 'label' => __( 'Fewer than 10', 'alrenas' ) ),
 				'10-30' => array( 'label' => __( '10 to 30', 'alrenas' ) ),
-				'30+'   => array( 'label' => __( 'More than 30', 'alrenas' ) ),
+				'30+' => array( 'label' => __( 'More than 30', 'alrenas' ) ),
 			),
 		),
 		'groups'    => array(
@@ -112,11 +91,12 @@ function alrenas_guided_questions() {
 			'hint'    => __( 'Choose all that apply.', 'alrenas' ),
 			'type'    => 'multi',
 			'options' => array(
-				'neuro'    => array( 'label' => __( 'Stroke and neurological patients', 'alrenas' ), 'points' => array( 'sbt' => 1 ) ),
-				'ortho'    => array( 'label' => __( 'Orthopedic patients', 'alrenas' ), 'points' => array( 'dyn' => 1 ) ),
-				'sports'   => array( 'label' => __( 'Athletes', 'alrenas' ), 'points' => array( 'dyn' => 1 ) ),
-				'older'    => array( 'label' => __( 'Older adults', 'alrenas' ), 'points' => array( 'stabilometric' => 1 ) ),
-				'research' => array( 'label' => __( 'Research participants', 'alrenas' ), 'points' => array( 'stabilometric' => 1 ) ),
+				'neuro'    => array( 'label' => __( 'Stroke and neurological patients', 'alrenas' ), 'points' => array( 'sbt' => 1 ), 'reason' => __( 'it supports patients from foot to hip so they can stand safely and train balance while standing.', 'alrenas' ) ),
+				'ortho'    => array( 'label' => __( 'Orthopedic patients', 'alrenas' ), 'points' => array( 'dyn' => 1 ), 'reason' => __( 'the platform tilts up to 15° with 50 resistance levels, so training can get harder as patients improve.', 'alrenas' ) ),
+				'sports'   => array( 'label' => __( 'Athletes', 'alrenas' ), 'points' => array( 'dyn' => 1 ), 'reason' => __( 'the platform tilts up to 15° with 50 resistance levels, so training can get harder as patients improve.', 'alrenas' ) ),
+				'older'    => array( 'label' => __( 'Older adults', 'alrenas' ), 'points' => array( 'stabilometric' => 1 ), 'reason' => __( 'it runs standard balance tests such as mCTSIB and Limits of Stability on a force platform and reports the scores.', 'alrenas' ) ),
+				'research' => array( 'label' => __( 'Research participants', 'alrenas' ), 'points' => array( 'stabilometric' => 1 ), 'reason' => __( 'it saves every test per patient and exports PDF and Excel reports.', 'alrenas' ) ),
+				'other'    => array( 'label' => __( 'Other', 'alrenas' ) ),
 			),
 		),
 		'want'      => array(
@@ -126,20 +106,33 @@ function alrenas_guided_questions() {
 			'options' => array(
 				'quote'   => array( 'label' => __( 'A price quote', 'alrenas' ) ),
 				'demo'    => array( 'label' => __( 'A live online demo', 'alrenas' ) ),
-				'catalog' => array( 'label' => __( 'The product catalog', 'alrenas' ) ),
-				'loan'    => array( 'label' => __( 'A research device loan', 'alrenas' ) ),
+				'loan'    => array( 'label' => __( 'Research support', 'alrenas' ) ),
+				'catalog' => array( 'label' => __( 'The product catalog', 'alrenas' ), 'retired' => true ),
 			),
 		),
 		'timeline'  => array(
 			'label'   => __( 'When are you planning to buy?', 'alrenas' ),
 			'type'    => 'single',
 			'options' => array(
-				'now'   => array( 'label' => __( 'Now', 'alrenas' ) ),
-				'3m'    => array( 'label' => __( 'Within 3 months', 'alrenas' ) ),
-				'later' => array( 'label' => __( 'Later or not sure', 'alrenas' ) ),
+				'1m'     => array( 'label' => __( 'In one month', 'alrenas' ) ),
+				'3m'     => array( 'label' => __( 'In 3 months', 'alrenas' ) ),
+				'1y'     => array( 'label' => __( 'In a year', 'alrenas' ) ),
+				'unsure' => array( 'label' => __( 'Not sure', 'alrenas' ) ),
+				'now'    => array( 'label' => __( 'Now', 'alrenas' ), 'retired' => true ),
+				'later'  => array( 'label' => __( 'Later or not sure', 'alrenas' ), 'retired' => true ),
 			),
 		),
 	);
+}
+
+/**
+ * The options a question still offers.
+ *
+ * @param array $question Question.
+ * @return array
+ */
+function alrenas_guided_open_options( $question ) {
+	return array_filter( $question['options'], static function ( $option ) { return empty( $option['retired'] ); } );
 }
 
 /**
@@ -152,11 +145,11 @@ function alrenas_guided_clean_answers( $raw ) {
 	$clean = array();
 
 	foreach ( alrenas_guided_questions() as $key => $question ) {
-		if ( ! isset( $raw[ $key ] ) ) {
+		if ( ! empty( $question['retired'] ) || ! isset( $raw[ $key ] ) ) {
 			continue;
 		}
 		$values = array_map( 'sanitize_key', (array) wp_unslash( $raw[ $key ] ) );
-		$values = array_values( array_intersect( $values, array_keys( $question['options'] ) ) );
+		$values = array_values( array_intersect( $values, array_keys( alrenas_guided_open_options( $question ) ) ) );
 		if ( ! $values ) {
 			continue;
 		}
@@ -170,7 +163,7 @@ function alrenas_guided_clean_answers( $raw ) {
  * Pick a product from the answers.
  *
  * @param array $answers Clean answers.
- * @return array { key, reason }
+ * @return array { key, reason, matched: false when no answer points to a device }
  */
 function alrenas_guided_recommend( $answers ) {
 	$questions = alrenas_guided_questions();
@@ -198,7 +191,7 @@ function alrenas_guided_recommend( $answers ) {
 		$reason = $reasons[ $best ][0][1];
 	}
 
-	return array( 'key' => $best, 'reason' => $reason );
+	return array( 'key' => $best, 'reason' => $reason, 'matched' => $scores[ $best ] > 0 );
 }
 
 /**

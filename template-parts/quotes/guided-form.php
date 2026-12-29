@@ -6,7 +6,7 @@
  *
  * Args:
  *   mode: 'full' (Contact page, homepage) or 'product' (quote pop-up; the
- *         product is already chosen, so the "what do you need" screen is skipped).
+ *         product is already chosen).
  *
  * @package Alrenas
  */
@@ -27,7 +27,7 @@ $choices = static function ( $key ) use ( $questions, $uid ) {
 	<div class="guided-question" data-guided-question="<?php echo esc_attr( $key ); ?>" data-guided-type="<?php echo esc_attr( $question['type'] ); ?>" role="group" aria-labelledby="<?php echo esc_attr( "{$uid}-{$key}" ); ?>">
 		<p class="guided-question-label" id="<?php echo esc_attr( "{$uid}-{$key}" ); ?>"><?php echo esc_html( $question['label'] ); ?><?php if ( ! empty( $question['hint'] ) ) : ?> <small><?php echo esc_html( $question['hint'] ); ?></small><?php endif; ?></p>
 		<div class="guided-choices">
-			<?php foreach ( $question['options'] as $value => $option ) : ?>
+			<?php foreach ( alrenas_guided_open_options( $question ) as $value => $option ) : ?>
 				<label class="guided-choice">
 					<input type="<?php echo esc_attr( $type ); ?>" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>">
 					<span><?php echo esc_html( $option['label'] ); ?></span>
@@ -38,13 +38,7 @@ $choices = static function ( $key ) use ( $questions, $uid ) {
 	<?php
 };
 
-$steps = array( array( 'role' ) );
-if ( 'full' === $mode ) {
-	$steps[] = array( 'challenge' );
-}
-$steps[] = array( 'volume', 'groups' );
-$steps[] = array( 'want', 'timeline', 'country' );
-$steps[] = array( 'contact' );
+$steps = array( array( 'role' ), array( 'groups' ), array( 'want', 'timeline' ), array( 'contact' ) );
 $total   = count( $steps );
 ?>
 <form class="guided-form" data-guided-form data-guided-mode="<?php echo esc_attr( $mode ); ?>" novalidate>
@@ -76,32 +70,31 @@ $total   = count( $steps );
 	<?php foreach ( $steps as $index => $items ) : ?>
 		<div class="guided-step" data-guided-step <?php echo $index ? 'hidden' : ''; ?>>
 			<?php foreach ( $items as $item ) : ?>
-				<?php if ( 'country' === $item ) : ?>
+				<?php if ( 'contact' === $item ) : ?>
+					<div class="quote-field-row">
+						<label class="quote-field">
+							<span><?php esc_html_e( 'First name', 'alrenas' ); ?> <em>*</em></span>
+							<input type="text" name="first_name" required autocomplete="given-name" data-guided-field>
+						</label>
+						<label class="quote-field">
+							<span><?php esc_html_e( 'Last name', 'alrenas' ); ?> <em>*</em></span>
+							<input type="text" name="last_name" required autocomplete="family-name" data-guided-field>
+						</label>
+					</div>
+					<div class="quote-field-row">
+						<label class="quote-field">
+							<span><?php esc_html_e( 'Phone or WhatsApp', 'alrenas' ); ?> <em>*</em></span>
+							<input type="tel" name="phone" required autocomplete="tel" data-guided-field>
+						</label>
+						<label class="quote-field">
+							<span><?php esc_html_e( 'Email', 'alrenas' ); ?> <small><?php esc_html_e( '(optional)', 'alrenas' ); ?></small></span>
+							<input type="email" name="email" autocomplete="email" data-guided-field>
+						</label>
+					</div>
 					<label class="quote-field">
-						<span><?php esc_html_e( 'Country', 'alrenas' ); ?> <em>*</em></span>
-						<input type="text" name="country" required autocomplete="country-name" data-guided-required>
+						<span><?php esc_html_e( 'Organization', 'alrenas' ); ?> <small><?php esc_html_e( '(optional)', 'alrenas' ); ?></small></span>
+						<input type="text" name="company" autocomplete="organization">
 					</label>
-				<?php elseif ( 'contact' === $item ) : ?>
-					<div class="quote-field-row">
-						<label class="quote-field">
-							<span><?php esc_html_e( 'Name', 'alrenas' ); ?> <em>*</em></span>
-							<input type="text" name="name" required autocomplete="name" data-guided-required>
-						</label>
-						<label class="quote-field">
-							<span><?php esc_html_e( 'Email', 'alrenas' ); ?> <em>*</em></span>
-							<input type="email" name="email" required autocomplete="email" data-guided-required>
-						</label>
-					</div>
-					<div class="quote-field-row">
-						<label class="quote-field">
-							<span><?php esc_html_e( 'Organization', 'alrenas' ); ?> <em data-guided-company-star>*</em></span>
-							<input type="text" name="company" required autocomplete="organization" data-guided-required data-guided-company>
-						</label>
-						<label class="quote-field">
-							<span><?php esc_html_e( 'Phone or WhatsApp', 'alrenas' ); ?> <small><?php esc_html_e( '(optional)', 'alrenas' ); ?></small></span>
-							<input type="tel" name="phone" autocomplete="tel">
-						</label>
-					</div>
 					<label class="quote-field">
 						<span><?php esc_html_e( 'Anything else we should know?', 'alrenas' ); ?> <small><?php esc_html_e( '(optional)', 'alrenas' ); ?></small></span>
 						<textarea name="notes" rows="3"></textarea>
@@ -125,7 +118,7 @@ $total   = count( $steps );
 		<button type="button" class="btn btn-primary" data-guided-next><?php esc_html_e( 'Next', 'alrenas' ); ?></button>
 		<button type="submit" class="btn btn-primary" data-quote-submit hidden><span data-quote-submit-label><?php esc_html_e( 'Send Request', 'alrenas' ); ?></span></button>
 	</div>
-	<p class="quote-form-note"><?php esc_html_e( "We'll reply by email with our recommendation, pricing and next steps.", 'alrenas' ); ?></p>
+	<p class="quote-form-note"><?php esc_html_e( "We'll get back to you with our recommendation, pricing and next steps.", 'alrenas' ); ?></p>
 </form>
 
 <div class="guided-result" data-guided-result hidden tabindex="-1">

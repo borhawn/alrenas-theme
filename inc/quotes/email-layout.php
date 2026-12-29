@@ -169,7 +169,7 @@ add_action( 'woocommerce_order_status_quote-sent', 'alrenas_schedule_quote_follo
  */
 function alrenas_send_quote_follow_up( $order_id ) {
 	$order = wc_get_order( $order_id );
-	if ( ! $order || 'quote-sent' !== $order->get_status() || $order->get_meta( '_alrenas_follow_up_sent' ) ) {
+	if ( ! $order || ! $order->get_billing_email() || 'quote-sent' !== $order->get_status() || $order->get_meta( '_alrenas_follow_up_sent' ) ) {
 		return;
 	}
 	$emails = WC()->mailer()->get_emails();
