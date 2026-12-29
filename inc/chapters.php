@@ -16,6 +16,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 const ALRENAS_CHAPTERS = array( 'al-balance-dyn' );
 
+/** Whether the site runs on the development machine. Goes by its address: wp-config.php, with its "local" label, can be copied to the live site. */
+function alrenas_is_this_mac() {
+	return 'localhost' === wp_parse_url( home_url(), PHP_URL_HOST );
+}
+
 /** Whether this request shows the former layout. */
 function alrenas_is_old_layout() {
 	return ! empty( $GLOBALS['alrenas_old_layout'] );
@@ -31,7 +36,7 @@ add_filter(
 	function ( $vars ) {
 		$slug = $vars['product'] ?? '';
 		$base = preg_replace( '/-old$/', '', $slug );
-		if ( $base !== $slug && 'local' === wp_get_environment_type() && in_array( $base, ALRENAS_CHAPTERS, true ) ) {
+		if ( $base !== $slug && alrenas_is_this_mac() && in_array( $base, ALRENAS_CHAPTERS, true ) ) {
 			$GLOBALS['alrenas_old_layout'] = true;
 			$vars['product']               = $base;
 			$vars['name']                  = $base;
