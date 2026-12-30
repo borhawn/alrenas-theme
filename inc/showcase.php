@@ -194,6 +194,7 @@ function alrenas_showcase( $product ) {
 			),
 			// What the device is, for schema and image text. The H1 sells the experience instead.
 			'type_name' => __( 'Dynamic Balance Trainer', 'alrenas' ),
+			'video_poster' => $dir . 'video-poster.webp', // Still frame shown until the YouTube video is played.
 			'headings' => array(
 				'video'   => __( 'Watch it in use', 'alrenas' ),
 				'gallery' => __( 'Al Balance DYN photos', 'alrenas' ),

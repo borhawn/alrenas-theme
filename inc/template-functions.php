@@ -170,7 +170,8 @@ function alrenas_render_media_html( $attachment_id, $class = '' ) {
 /**
  * Render a product-page media slot (workflow tab, software screen, feature
  * story): a short muted clip when the attachment is a video, an <img>
- * otherwise. Clips carry a poster and preload nothing; product.js plays
+ * otherwise. Clips load nothing up front: product.js sets the poster
+ * (data-poster) as the clip gets near the screen, then plays
  * only the clip that's on screen in the active tab and pauses the rest, so
  * hidden tabs never download their clips. The poster image's alt text (or
  * the clip's own title) becomes the clip's accessible label.
@@ -211,7 +212,7 @@ function alrenas_product_media_html( $attachment_id, $poster_id = 0, $size = 'la
 
 	return sprintf(
 		'<video class="product-clip" muted loop playsinline preload="none" data-product-clip%1$s aria-label="%2$s"><source src="%3$s" type="%4$s"></video>',
-		$poster ? ' poster="' . esc_url( $poster ) . '"' : '',
+		$poster ? ' data-poster="' . esc_url( $poster ) . '"' : '',
 		esc_attr( $label ),
 		esc_url( $src ),
 		esc_attr( $mime )

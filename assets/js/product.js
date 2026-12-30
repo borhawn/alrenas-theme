@@ -128,7 +128,7 @@ const makeSlider = (stage, onMove) => {
       const ratio = w / h;
       if (ratio >= 1.55 && ratio <= 2.05) return;
       slide.classList.add('gallery-slide--contain');
-      const backdropSrc = media.currentSrc && media.tagName === 'IMG' ? media.currentSrc : media.poster;
+      const backdropSrc = media.currentSrc && media.tagName === 'IMG' ? media.currentSrc : (media.poster || media.dataset.poster);
       if (backdropSrc && !slide.querySelector('.gallery-slide-backdrop')) {
         const backdrop = document.createElement('span');
         backdrop.className = 'gallery-slide-backdrop';
@@ -391,18 +391,37 @@ document.querySelectorAll('[data-software-autoplay]').forEach(root => {
 
 
 // Product clips: short muted software clips in workflow tabs, software screens and the
-// feature story. Only the clip the visitor can actually see plays: its section is on
-// screen, its tab panel is open (workflow) or its slide is the active one (software),
-// and the browser tab is in front. Everything else stays paused, and a clip downloads
-// nothing until it first plays (preload="none"). Tab switches, the software autoplay and
+// feature story. Each clip shows a still frame first, loaded as the visitor gets near it;
+// frames in closed tabs wait until the visitor reaches for the tabs. Only the clip the
+// visitor can actually see plays: it is on screen, its tab panel is open (workflow) or its
+// slide is the active one (software), and the browser tab is in front. Everything else
+// stays paused, and a clip downloads nothing until it first plays (preload="none"). Tab switches, the software autoplay and
 // slider drags all end in a click on a [data-tab] trigger, so one click listener keeps
-// up with every way of changing tabs. With prefers-reduced-motion nothing autoplays;
-// the clips show their poster with controls instead.
+// up with every way of changing tabs. With prefers-reduced-motion or data saver
+// nothing autoplays; the clips show their frame with controls instead.
 (() => {
   const clips = [...document.querySelectorAll('video[data-product-clip]')];
   if (!clips.length) return;
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const frame = clip => {
+    if (!clip.dataset.poster) return;
+    clip.poster = clip.dataset.poster;
+    delete clip.dataset.poster;
+  };
+  const frames = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      frame(entry.target);
+      frames.unobserve(entry.target);
+    });
+  }, { rootMargin: '600px 300px' });
+  clips.forEach(clip => frames.observe(clip));
+  ['pointerover', 'pointerdown', 'focusin'].forEach(type => document.addEventListener(type, event => {
+    const tabs = event.target.closest?.('[data-tab]')?.closest('[data-tabs]');
+    if (tabs) tabs.querySelectorAll('video[data-poster]').forEach(frame);
+  }, { passive: true }));
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) {
     clips.forEach(clip => { clip.controls = true; });
     return;
   }
@@ -427,7 +446,7 @@ document.querySelectorAll('[data-software-autoplay]').forEach(root => {
 
   const sync = () => {
     clips.forEach(clip => {
-      const shouldPlay = !document.hidden && onScreen.has(clip.closest('section')) && isCurrent(clip);
+      const shouldPlay = !document.hidden && onScreen.has(clip) && isCurrent(clip);
       if (shouldPlay && clip.paused) {
         const playing = clip.play();
         if (playing) playing.catch(() => {});
@@ -444,7 +463,7 @@ document.querySelectorAll('[data-software-autoplay]').forEach(root => {
     });
     sync();
   }, { threshold: 0.25 });
-  new Set(clips.map(clip => clip.closest('section')).filter(Boolean)).forEach(section => observer.observe(section));
+  clips.forEach(clip => observer.observe(clip));
 
   // Runs after the tab handler has moved is-active and the hidden flags. Capture phase,
   // because the mobile accordion stops the click before it bubbles up to the document.
@@ -453,3 +472,19 @@ document.querySelectorAll('[data-software-autoplay]').forEach(root => {
   }, true);
   document.addEventListener('visibilitychange', sync);
 })();
+
+// YouTube video: a still frame first. The player, which is heavy, loads on the first click.
+document.querySelectorAll('[data-video-play]').forEach(link => {
+  link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    const player = document.createElement('iframe');
+    player.src = link.dataset.videoPlay;
+    player.title = link.dataset.videoTitle;
+    player.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.allowFullscreen = true;
+    link.replaceWith(player);
+    player.focus();
+  });
+});
