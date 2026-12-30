@@ -212,8 +212,15 @@
 .phone-country svg { color: var(--ink-600); }
 
 .phone-flag {
-  font: 20px/1 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  flex: none;
+  width: 20px;
+  height: 15px;
+  border-radius: 2px;
+  background: url("../images/flags/flags.webp") calc(var(--flag) * -20px) 0 / 4880px 15px no-repeat;
+  box-shadow: 0 0 0 1px rgba(16, 45, 59, .12); /* keeps white flags visible */
 }
+
+.phone-flag.is-empty { background: var(--blue-200); }
 
 .phone-panel {
   position: absolute;
