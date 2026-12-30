@@ -250,6 +250,7 @@ function alrenas_guided_lead_lines( $order ) {
 
 	$extra = array(
 		'_alrenas_lead_country'        => __( 'Country', 'alrenas' ),
+		'_alrenas_lead_phone_country'  => __( 'Phone country', 'alrenas' ),
 		'_alrenas_lead_recommendation' => __( 'Recommended product', 'alrenas' ),
 		'_alrenas_lead_source'         => __( 'Sent from', 'alrenas' ),
 		'_alrenas_lead_referrer'       => __( 'Came from', 'alrenas' ),

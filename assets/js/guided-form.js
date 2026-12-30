@@ -99,9 +99,9 @@
         if (bad) field.setAttribute('aria-invalid', 'true'); else field.removeAttribute('aria-invalid');
       });
       if (missing.length) {
-        showError(missing.every(field => field.type === 'email')
-          ? 'Please enter a valid email address, or leave it empty.'
-          : 'Please fill in the fields marked with *.');
+        const [first] = missing;
+        if (missing.some(field => field.required && !field.value.trim())) showError('Please fill in the fields marked with *.');
+        else showError(first.type === 'tel' ? 'Please check your phone number.' : 'Please enter a valid email address, or leave it empty.');
         missing[0].focus();
         return false;
       }

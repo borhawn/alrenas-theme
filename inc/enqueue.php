@@ -143,9 +143,17 @@ function alrenas_register_assets() {
 	);
 
 	wp_register_script(
+		'alrenas-phone-field',
+		get_theme_file_uri( 'assets/js/phone-field.js' ),
+		array(),
+		alrenas_asset_version( 'assets/js/phone-field.js' ),
+		true
+	);
+
+	wp_register_script(
 		'alrenas-guided-form',
 		get_theme_file_uri( 'assets/js/guided-form.js' ),
-		array( 'alrenas-tracking' ),
+		array( 'alrenas-tracking', 'alrenas-phone-field' ),
 		alrenas_asset_version( 'assets/js/guided-form.js' ),
 		true
 	);

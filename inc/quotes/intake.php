@@ -40,6 +40,9 @@ function alrenas_handle_quote_request() {
 	if ( '' === $first_name || '' === $last_name || '' === $phone ) {
 		wp_send_json_error( array( 'message' => esc_html__( 'Please fill in your first name, last name and phone number.', 'alrenas' ) ) );
 	}
+	if ( strlen( preg_replace( '/\D/', '', $phone ) ) < 6 ) {
+		wp_send_json_error( array( 'message' => esc_html__( 'Please check your phone number.', 'alrenas' ) ) );
+	}
 	// Email is optional, but a mistyped one is worth fixing now.
 	if ( '' !== $raw_email && ! is_email( $email ) ) {
 		wp_send_json_error( array( 'message' => esc_html__( 'Please enter a valid email address, or leave it empty.', 'alrenas' ) ) );
@@ -98,6 +101,12 @@ function alrenas_handle_quote_request() {
 		if ( ! empty( $recommendation['reason'] ) ) {
 			$order->update_meta_data( '_alrenas_lead_reason', $recommendation['reason'] );
 		}
+	}
+	// Country picked for the phone number.
+	$phone_country = isset( $_POST['phone_country'] ) ? strtoupper( sanitize_key( wp_unslash( $_POST['phone_country'] ) ) ) : '';
+	$country_names = WC()->countries->get_countries();
+	if ( isset( $country_names[ $phone_country ] ) ) {
+		$order->update_meta_data( '_alrenas_lead_phone_country', html_entity_decode( $country_names[ $phone_country ], ENT_QUOTES, 'UTF-8' ) );
 	}
 	// Where the request came from, for lead reporting.
 	$source   = isset( $_POST['source_page'] ) ? esc_url_raw( wp_unslash( $_POST['source_page'] ) ) : '';

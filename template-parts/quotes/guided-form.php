@@ -75,10 +75,13 @@ $total   = count( $steps );
 						</label>
 					</div>
 					<div class="quote-field-row">
-						<label class="quote-field">
-							<span><?php esc_html_e( 'Phone or WhatsApp', 'alrenas' ); ?> <em>*</em></span>
-							<input type="tel" name="phone" required autocomplete="tel" data-guided-field>
-						</label>
+						<div class="quote-field">
+							<label for="<?php echo esc_attr( "{$uid}-phone" ); ?>"><?php esc_html_e( 'Phone or WhatsApp', 'alrenas' ); ?> <em>*</em></label>
+							<?php // assets/js/phone-field.js adds the country picker. ?>
+							<div class="phone-field" data-phone-field>
+								<input type="tel" id="<?php echo esc_attr( "{$uid}-phone" ); ?>" name="phone" required autocomplete="tel" data-guided-field>
+							</div>
+						</div>
 						<label class="quote-field">
 							<span><?php esc_html_e( 'Email', 'alrenas' ); ?> <small><?php esc_html_e( '(optional)', 'alrenas' ); ?></small></span>
 							<input type="email" name="email" autocomplete="email" data-guided-field>
