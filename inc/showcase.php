@@ -134,10 +134,10 @@ function alrenas_showcase( $product ) {
 				'tilt'    => __( 'Tilt', 'alrenas' ),
 				'resist'  => __( 'Pneumatic resistance', 'alrenas' ),
 				'items'   => array(
-					array( 'title' => __( 'Tilts under the feet', 'alrenas' ), 'text' => __( 'Up to 15° in every direction.', 'alrenas' ), 'photo' => '2024/09/Plate6386.00_00_02_23.Still002.webp', 'focus' => '50% 50%' ),
-					array( 'title' => __( 'One leg or two', 'alrenas' ), 'text' => __( 'Test each side on its own and compare.', 'alrenas' ), 'photo' => '2024/09/Plate6386.00_01_34_40.Still008.webp', 'focus' => '62% 50%' ),
-					array( 'title' => __( 'Foam pad', 'alrenas' ), 'text' => __( 'A soft surface for harder tests and exercises.', 'alrenas' ), 'photo' => '2024/09/DSC_0112.webp', 'focus' => '50% 50%' ),
-					array( 'title' => __( 'Side bars to hold', 'alrenas' ), 'text' => __( 'Support on both sides at every level.', 'alrenas' ), 'photo' => '2024/09/DSC_0118.webp', 'focus' => '58% 50%' ),
+					array( 'title' => __( 'Tilts under the feet', 'alrenas' ), 'text' => __( 'Up to 15° in every direction.', 'alrenas' ), 'photo' => $dir . 'tilting-platform.webp' ),
+					array( 'title' => __( 'One leg or two', 'alrenas' ), 'text' => __( 'Test each side on its own and compare.', 'alrenas' ), 'photo' => $dir . 'one-leg-stance-on-platform.webp' ),
+					array( 'title' => __( 'Foam pad', 'alrenas' ), 'text' => __( 'A soft surface for harder tests and exercises.', 'alrenas' ), 'photo' => $dir . 'foam-pad-stance-on-platform.webp' ),
+					array( 'title' => __( 'Side bars to hold', 'alrenas' ), 'text' => __( 'Support on both sides at every level.', 'alrenas' ), 'photo' => $dir . 'side-bars-full-view.webp' ),
 				),
 			),
 			'tests'    => array(
