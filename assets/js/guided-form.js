@@ -41,6 +41,7 @@
     const track = (name, params = {}) => {
       if (typeof window.alrenasTrack === 'function') window.alrenasTrack(name, { form_name: formName, ...params });
     };
+    const shell = form.parentElement;
     let index = 0;
     let started = false;
 
@@ -59,6 +60,9 @@
       index = n;
       steps.forEach((step, k) => { step.hidden = k !== n; });
       const last = n === steps.length - 1;
+      // After the first screen only the questions stay: guided-form.css hides the heading, product card and small print.
+      shell.classList.toggle('is-answering', n > 0);
+      shell.classList.toggle('is-last-step', last);
       if (back) back.hidden = n === 0;
       if (next) next.hidden = last;
       if (submit) submit.hidden = !last;
@@ -70,6 +74,13 @@
         if (steps[n].querySelector('[data-guided-field]')) names.push('contact');
         track('quote_form_step', { step: n + 1, step_name: names.join('+') });
       }
+    };
+
+    // Start each screen at its top: the card gets shorter once the heading is gone.
+    const toTop = () => {
+      const popup = form.closest('.quote-modal-card');
+      if (popup) popup.scrollTop = 0;
+      else if (shell.getBoundingClientRect().top < 96) shell.scrollIntoView({ block: 'start', behavior: 'instant' });
     };
 
     const validate = step => {
@@ -101,10 +112,14 @@
     next?.addEventListener('click', () => {
       if (validate(steps[index])) {
         show(index + 1);
+        toTop();
         steps[index].querySelector('input, textarea')?.focus({ preventScroll: true });
       }
     });
-    back?.addEventListener('click', () => show(Math.max(0, index - 1)));
+    back?.addEventListener('click', () => {
+      show(Math.max(0, index - 1));
+      toTop();
+    });
 
     form.addEventListener('change', event => {
       if (!started) {
@@ -170,6 +185,7 @@
       }
 
       form.hidden = true;
+      shell.classList.remove('is-last-step'); // The heading stays hidden: it asks for answers already given.
       result.hidden = false;
       result.focus({ preventScroll: true });
       result.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
