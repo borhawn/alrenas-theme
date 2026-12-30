@@ -65,7 +65,7 @@ function alrenas_guided_catalog_url( $product, $fallback ) {
  */
 function alrenas_guided_questions() {
 	return array(
-		'groups' => array(
+		'groups'    => array(
 			'label'   => __( 'Tell us about your patients', 'alrenas' ),
 			'hint'    => __( 'Choose all that apply.', 'alrenas' ),
 			'type'    => 'multi',
@@ -79,7 +79,7 @@ function alrenas_guided_questions() {
 			),
 		),
 		// What they want to achieve says more about the right device than who they treat, so it counts more.
-		'goal' => array(
+		'goal'      => array(
 			'label'   => __( 'What would you like to do better for them?', 'alrenas' ),
 			'hint'    => __( 'Choose all that apply.', 'alrenas' ),
 			'type'    => 'multi',
@@ -92,7 +92,7 @@ function alrenas_guided_questions() {
 				'other' => array( 'label' => __( 'Something else', 'alrenas' ) ),
 			),
 		),
-		'role' => array(
+		'role'      => array(
 			'label'   => __( 'Where would they train?', 'alrenas' ),
 			'type'    => 'single',
 			'options' => array(
@@ -104,7 +104,7 @@ function alrenas_guided_questions() {
 				'distributor' => array( 'label' => __( 'I’m a distributor', 'alrenas' ) ),
 			),
 		),
-		'timeline' => array(
+		'timeline'  => array(
 			'label'   => __( 'When would you like them to start?', 'alrenas' ),
 			'type'    => 'single',
 			'options' => array(
@@ -116,9 +116,9 @@ function alrenas_guided_questions() {
 				'later' => array( 'label' => __( 'Later or not sure', 'alrenas' ), 'retired' => true ),
 			),
 		),
-		'want' => array(
-			'label'   => __( 'What should we prepare for you?', 'alrenas' ),
-			'hint'    => __( 'Choose all that apply.', 'alrenas' ),
+		// Not asked on the form. A link with ?request=demo or ?request=loan fills it in (assets/js/guided-form.js).
+		'want'      => array(
+			'label'   => __( 'Asked for', 'alrenas' ),
 			'type'    => 'multi',
 			'options' => array(
 				'quote' => array( 'label' => __( 'A price quote', 'alrenas' ) ),

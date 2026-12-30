@@ -131,5 +131,3 @@
 @media (max-width: 640px) {
   .guided-choice { flex: 1 1 100%; }
 }
-
-.guided-contact-label { margin-top: 32px; }

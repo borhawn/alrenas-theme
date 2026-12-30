@@ -14,6 +14,10 @@ $heading         = alrenas_get_site_content( 'site_cta_heading', esc_html__( 'Fi
 $lead            = alrenas_get_site_content( 'site_cta_lead', esc_html__( 'Tell us about your patient groups, treatment goals and facility. We can help you evaluate the appropriate Alrenas system and prepare a tailored quotation.', 'alrenas' ) );
 $primary_label   = alrenas_get_site_content( 'site_cta_primary_label', esc_html__( 'Request a Demo', 'alrenas' ) );
 $primary_url     = alrenas_get_site_content( 'site_cta_primary_url', trailingslashit( $contact_url ) . '#inquiry' );
+// Tells the quote form that this visitor asked for a demo.
+if ( $primary_url && false !== stripos( $primary_label, 'demo' ) ) {
+	$primary_url = add_query_arg( 'request', 'demo', $primary_url );
+}
 $secondary_label = alrenas_get_site_content( 'site_cta_secondary_label', esc_html__( 'Contact Us', 'alrenas' ) );
 $secondary_url   = alrenas_get_site_content( 'site_cta_secondary_url', $contact_url );
 ?>

@@ -38,7 +38,7 @@ $choices = static function ( $key ) use ( $questions, $uid ) {
 	<?php
 };
 
-$steps = array( array( 'groups' ), array( 'goal' ), array( 'role', 'timeline' ), array( 'want', 'contact' ) );
+$steps = array( array( 'groups' ), array( 'goal' ), array( 'role', 'timeline' ), array( 'contact' ) );
 $total   = count( $steps );
 ?>
 <form class="guided-form" data-guided-form data-guided-mode="<?php echo esc_attr( $mode ); ?>" novalidate>

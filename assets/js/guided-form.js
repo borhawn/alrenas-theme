@@ -205,7 +205,7 @@
           if (submit) submit.disabled = false;
           if (submitLabel) submitLabel.textContent = submitDefault;
           if (data && data.success) {
-            const picked = name => [...form.querySelectorAll(`input[name^="lead[${name}]"]:checked`)].map(i => i.value).join(',');
+            const picked = name => [...form.querySelectorAll(`input[name^="lead[${name}]"]:checked, input[type="hidden"][name^="lead[${name}]"]`)].map(i => i.value).join(',');
             track('generate_lead', {
               product: (data.data && data.data.recommendation && data.data.recommendation.name) || '',
               role: picked('role'),
@@ -223,10 +223,18 @@
         });
     });
 
-    // The research links on product pages point here with ?request=loan: tick the matching answers.
-    if (!isProduct && new URLSearchParams(window.location.search).get('request') === 'loan') {
-      form.querySelectorAll('input[name="lead[groups][]"][value="research"], input[name="lead[role]"][value="research"], input[name="lead[want][]"][value="loan"]')
-        .forEach(input => { input.checked = true; });
+    // Demo buttons and research links point here with ?request=demo or ?request=loan: pass it on with the request.
+    const request = new URLSearchParams(window.location.search).get('request');
+    if (!isProduct && ['demo', 'loan'].includes(request)) {
+      const want = document.createElement('input');
+      want.type = 'hidden';
+      want.name = 'lead[want][]';
+      want.value = request;
+      form.append(want);
+      if (request === 'loan') {
+        form.querySelectorAll('input[name="lead[groups][]"][value="research"], input[name="lead[role]"][value="research"]')
+          .forEach(input => { input.checked = true; });
+      }
     }
 
     show(0);
