@@ -8,7 +8,7 @@
  */
 
 $form_heading = alrenas_get_site_content( 'contact_form_heading', esc_html__( 'Tell us how we can help.', 'alrenas' ) );
-$form_lead    = alrenas_get_site_content( 'contact_form_lead', esc_html__( 'For quotations and demos, include the facility type, product of interest and intended clinical use where possible.', 'alrenas' ) );
+$form_lead    = alrenas_get_site_content( 'contact_form_lead', esc_html__( 'Answer a few quick questions and we’ll suggest the device that fits your patients.', 'alrenas' ) );
 ?>
 <div class="contact-form-head">
 	<?php echo alrenas_signature( 'sig-crest' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?>

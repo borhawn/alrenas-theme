@@ -525,7 +525,7 @@ function alrenas_site_content_settings() {
 	add_settings_section( 'alrenas_contact_form_head', esc_html__( 'Form card', 'alrenas' ), '__return_false', 'alrenas-content-contact-page' );
 
 	add_settings_field( 'contact_form_heading', esc_html__( 'Heading', 'alrenas' ), 'alrenas_field_text', 'alrenas-content-contact-page', 'alrenas_contact_form_head', array( 'key' => 'contact_form_heading', 'placeholder' => esc_html__( 'Tell us how we can help.', 'alrenas' ), 'wide' => true ) );
-	add_settings_field( 'contact_form_lead', esc_html__( 'Paragraph', 'alrenas' ), 'alrenas_field_textarea', 'alrenas-content-contact-page', 'alrenas_contact_form_head', array( 'key' => 'contact_form_lead', 'placeholder' => esc_html__( 'For quotations and demos, include the facility type, product of interest and intended clinical use where possible.', 'alrenas' ) ) );
+	add_settings_field( 'contact_form_lead', esc_html__( 'Paragraph', 'alrenas' ), 'alrenas_field_textarea', 'alrenas-content-contact-page', 'alrenas_contact_form_head', array( 'key' => 'contact_form_lead', 'placeholder' => esc_html__( 'Answer a few quick questions and we’ll suggest the device that fits your patients.', 'alrenas' ) ) );
 
 	// --- About Page ------------------------------------------------------
 	add_settings_section( 'alrenas_about_hero', esc_html__( 'Hero', 'alrenas' ), '__return_false', 'alrenas-content-about-page' );

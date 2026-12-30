@@ -42,6 +42,8 @@
 }
 
 .guided-question-label small {
+  display: block;
+  margin-top: 4px;
   font-family: 'Source Sans 3', sans-serif;
   font-size: 14px;
   font-weight: 400;
@@ -129,3 +131,5 @@
 @media (max-width: 640px) {
   .guided-choice { flex: 1 1 100%; }
 }
+
+.guided-contact-label { margin-top: 32px; }

@@ -38,7 +38,7 @@ $choices = static function ( $key ) use ( $questions, $uid ) {
 	<?php
 };
 
-$steps = array( array( 'role' ), array( 'groups' ), array( 'want', 'timeline' ), array( 'contact' ) );
+$steps = array( array( 'groups' ), array( 'goal' ), array( 'role', 'timeline' ), array( 'want', 'contact' ) );
 $total   = count( $steps );
 ?>
 <form class="guided-form" data-guided-form data-guided-mode="<?php echo esc_attr( $mode ); ?>" novalidate>
@@ -71,6 +71,7 @@ $total   = count( $steps );
 		<div class="guided-step" data-guided-step <?php echo $index ? 'hidden' : ''; ?>>
 			<?php foreach ( $items as $item ) : ?>
 				<?php if ( 'contact' === $item ) : ?>
+					<p class="guided-question-label guided-contact-label"><?php esc_html_e( 'Who should we get back to?', 'alrenas' ); ?></p>
 					<div class="quote-field-row">
 						<label class="quote-field">
 							<span><?php esc_html_e( 'First name', 'alrenas' ); ?> <em>*</em></span>

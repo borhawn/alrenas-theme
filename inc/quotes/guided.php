@@ -65,16 +65,66 @@ function alrenas_guided_catalog_url( $product, $fallback ) {
  */
 function alrenas_guided_questions() {
 	return array(
-		'role'      => array(
-			'label'   => __( 'Who are you?', 'alrenas' ),
+		'groups' => array(
+			'label'   => __( 'Tell us about your patients', 'alrenas' ),
+			'hint'    => __( 'Choose all that apply.', 'alrenas' ),
+			'type'    => 'multi',
+			'options' => array(
+				'neuro' => array( 'label' => __( 'People recovering from a stroke or living with a neurological condition', 'alrenas' ), 'points' => array( 'sbt' => 1 ), 'reason' => __( 'it supports patients from foot to hip so they can stand safely and train balance while standing.', 'alrenas' ) ),
+				'ortho' => array( 'label' => __( 'People recovering from an injury or surgery', 'alrenas' ), 'points' => array( 'dyn' => 1 ), 'reason' => __( 'the platform tilts up to 15° with 50 resistance levels, so training can get harder as patients improve.', 'alrenas' ) ),
+				'older' => array( 'label' => __( 'Older adults at risk of falling', 'alrenas' ), 'points' => array( 'stabilometric' => 1 ), 'reason' => __( 'it runs standard balance tests such as mCTSIB and Limits of Stability on a force platform and reports the scores.', 'alrenas' ) ),
+				'sports' => array( 'label' => __( 'Athletes getting back to their sport', 'alrenas' ), 'points' => array( 'dyn' => 2 ), 'reason' => __( 'the platform tilts up to 15° with 50 resistance levels, so training can get harder as patients improve.', 'alrenas' ) ),
+				'research' => array( 'label' => __( 'Research participants', 'alrenas' ), 'points' => array( 'stabilometric' => 1 ), 'reason' => __( 'it saves every test per patient and exports PDF and Excel reports.', 'alrenas' ) ),
+				'other' => array( 'label' => __( 'Other', 'alrenas' ) ),
+			),
+		),
+		// What they want to achieve says more about the right device than who they treat, so it counts more.
+		'goal' => array(
+			'label'   => __( 'What would you like to do better for them?', 'alrenas' ),
+			'hint'    => __( 'Choose all that apply.', 'alrenas' ),
+			'type'    => 'multi',
+			'options' => array(
+				'fall_risk' => array( 'label' => __( 'Spot fall risk earlier', 'alrenas' ), 'points' => array( 'stabilometric' => 2 ), 'reason' => __( 'it runs standard balance tests such as mCTSIB and Limits of Stability on a force platform and reports the scores.', 'alrenas' ) ),
+				'stand' => array( 'label' => __( 'Get them standing again, safely', 'alrenas' ), 'points' => array( 'sbt' => 3 ), 'reason' => __( 'it supports patients from foot to hip so they can stand safely and train balance while standing.', 'alrenas' ) ),
+				'motivate' => array( 'label' => __( 'Keep them motivated to train', 'alrenas' ) ),
+				'challenge' => array( 'label' => __( 'Challenge them as they get stronger', 'alrenas' ), 'points' => array( 'dyn' => 2 ), 'reason' => __( 'the platform tilts up to 15° with 50 resistance levels, so training can get harder as patients improve.', 'alrenas' ) ),
+				'progress' => array( 'label' => __( 'Show progress with clear scores and reports', 'alrenas' ), 'points' => array( 'stabilometric' => 1 ), 'reason' => __( 'it saves every test per patient and exports PDF and Excel reports.', 'alrenas' ) ),
+				'other' => array( 'label' => __( 'Something else', 'alrenas' ) ),
+			),
+		),
+		'role' => array(
+			'label'   => __( 'Where would they train?', 'alrenas' ),
 			'type'    => 'single',
 			'options' => array(
-				'hospital'    => array( 'label' => __( 'Hospital', 'alrenas' ) ),
-				'clinic'      => array( 'label' => __( 'Rehab or physio clinic', 'alrenas' ) ),
-				'sports'      => array( 'label' => __( 'Sports team or performance center', 'alrenas' ), 'points' => array( 'dyn' => 1 ) ),
-				'research'    => array( 'label' => __( 'University or research lab', 'alrenas' ), 'points' => array( 'stabilometric' => 1 ) ),
-				'distributor' => array( 'label' => __( 'Distributor', 'alrenas' ) ),
-				'home'        => array( 'label' => __( 'Home or private use', 'alrenas' ), 'points' => array( 'sbt' => 1 ) ),
+				'hospital' => array( 'label' => __( 'Hospital', 'alrenas' ) ),
+				'clinic' => array( 'label' => __( 'Rehab or physio clinic', 'alrenas' ) ),
+				'sports' => array( 'label' => __( 'Sports team or performance center', 'alrenas' ), 'points' => array( 'dyn' => 1 ) ),
+				'research' => array( 'label' => __( 'University or research lab', 'alrenas' ), 'points' => array( 'stabilometric' => 1 ) ),
+				'home' => array( 'label' => __( 'At home', 'alrenas' ), 'points' => array( 'sbt' => 1 ) ),
+				'distributor' => array( 'label' => __( 'I’m a distributor', 'alrenas' ) ),
+			),
+		),
+		'timeline' => array(
+			'label'   => __( 'When would you like them to start?', 'alrenas' ),
+			'type'    => 'single',
+			'options' => array(
+				'1m' => array( 'label' => __( 'In one month', 'alrenas' ) ),
+				'3m' => array( 'label' => __( 'In 3 months', 'alrenas' ) ),
+				'1y' => array( 'label' => __( 'In a year', 'alrenas' ) ),
+				'unsure' => array( 'label' => __( 'Not sure', 'alrenas' ) ),
+				'now' => array( 'label' => __( 'Now', 'alrenas' ), 'retired' => true ),
+				'later' => array( 'label' => __( 'Later or not sure', 'alrenas' ), 'retired' => true ),
+			),
+		),
+		'want' => array(
+			'label'   => __( 'What should we prepare for you?', 'alrenas' ),
+			'hint'    => __( 'Choose all that apply.', 'alrenas' ),
+			'type'    => 'multi',
+			'options' => array(
+				'quote' => array( 'label' => __( 'A price quote', 'alrenas' ) ),
+				'demo' => array( 'label' => __( 'A live online demo', 'alrenas' ) ),
+				'loan' => array( 'label' => __( 'Research support', 'alrenas' ) ),
+				'catalog' => array( 'label' => __( 'The product catalog', 'alrenas' ), 'retired' => true ),
 			),
 		),
 		// No longer asked. Kept so requests that already have these answers still show them.
@@ -99,42 +149,6 @@ function alrenas_guided_questions() {
 				'lt10' => array( 'label' => __( 'Fewer than 10', 'alrenas' ) ),
 				'10-30' => array( 'label' => __( '10 to 30', 'alrenas' ) ),
 				'30+' => array( 'label' => __( 'More than 30', 'alrenas' ) ),
-			),
-		),
-		'groups'    => array(
-			'label'   => __( 'Who do you work with?', 'alrenas' ),
-			'hint'    => __( 'Choose all that apply.', 'alrenas' ),
-			'type'    => 'multi',
-			'options' => array(
-				'neuro'    => array( 'label' => __( 'Stroke and neurological patients', 'alrenas' ), 'points' => array( 'sbt' => 1 ), 'reason' => __( 'it supports patients from foot to hip so they can stand safely and train balance while standing.', 'alrenas' ) ),
-				'ortho'    => array( 'label' => __( 'Orthopedic patients', 'alrenas' ), 'points' => array( 'dyn' => 1 ), 'reason' => __( 'the platform tilts up to 15° with 50 resistance levels, so training can get harder as patients improve.', 'alrenas' ) ),
-				'sports'   => array( 'label' => __( 'Athletes', 'alrenas' ), 'points' => array( 'dyn' => 1 ), 'reason' => __( 'the platform tilts up to 15° with 50 resistance levels, so training can get harder as patients improve.', 'alrenas' ) ),
-				'older'    => array( 'label' => __( 'Older adults', 'alrenas' ), 'points' => array( 'stabilometric' => 1 ), 'reason' => __( 'it runs standard balance tests such as mCTSIB and Limits of Stability on a force platform and reports the scores.', 'alrenas' ) ),
-				'research' => array( 'label' => __( 'Research participants', 'alrenas' ), 'points' => array( 'stabilometric' => 1 ), 'reason' => __( 'it saves every test per patient and exports PDF and Excel reports.', 'alrenas' ) ),
-				'other'    => array( 'label' => __( 'Other', 'alrenas' ) ),
-			),
-		),
-		'want'      => array(
-			'label'   => __( 'What would you like?', 'alrenas' ),
-			'hint'    => __( 'Choose all that apply.', 'alrenas' ),
-			'type'    => 'multi',
-			'options' => array(
-				'quote'   => array( 'label' => __( 'A price quote', 'alrenas' ) ),
-				'demo'    => array( 'label' => __( 'A live online demo', 'alrenas' ) ),
-				'loan'    => array( 'label' => __( 'Research support', 'alrenas' ) ),
-				'catalog' => array( 'label' => __( 'The product catalog', 'alrenas' ), 'retired' => true ),
-			),
-		),
-		'timeline'  => array(
-			'label'   => __( 'When are you planning to buy?', 'alrenas' ),
-			'type'    => 'single',
-			'options' => array(
-				'1m'     => array( 'label' => __( 'In one month', 'alrenas' ) ),
-				'3m'     => array( 'label' => __( 'In 3 months', 'alrenas' ) ),
-				'1y'     => array( 'label' => __( 'In a year', 'alrenas' ) ),
-				'unsure' => array( 'label' => __( 'Not sure', 'alrenas' ) ),
-				'now'    => array( 'label' => __( 'Now', 'alrenas' ), 'retired' => true ),
-				'later'  => array( 'label' => __( 'Later or not sure', 'alrenas' ), 'retired' => true ),
 			),
 		),
 	);
