@@ -133,7 +133,7 @@ function alrenas_handle_quote_request() {
 			'reason'  => $reason,
 			'url'     => get_permalink( $product->get_id() ),
 			'image'   => wp_get_attachment_image_url( $product->get_image_id(), 'woocommerce_thumbnail' ),
-			'catalog' => $info['catalog'] ? home_url( $info['catalog'] ) : '',
+			'catalog' => alrenas_guided_catalog_url( $product, $info['catalog'] ),
 		);
 	}
 

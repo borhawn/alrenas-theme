@@ -43,6 +43,21 @@ function alrenas_guided_products() {
 }
 
 /**
+ * Catalog PDF for a product: the one set on the product, so replacing it there
+ * updates the form and the emails too. Falls back to the path in the map above.
+ *
+ * @param WC_Product $product  Product.
+ * @param string     $fallback Path from alrenas_guided_products().
+ * @return string URL or ''.
+ */
+function alrenas_guided_catalog_url( $product, $fallback ) {
+	$document_id = $product ? (int) alrenas_get_product_meta( $product->get_id(), 'document_id', 0 ) : 0;
+	$url         = $document_id ? wp_get_attachment_url( $document_id ) : '';
+
+	return $url ? $url : ( $fallback ? home_url( $fallback ) : '' );
+}
+
+/**
  * The questions. Each option's 'points' feed the recommendation. 'retired'
  * questions and options are no longer asked, only shown on older requests.
  *

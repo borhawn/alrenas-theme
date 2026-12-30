@@ -19,6 +19,7 @@ $info          = $key && isset( $products[ $key ] ) ? $products[ $key ] : null;
 $items         = $order->get_items();
 $first_item    = $items ? reset( $items ) : null;
 $product_url   = $first_item && $first_item->get_product() ? get_permalink( $first_item->get_product()->get_id() ) : '';
+$catalog_url   = $info && $first_item ? alrenas_guided_catalog_url( $first_item->get_product(), $info['catalog'] ) : '';
 $reason        = $order->get_meta( '_alrenas_lead_reason' );
 $wants_demo    = in_array( 'demo', $wants, true );
 
@@ -54,8 +55,8 @@ echo alrenas_email_product_hero( $order, $reason ? __( 'Recommended for you', 'a
 	<?php if ( $product_url ) : ?>
 		<a class="email-button" href="<?php echo esc_url( $product_url ); ?>"><?php esc_html_e( 'See the product', 'alrenas' ); ?></a>
 	<?php endif; ?>
-	<?php if ( $info && $info['catalog'] ) : ?>
-		<a class="email-secondary-button" href="<?php echo esc_url( home_url( $info['catalog'] ) ); ?>"><?php esc_html_e( 'Download the catalog', 'alrenas' ); ?></a>
+	<?php if ( $catalog_url ) : ?>
+		<a class="email-secondary-button" href="<?php echo esc_url( $catalog_url ); ?>"><?php esc_html_e( 'Download the catalog', 'alrenas' ); ?></a>
 	<?php endif; ?>
 </p>
 

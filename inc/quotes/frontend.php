@@ -33,3 +33,14 @@ function alrenas_localize_quote_modal_script() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'alrenas_localize_quote_modal_script', 20 );
+
+/**
+ * A fresh nonce for the quote form. Pages can be served from a page cache for
+ * longer than a nonce lives, so the form asks for a new one when it is sent.
+ */
+function alrenas_send_quote_nonce() {
+	nocache_headers();
+	wp_send_json_success( array( 'nonce' => wp_create_nonce( 'alrenas_quote_request' ) ) );
+}
+add_action( 'wp_ajax_alrenas_quote_nonce', 'alrenas_send_quote_nonce' );
+add_action( 'wp_ajax_nopriv_alrenas_quote_nonce', 'alrenas_send_quote_nonce' );

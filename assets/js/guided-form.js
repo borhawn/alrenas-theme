@@ -192,7 +192,13 @@
       if (visit.referrer) body.append('referrer', visit.referrer);
       if (visit.utm) body.append('utm', visit.utm);
 
-      fetch(window.alrenasQuote.ajaxUrl, { method: 'POST', credentials: 'same-origin', body })
+      // The page may come from a cache with an expired nonce, so ask for a fresh one first.
+      const { ajaxUrl } = window.alrenasQuote;
+      fetch(ajaxUrl, { method: 'POST', credentials: 'same-origin', body: new URLSearchParams({ action: 'alrenas_quote_nonce' }) })
+        .then(response => response.json())
+        .then(fresh => { if (fresh?.data?.nonce) body.set('nonce', fresh.data.nonce); })
+        .catch(() => {})
+        .then(() => fetch(ajaxUrl, { method: 'POST', credentials: 'same-origin', body }))
         .then(response => response.json())
         .then(data => {
           if (submit) submit.disabled = false;
