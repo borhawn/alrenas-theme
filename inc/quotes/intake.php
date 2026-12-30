@@ -121,7 +121,7 @@ function alrenas_handle_quote_request() {
 	$order->update_status( 'quote-requested', esc_html__( 'Quote request submitted by customer.', 'alrenas' ) );
 
 	$response = array(
-		'message' => esc_html__( 'Thanks, your request is in. We will get back to you with pricing and next steps.', 'alrenas' ),
+		'message' => esc_html__( 'We’ll contact you with pricing and next steps.', 'alrenas' ),
 	);
 
 	if ( $recommendation && $recommendation['matched'] ) {

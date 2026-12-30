@@ -26,11 +26,11 @@ $choices = static function ( $key ) use ( $questions, $uid ) {
 	?>
 	<div class="guided-question" data-guided-question="<?php echo esc_attr( $key ); ?>" data-guided-type="<?php echo esc_attr( $question['type'] ); ?>" role="group" aria-labelledby="<?php echo esc_attr( "{$uid}-{$key}" ); ?>">
 		<p class="guided-question-label" id="<?php echo esc_attr( "{$uid}-{$key}" ); ?>"><?php echo esc_html( $question['label'] ); ?><?php if ( ! empty( $question['hint'] ) ) : ?> <small><?php echo esc_html( $question['hint'] ); ?></small><?php endif; ?></p>
-		<div class="guided-choices">
+		<div class="guided-choices<?php echo array_filter( array_column( $question['options'], 'icon' ) ) ? ' has-icons' : ''; ?>">
 			<?php foreach ( alrenas_guided_open_options( $question ) as $value => $option ) : ?>
 				<label class="guided-choice">
 					<input type="<?php echo esc_attr( $type ); ?>" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>">
-					<span><?php echo esc_html( $option['label'] ); ?></span>
+					<span><?php if ( ! empty( $option['icon'] ) ) : ?><i><?php echo alrenas_icon( $option['icon'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?></i><?php endif; ?><?php echo esc_html( $option['label'] ); ?></span>
 				</label>
 			<?php endforeach; ?>
 		</div>
@@ -71,7 +71,7 @@ $total   = count( $steps );
 		<div class="guided-step" data-guided-step <?php echo $index ? 'hidden' : ''; ?>>
 			<?php foreach ( $items as $item ) : ?>
 				<?php if ( 'contact' === $item ) : ?>
-					<p class="guided-question-label guided-contact-label"><?php esc_html_e( 'Who should we get back to?', 'alrenas' ); ?></p>
+					<p class="guided-question-label guided-contact-label"><?php esc_html_e( 'Who should we contact?', 'alrenas' ); ?></p>
 					<div class="quote-field-row">
 						<label class="quote-field">
 							<span><?php esc_html_e( 'First name', 'alrenas' ); ?> <em>*</em></span>
@@ -97,7 +97,7 @@ $total   = count( $steps );
 						<input type="text" name="company" autocomplete="organization">
 					</label>
 					<label class="quote-field">
-						<span><?php esc_html_e( 'Anything else we should know?', 'alrenas' ); ?> <small><?php esc_html_e( '(optional)', 'alrenas' ); ?></small></span>
+						<span><?php esc_html_e( 'Anything to add?', 'alrenas' ); ?> <small><?php esc_html_e( '(optional)', 'alrenas' ); ?></small></span>
 						<textarea name="notes" rows="3"></textarea>
 					</label>
 					<p class="quote-field-honeypot" aria-hidden="true">
@@ -119,7 +119,7 @@ $total   = count( $steps );
 		<button type="button" class="btn btn-primary" data-guided-next><?php esc_html_e( 'Next', 'alrenas' ); ?></button>
 		<button type="submit" class="btn btn-primary" data-quote-submit hidden><span data-quote-submit-label><?php esc_html_e( 'Send Request', 'alrenas' ); ?></span></button>
 	</div>
-	<p class="quote-form-note"><?php esc_html_e( "We'll get back to you with our recommendation, pricing and next steps.", 'alrenas' ); ?></p>
+	<p class="quote-form-note"><?php esc_html_e( "We'll contact you with pricing and next steps.", 'alrenas' ); ?></p>
 </form>
 
 <div class="guided-result" data-guided-result hidden tabindex="-1">

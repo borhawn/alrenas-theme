@@ -18,12 +18,12 @@
 				<?php echo alrenas_signature( 'sig-crest' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?>
 				<div>
 					<h2 id="quote-modal-title"><?php esc_html_e( 'Get a Quote', 'alrenas' ); ?></h2>
-					<p class="quote-modal-lead"><?php esc_html_e( "Answer a few quick questions and we'll send pricing for your facility.", 'alrenas' ); ?></p>
+					<p class="quote-modal-lead"><?php esc_html_e( "Answer a few quick questions and we'll send you a price.", 'alrenas' ); ?></p>
 				</div>
 			</div>
 
 			<?php get_template_part( 'template-parts/quotes/guided-form', null, array( 'mode' => 'product' ) ); ?>
-			<?php $quote_note = alrenas_get_site_content( 'sp_quote_note', esc_html__( 'Quoted according to your facility, intended use, configuration and support requirements — not sold as a fixed-price ecommerce product.', 'alrenas' ) ); ?>
+			<?php $quote_note = alrenas_get_site_content( 'sp_quote_note', esc_html__( 'The price depends on your facility, setup and support needs.', 'alrenas' ) ); ?>
 			<?php if ( $quote_note ) : ?>
 				<p class="quote-form-note quote-form-terms" data-guided-terms><?php echo esc_html( $quote_note ); ?></p>
 			<?php endif; ?>
