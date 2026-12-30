@@ -33,7 +33,7 @@
     const submitLabel = form.querySelector('[data-quote-submit-label]');
     const submitDefault = submitLabel ? submitLabel.textContent : '';
     const current = form.querySelector('[data-guided-current]');
-    const fill = form.querySelector('[data-guided-progress]');
+    const dots = [...form.querySelectorAll('[data-guided-dot]')];
     const error = form.querySelector('[data-quote-form-error]');
     const result = form.parentElement.querySelector('[data-guided-result]');
     const isProduct = form.dataset.guidedMode === 'product';
@@ -67,7 +67,7 @@
       if (next) next.hidden = last;
       if (submit) submit.hidden = !last;
       if (current) current.textContent = String(n + 1);
-      if (fill) fill.style.width = `${((n + 1) / steps.length) * 100}%`;
+      dots.forEach((dot, k) => dot.classList.toggle('is-current', k === n));
       clearError();
       if (n > 0) {
         const names = [...steps[n].querySelectorAll('[data-guided-question]')].map(q => q.dataset.guidedQuestion);

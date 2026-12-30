@@ -59,14 +59,6 @@ $total   = count( $steps );
 		</div>
 	<?php endif; ?>
 
-	<div class="guided-progress" aria-hidden="true"><span class="guided-progress-fill" data-guided-progress></span></div>
-	<p class="guided-step-count" aria-live="polite">
-		<?php
-		/* translators: 1: current step, 2: number of steps. */
-		printf( esc_html__( 'Step %1$s of %2$s', 'alrenas' ), '<span data-guided-current>1</span>', esc_html( $total ) );
-		?>
-	</p>
-
 	<?php foreach ( $steps as $index => $items ) : ?>
 		<div class="guided-step" data-guided-step <?php echo $index ? 'hidden' : ''; ?>>
 			<?php foreach ( $items as $item ) : ?>
@@ -118,6 +110,15 @@ $total   = count( $steps );
 		<button type="button" class="btn btn-secondary" data-guided-back hidden><?php esc_html_e( 'Back', 'alrenas' ); ?></button>
 		<button type="button" class="btn btn-primary" data-guided-next><?php esc_html_e( 'Next', 'alrenas' ); ?></button>
 		<button type="submit" class="btn btn-primary" data-quote-submit hidden><span data-quote-submit-label><?php esc_html_e( 'Send Request', 'alrenas' ); ?></span></button>
+	</div>
+	<div class="guided-dots">
+		<?php foreach ( $steps as $index => $items ) : ?><i data-guided-dot></i><?php endforeach; ?>
+		<span class="screen-reader-text" aria-live="polite">
+			<?php
+			/* translators: 1: current step, 2: number of steps. */
+			printf( esc_html__( 'Step %1$s of %2$s', 'alrenas' ), '<span data-guided-current>1</span>', esc_html( $total ) );
+			?>
+		</span>
 	</div>
 	<p class="quote-form-note"><?php esc_html_e( "We'll contact you with pricing and next steps.", 'alrenas' ); ?></p>
 </form>

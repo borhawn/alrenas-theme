@@ -6,27 +6,24 @@
 .guided-result[hidden],
 .guided-form[hidden] { display: none !important; }
 
-.guided-progress {
+/* Where you are in the form: one small dot per screen, under the buttons. */
+.guided-dots {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.guided-dots i {
+  width: 6px;
   height: 6px;
-  border-radius: var(--radius-pill);
+  border-radius: 50%;
   background: var(--blue-200);
-  overflow: hidden;
+  transition: background .2s ease;
 }
 
-.guided-progress-fill {
-  display: block;
-  height: 100%;
-  width: 0;
-  border-radius: inherit;
-  background: var(--blue-700);
-  transition: width .25s var(--ease);
-}
-
-.guided-step-count {
-  margin: 8px 0 16px;
-  font-size: 13px;
-  color: var(--ink-600);
-}
+.guided-dots .is-current { background: var(--blue-700); }
 
 .guided-question + .guided-question,
 .guided-question + .quote-field {
@@ -173,7 +170,7 @@
 .is-last-step > [data-guided-terms] { display: block; }
 
 /* Leaves room for the pop-up's close button. */
-.quote-modal-panel.is-answering .guided-progress,
-.quote-modal-panel.is-answering .guided-step-count { margin-right: 56px; }
+.quote-modal-panel.is-answering .guided-step > :first-child .guided-question-label,
+.quote-modal-panel.is-answering .guided-step > .guided-question-label { margin-right: 56px; }
 
 .contact-form-card { scroll-margin-top: 112px; }
